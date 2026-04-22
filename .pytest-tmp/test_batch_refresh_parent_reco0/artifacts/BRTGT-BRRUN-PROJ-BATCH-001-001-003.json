@@ -1,0 +1,16 @@
+{
+  "document_type": "batch_refresh_target",
+  "target_id": "BRTGT-BRRUN-PROJ-BATCH-001-001-003",
+  "run_id": "BRRUN-PROJ-BATCH-001-001",
+  "project_id": "PROJ-BATCH-001",
+  "requested_order_index": 2,
+  "chapter_id": "CH-003",
+  "packet_id": "CPKT-003",
+  "status": "queued",
+  "version_id": null,
+  "operation_receipt_id": null,
+  "prior_version_id": null,
+  "compare_version_id": null,
+  "writing_studio_path": null,
+  "error": null
+}

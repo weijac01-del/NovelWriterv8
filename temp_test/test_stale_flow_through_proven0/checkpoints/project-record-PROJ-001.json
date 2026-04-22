@@ -1,0 +1,12 @@
+{
+  "project_id": "PROJ-001",
+  "title": "Archive Siege",
+  "status": "completed",
+  "workflow_mode": "hybrid",
+  "run_id": "GPRUN-ARCHIVE-SIEGE",
+  "spec_id": "SPEC-000001",
+  "setup_context": {},
+  "is_demo": true,
+  "created_at": "2026-03-27T12:00:00+00:00",
+  "updated_at": "2026-03-27T12:00:00+00:00"
+}

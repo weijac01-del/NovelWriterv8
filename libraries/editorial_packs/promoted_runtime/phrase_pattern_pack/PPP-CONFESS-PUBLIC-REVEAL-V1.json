@@ -27,7 +27,7 @@
     "Pressure comes from evidentiary interruption timing: once partial admission leaks to witnesses, rivals race to lock in fragment interpretation before the confessor can complete context.",
     "Change setting and social rank, but keep the confession incomplete at the public-reveal moment."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\confession_derailment\\PPP-CONFESS-PUBLIC-REVEAL-V1.json",
   "summary": "A confession starts, is cut off, and gets rechanneled through fragments: each interrupted sentence becomes evidence that others weaponize before the speaker can finish the admission.",
   "support_strength": "high"
 }

@@ -26,7 +26,7 @@
     "withheld information is strategically introduced after the specialist commits to an assessment, making correction look like incompetence and persistence look like inflexibility",
     "The domain can shift from medical to legal to engineering to financial as long as the competence-fork mechanic remains operational."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-CLOCK-PRESSURE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-CLOCK-PRESSURE-V1.json",
   "summary": "a request for expert judgment on a narrow technical matter opens the exchange -> the specialist provides an answer based on available information -> the questioner reveals additional data that complicates or contradicts the initial assessment -> the specialist must either revise their position, which signals initial carelessness, or defend it, which signals rigidity -> subsequent questions probe the revised or defended position for further vulnerabilities",
   "support_strength": "high"
 }

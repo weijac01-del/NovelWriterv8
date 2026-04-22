@@ -1,0 +1,285 @@
+{
+  "metadata": {
+    "id": "REV-000001",
+    "type": "revision_log",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-04-22",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "revision",
+      "proj-001"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Revision log for Archive Siege."
+  },
+  "target_id": "SPEC-000001",
+  "initial_qa_status": "pass",
+  "final_qa_status": "pass",
+  "total_passes": 1,
+  "total_issues_found": 0,
+  "total_issues_resolved": 0,
+  "passes": [
+    {
+      "pass_type": "developmental",
+      "pass_number": 1,
+      "issues_addressed": 2,
+      "issues_resolved": 2,
+      "changes_applied": [
+        {
+          "change_id": "CHG-000001",
+          "issue_id": "ISS-000001",
+          "chapter_number": 1,
+          "change_type": "rewrite",
+          "description": "Clarified the causal link between record alteration and public stakes.",
+          "original_snippet": "Generic anomaly language.",
+          "revised_snippet": "Specific casualty-list discrepancy with provenance consequence."
+        }
+      ],
+      "qa_before": "fail",
+      "qa_after": "pass",
+      "summary": "Raised evidentiary clarity and clarified institutional stakes."
+    },
+    {
+      "pass_type": "line",
+      "pass_number": 2,
+      "issues_addressed": 1,
+      "issues_resolved": 1,
+      "changes_applied": [
+        {
+          "change_id": "CHG-000002",
+          "issue_id": "ISS-000003",
+          "chapter_number": 2,
+          "change_type": "patch",
+          "description": "Tightened cadence to better match the suspense-clipped style preset.",
+          "original_snippet": "Long explanatory paragraph.",
+          "revised_snippet": "Two clipped, scene-pressure paragraphs."
+        }
+      ],
+      "qa_before": "pass",
+      "qa_after": "pass",
+      "summary": "Improved sentence pressure without relaxing QA or continuity constraints."
+    }
+  ],
+  "revision_complete": true,
+  "summary": "All surfaced chapter-factory revision tasks are resolved.",
+  "revision_id": "REV-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "REV-000001"
+  ],
+  "updated_by": "chapter-factory-revision",
+  "updated_at": "2026-04-22T04:12:54.314418+00:00",
+  "lock_status": "unlocked",
+  "lock_owner": null,
+  "lock_updated_at": "2026-04-22T04:12:52.897749+00:00",
+  "chapter_packets": [
+    {
+      "packet_id": "CHPK-ARCHIVE-001",
+      "chapter_number": 1,
+      "queue_state": "continuity_review",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-002",
+      "chapter_number": 2,
+      "queue_state": "continuity_review",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-003",
+      "chapter_number": 3,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-004",
+      "chapter_number": 4,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-005",
+      "chapter_number": 5,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-006",
+      "chapter_number": 6,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-007",
+      "chapter_number": 7,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-008",
+      "chapter_number": 8,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-009",
+      "chapter_number": 9,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-010",
+      "chapter_number": 10,
+      "queue_state": "planned",
+      "revision_tasks": [],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    }
+  ],
+  "closure_evidence": []
+}

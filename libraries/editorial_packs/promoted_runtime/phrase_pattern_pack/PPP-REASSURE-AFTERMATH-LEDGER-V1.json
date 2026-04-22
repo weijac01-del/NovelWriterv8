@@ -26,7 +26,7 @@
     "comfort is deferred from the present to an imagined future, and the gap between current pain and promised resolution creates a space where hope and skepticism coexist",
     "The promised future can be specific and actionable or vague and aspirational, which changes its comfort value."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-AFTERMATH-LEDGER-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\reassurance_under_fracture\\PPP-REASSURE-AFTERMATH-LEDGER-V1.json",
   "summary": "a present crisis or loss demands immediate comfort -> the speaker cannot provide immediate relief or reversal -> the speaker offers a vision of future resolution as the comfort mechanism -> the distressed party must decide whether the promised future is credible enough to provide present comfort -> the exchange closes with the future promise either providing functional hope, being rejected as too uncertain, or being accepted while both parties know it may not materialize",
   "support_strength": "high"
 }

@@ -1,0 +1,16 @@
+{
+  "document_type": "composition_run",
+  "run_id": "RRUN-PROJ-001-CH-ARCHIVE-001-001",
+  "snapshot_id": "CSNAP-PROJ-001-CH-ARCHIVE-001-002",
+  "project_id": "PROJ-001",
+  "chapter_id": "CH-ARCHIVE-001",
+  "packet_id": "CHPK-ARCHIVE-001",
+  "operation_family": "chapter_refresh",
+  "status": "succeeded",
+  "version_id": "CDV-CHPK-ARCHIVE-001-002",
+  "operation_receipt_id": "OREC-RRUN-PROJ-001-CH-ARCHIVE-001-001",
+  "initiated_at": "2026-04-22T04:12:54.738982+00:00",
+  "completed_at": "2026-04-22T04:12:54.825991+00:00",
+  "error": null,
+  "writing_studio_path": "/workstation?chapter_id=CH-ARCHIVE-001&refresh_run_id=RRUN-PROJ-001-CH-ARCHIVE-001-001&focus=provenance&compare_to=CDV-CHPK-ARCHIVE-001-001"
+}

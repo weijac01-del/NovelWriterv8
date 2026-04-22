@@ -26,7 +26,7 @@
     "the gradual convergence of hypothetical and actual circumstances traps the target because consistency with their abstract answers commits them to a concrete position they were trying to avoid",
     "The hypothetical can originate as philosophical, historical, or professional speculation as long as it converges toward the real situation."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-MISREAD-SIGNAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-MISREAD-SIGNAL-V1.json",
   "summary": "the questioner introduces an apparently abstract hypothetical -> the target engages with the hypothetical freely because it seems detached from their real situation -> the questioner adjusts the hypothetical to align more closely with actual events -> the target realizes too late that their answers have committed them to a position on the real issue -> the exchange closes with the target either accepting the implications or attempting an awkward reversal",
   "support_strength": "high"
 }

@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Literal
 
-
 StaleState = Literal["fresh", "impacted", "stale", "conflicting"]
 ImpactLevel = Literal["advisory", "material", "blocking", "export_critical"]
 

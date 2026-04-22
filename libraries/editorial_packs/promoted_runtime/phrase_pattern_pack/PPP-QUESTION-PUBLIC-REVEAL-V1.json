@@ -26,7 +26,7 @@
     "the questioner forces a collision between the respondents stated values and their actual relational commitments by introducing evidence that makes consistency and loyalty mutually exclusive",
     "The moral domain can be professional ethics, personal loyalty, political consistency, or religious obligation as long as the bind between principle and relationship is structurally present."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-PUBLIC-REVEAL-V1.json",
   "summary": "an apparently neutral question about values or priorities is posed -> the respondent commits to a principle -> the questioner introduces a case that makes the stated principle condemn an ally or reveal a past action -> attempts to qualify or retract the principle sound like moral cowardice -> the exchange closes with the respondent either sacrificing consistency or sacrificing loyalty",
   "support_strength": "high"
 }

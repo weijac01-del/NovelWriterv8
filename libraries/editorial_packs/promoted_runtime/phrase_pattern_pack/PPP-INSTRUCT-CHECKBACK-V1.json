@@ -26,7 +26,7 @@
     "the handover must be invisible to observers as an admission of incapacity because visible weakness at the command level would accelerate the crisis",
     "The crisis environment can range from military operations to emergency medicine to organizational meltdown as long as the invisible-failure mechanic governs the transfer."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-CHECKBACK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-CHECKBACK-V1.json",
   "summary": "mounting task density signals the commanders declining capacity before anyone names it -> a critical decision point arrives that the commander cannot process in time -> the handover instruction must be delivered as if it were a routine delegation rather than an admission of failure -> the subordinate must accept authority without hesitation that would signal the gap to others -> the scene closes with the subordinate now carrying decisions they were not prepared for",
   "support_strength": "high"
 }

@@ -26,7 +26,7 @@
     "the ritual tradition carries genuine collective weight but the assigned persons personal development has created a boundary that would make their performance inauthentic in ways the community may not recognize",
     "The ritual can range from religious to secular to familial to professional as long as the tradition-versus-personal-boundary mechanic governs the exchange."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-PRIVATE-LOCK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\refusal_with_mitigation\\PPP-REFUSE-PRIVATE-LOCK-V1.json",
   "summary": "the community invokes tradition to assign the ritual role -> the assigned person recognizes that performing the role would violate a personal boundary that has developed since the tradition was last enacted -> the refusal must honor the rituals importance to others while asserting the personal boundary -> the mitigation offers an alternative contribution that the community can incorporate without restructuring the entire ceremony -> the scene closes with the ritual proceeding in modified form and the communitys relationship to tradition slightly altered by the accommodation",
   "support_strength": "high"
 }

@@ -488,9 +488,8 @@ class TestLineReviser:
     def test_fix_pov_consistency(self, full_pipeline_artifacts):
         spec, draft, planning, ledger, qa = full_pipeline_artifacts
 
-        if not spec.characters:
-            pytest.skip("No characters in spec")
-
+        # Deterministic invariant: full_pipeline_artifacts must produce a spec with characters
+        assert spec.characters, "full_pipeline_artifacts must produce a spec with at least one character"
         pov_name = spec.characters[0].name
 
         # Create chapters that don't reference the POV character
@@ -555,18 +554,29 @@ class TestRevisionPipeline:
     def test_pipeline_skips_when_qa_passes(self, full_pipeline_artifacts):
         spec, draft, planning, ledger, qa = full_pipeline_artifacts
 
-        if qa.overall_status != "pass":
-            pytest.skip("QA doesn't pass for this fixture")
+        # Create a passing QA explicitly to deterministically exercise short-circuit behavior
+        # Derive from the existing qa object using narrow copy/update approach
+        passing_checks = [
+            check.model_copy(update={"status": "pass", "remediation": ""})
+            for check in qa.checks
+        ]
+        passing_qa = qa.model_copy(
+            update={"overall_status": "pass", "checks": passing_checks}
+        )
 
         pipeline = RevisionPipeline(max_cycles=3)
         revised_draft, revised_ledger, revised_qa, log = pipeline.run(
-            spec, draft, planning, ledger, qa
+            spec, draft, planning, ledger, passing_qa
         )
 
+        # Assert the actual short-circuit behavior
         assert log.total_passes == 0
         assert log.revision_complete is True
         assert log.initial_qa_status == "pass"
         assert log.final_qa_status == "pass"
+        # Verify pass-through behavior for draft/ledger
+        assert revised_draft.spec_id == draft.spec_id
+        assert len(revised_draft.chapters) == len(draft.chapters)
 
     def test_pipeline_revises_failing_draft(self, full_pipeline_artifacts):
         spec, draft, planning, ledger, qa = full_pipeline_artifacts

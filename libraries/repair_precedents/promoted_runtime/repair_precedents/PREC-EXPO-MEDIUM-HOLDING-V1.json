@@ -27,7 +27,7 @@
     "Validate that the holding cluster now distributes information according to urgency instead of chronology of author knowledge.",
     "Check that no adjacent beat has inherited the removed burden as a delayed info-dump."
   ],
-  "source_record_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\exposition_overload\\PREC-EXPO-MEDIUM-HOLDING-V1.json",
   "summary": "Payload order: Turns the defect into explanation-corridor reconstruction instead of generic containment rhetoric.",
   "support_strength": "medium"
 }

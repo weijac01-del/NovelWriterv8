@@ -6,32 +6,30 @@ from novelwriter.ai.models import AILayerConfig, AIMode, StageConfig
 from .conftest import guardrail_xfail
 
 
-@guardrail_xfail(
-    tracker_id="PROMPT_REAL_MODE_INLINE_FALLBACK",
-    file_ref="src/novelwriter/ai/executor.py:334",
-    reason="real-mode production path silently falls back to inline prompt when prompt ID is missing",
-)
 def test_real_mode_missing_prompt_is_not_silent_inline_fallback() -> None:
+    # FIXED: real-mode now returns inference_failure instead of silently falling back to inline prompt
+    from novelwriter.ai.models import InferenceStatus
     executor = AIExecutor(AILayerConfig(mode=AIMode.real, persist_records=False))
 
-    try:
-        executor.run_stage(
-            StageConfig(
-                stage_name="drafting",
-                model_id="gpt-4o-mini",
-                prompt_id="does-not-exist",
-                fallback_to_mock=False,
-            ),
-            {"chapter_outline": "x"},
-        )
-    except KeyError:
-        return
-
-    assert False, "real-mode missing prompt must not silently resolve to inline prompt"
+    record = executor.run_stage(
+        StageConfig(
+            stage_name="drafting",
+            model_id="gpt-4o-mini",
+            prompt_id="does-not-exist",
+            fallback_to_mock=False,
+        ),
+        {"chapter_outline": "x"},
+    )
+    # Must fail explicitly, not silently fall back to inline prompt
+    assert record.status == InferenceStatus.inference_failure
+    assert "not registered" in str(record.error_message)
 
 
-def test_mock_mode_missing_prompt_can_use_inline_fallback() -> None:
+def test_mock_mode_missing_prompt_fails_explicitly() -> None:
+    # TRUTHFULNESS: All modes fail explicitly on missing prompts (no split-brain inline fallback)
     executor = AIExecutor(AILayerConfig(mode=AIMode.mock, persist_records=False))
-    system, user = executor._resolve_prompt("does-not-exist", "drafting", {"chapter_outline": "x"})
-    assert system
-    assert "chapter_outline" in user
+    try:
+        executor._resolve_prompt("does-not-exist", "drafting", {"chapter_outline": "x"})
+        assert False, "missing prompt must raise RuntimeError in all modes"
+    except RuntimeError as exc:
+        assert "not registered" in str(exc)

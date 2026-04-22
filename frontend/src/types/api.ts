@@ -1841,3 +1841,53 @@ export interface PlanningStaleQueueResponse {
   count: number;
   chapters: PlanningStaleQueueChapter[];
 }
+
+export interface BatchRefreshPreflightRequest {
+  chapter_ids: string[];
+}
+
+export interface BatchRefreshPreflightItem {
+  chapter_id: string;
+  packet_id: string;
+  eligible: boolean;
+  reason: string | null;
+  requires_manual_edit_loss_warning: boolean;
+  manual_word_count: number;
+  manual_added_words: number;
+  active_version_source: string;
+  active_version_id: string;
+  ai_base_version_id: string | null;
+}
+
+export interface BatchRefreshPreflightResponse {
+  project_id: string;
+  requested_chapter_ids: string[];
+  requested_count: number;
+  eligible_count: number;
+  ineligible_count: number;
+  eligible_chapter_ids: string[];
+  ineligible: Array<{ chapter_id: string; reason: string }>;
+  chapter_preflights: BatchRefreshPreflightItem[];
+  requires_confirmation: boolean;
+}
+
+export interface BatchRefreshLaunchRequest {
+  chapter_ids: string[];
+  note: string | null;
+}
+
+export interface BatchRefreshLaunchResponse {
+  run_id: string;
+  project_id: string;
+  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'partially_succeeded' | 'committed_pending_finalization';
+  initiated_at: string;
+  requested_chapter_ids: string[];
+  requested_count: number;
+  first_success_chapter_id: string | null;
+  writing_studio_path: string | null;
+  error: string | null;
+}
+
+export interface ProjectBatchRefreshRunLookupResponse extends BatchRefreshRunRecord {
+  lookup_mode: 'running' | 'latest_terminal';
+}

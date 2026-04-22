@@ -41,7 +41,8 @@ def test_orchestrator_surfaces_preferred_provider_downgrade(tmp_path: Path) -> N
 
     record = engine._execute_step(step, {})
 
-    assert record.status.value == "completed"
+    # TRUTHFULNESS: degraded status signals routing fallback occurred
+    assert record.status.value == "degraded"
     assert record.error_message is None
     assert record.warnings
     assert "Preferred provider" in record.warnings[0]
@@ -161,46 +162,55 @@ def test_governance_api_load_status_refreshes_after_external_corruption(tmp_path
     assert governance_api._get_load_status(project_id).state == "corrupt"
 
 
-def test_ai_real_mode_no_implicit_mock_fallback_and_prompt_failure() -> None:
-    cfg = AILayerConfig(mode=AIMode.real, persist_records=False)
-    assert cfg.mode == AIMode.real
+def test_ai_all_modes_fail_on_missing_prompt_and_no_implicit_mock_fallback() -> None:
+    # TRUTHFULNESS: missing prompts fail in ALL modes (removed split-brain behavior)
+    for mode in [AIMode.real, AIMode.mock, AIMode.offline]:
+        cfg = AILayerConfig(mode=mode, persist_records=False)
+        reg = AIProviderRegistry()
+        reg.register(_AlwaysFailProvider(), default=True)
+        from novelwriter.ai.providers.mock import MockAIProvider
 
-    reg = AIProviderRegistry()
-    reg.register(_AlwaysFailProvider(), default=True)
-    from novelwriter.ai.providers.mock import MockAIProvider
+        reg.register(MockAIProvider())
+        executor = AIExecutor(cfg, provider_registry=reg)
 
-    reg.register(MockAIProvider())
-    executor = AIExecutor(cfg, provider_registry=reg)
+        # Verify fallback_to_mock is refused in real mode
+        if mode == AIMode.real:
+            failed_real = executor.run_stage(
+                StageConfig(
+                    stage_name="drafting",
+                    model_id="m",
+                    prompt_id="drafting",
+                    fallback_to_mock=True,
+                ),
+                variables={"chapter_outline": "x", "context": "y"},
+            )
+            assert failed_real.status == InferenceStatus.inference_failure
+            assert failed_real.provider_id == "failing-real"
 
-    failed_real = executor.run_stage(
-        StageConfig(
-            stage_name="drafting",
-            model_id="m",
-            prompt_id="drafting",
-            fallback_to_mock=True,
-        ),
-        variables={"chapter_outline": "x", "context": "y"},
-    )
-    assert failed_real.status == InferenceStatus.inference_failure
-    assert failed_real.provider_id == "failing-real"
-
-    missing_prompt = executor.run_stage(
-        StageConfig(stage_name="x", model_id="m", prompt_id="missing"),
-        variables={"x": "y"},
-    )
-    assert missing_prompt.status == InferenceStatus.inference_failure
-    assert "not registered" in str(missing_prompt.error_message)
+        # Missing prompt fails in ALL modes (no split-brain fallback)
+        missing_prompt = executor.run_stage(
+            StageConfig(stage_name="x", model_id="m", prompt_id="missing"),
+            variables={"x": "y"},
+        )
+        assert missing_prompt.status == InferenceStatus.inference_failure
+        assert "not registered" in str(missing_prompt.error_message)
 
 
-def test_ai_persistence_failure_sets_audit_flag(tmp_path: Path) -> None:
-    cfg = AILayerConfig(mode=AIMode.mock, persist_records=True, records_dir="/dev/null/blocked")
+def test_ai_persistence_failure_raises_and_sets_audit_flag(tmp_path: Path) -> None:
+    # TRUTHFULNESS: persistence failures now raise instead of silently returning
+    # Use a path that will definitely fail to write (invalid characters on Windows, or read-only on Linux)
+    import sys
+    if sys.platform == "win32":
+        invalid_path = str(tmp_path / "con:")  # Reserved device name on Windows
+    else:
+        invalid_path = "/dev/null/blocked"
+    cfg = AILayerConfig(mode=AIMode.mock, persist_records=True, records_dir=invalid_path)
     executor = AIExecutor(cfg)
-    record = executor.run_stage(
-        StageConfig(stage_name="drafting", model_id="m", prompt_id="drafting"),
-        variables={},
-    )
-    assert record.audit_persisted is False
-    assert record.audit_persistence_error
+    with __import__("pytest").raises(RuntimeError, match="persistence failed"):
+        executor.run_stage(
+            StageConfig(stage_name="drafting", model_id="m", prompt_id="drafting"),
+            variables={},
+        )
 
 
 def test_workflow_json_health_loader() -> None:

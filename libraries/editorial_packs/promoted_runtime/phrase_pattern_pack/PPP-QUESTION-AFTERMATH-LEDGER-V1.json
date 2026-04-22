@@ -26,7 +26,7 @@
     "each requested detail creates a new point of failure in the constructed account because unrehearsed specifics cannot maintain internal consistency under sustained questioning",
     "The interrogation setting can shift from legal to familial to workplace as long as the detail-accumulation mechanic drives the pressure."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-AFTERMATH-LEDGER-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-AFTERMATH-LEDGER-V1.json",
   "summary": "a seemingly sympathetic opening invites the target to elaborate their version -> the questioner requests specifics about timing, sequence, or witnesses -> each supplied detail creates a new verifiable claim that can be checked against known facts -> contradictions accumulate until the original story cannot hold its shape -> the exchange ends with the account either abandoned, modified, or stubbornly maintained at the cost of visible credibility",
   "support_strength": "high"
 }

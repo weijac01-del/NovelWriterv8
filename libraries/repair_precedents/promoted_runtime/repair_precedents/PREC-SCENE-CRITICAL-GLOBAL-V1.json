@@ -27,7 +27,7 @@
     "Confirm chapter ladders, scene plans, and prose now agree about how pressure escalates across the project.",
     "Check that no governing asset still encodes the broken \u201clow-cost motion\u201d baseline."
   ],
-  "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\scene_pressure_failure\\PREC-SCENE-CRITICAL-GLOBAL-V1.json",
   "summary": "Pressure engine: Frames the defect as project-wide threat-doctrine reconciliation across ladders, clocks, and consequence rules.",
   "support_strength": "high"
 }

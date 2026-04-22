@@ -28,7 +28,7 @@
     "map-risk recalculation",
     "Field command voice: distributed control and branch planning."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/commanding/VP-CMD-FIELD-LEADER-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\commanding\\VP-CMD-FIELD-LEADER-V1.json",
   "summary": "Under pressure, compresses to time stamps and fallback branches instead of motivational talk.",
   "support_strength": "high"
 }

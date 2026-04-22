@@ -17,6 +17,7 @@ import {
   listChildDocuments,
   revertWritingStudioChapter,
   saveWritingStudioChapter,
+  getBatchRefreshRun,
 } from '../api/client';
 import { REFERENCE_COLLECTION_LABELS } from '../config/surfaceModel';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
@@ -57,6 +58,14 @@ type RefreshReviewContext = {
   compareVersionId: string;
   refreshRunId: string | null;
 };
+
+type BatchRefreshReviewContext = {
+  runId: string;
+  successfulChapterIds: string[];
+  currentIndex: number;
+  perChapterCompareTargets: Map<string, string>; // chapter_id -> compare_version_id
+  failedTargetIds: string[];
+} | null;
 
 function countWordsFromHtml(value: string): number {
   return value
@@ -290,12 +299,8 @@ function ChapterEditorPanel({
       autosaveTimeoutRef.current = null;
     }
 
-    try {
-      await runSave(newContent, 'manual', { rethrow: true });
-      pendingImportAttemptRef.current = null;
-    } catch (error) {
-      throw error;
-    }
+    await runSave(newContent, 'manual', { rethrow: true });
+    pendingImportAttemptRef.current = null;
   }, [runSave]);
 
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
@@ -735,6 +740,7 @@ export function WorkstationPage() {
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
   const [deepLinkError, setDeepLinkError] = useState<string | null>(null);
   const [reviewContext, setReviewContext] = useState<RefreshReviewContext | null>(null);
+  const [batchReviewContext, setBatchReviewContext] = useState<BatchRefreshReviewContext | null>(null);
 
   const selectedChapter = chapters.find((chapter) => chapter.chapter_id === selectedChapterId) ?? null;
   const deepLinkedChapterId = searchParams.get('chapter_id');
@@ -742,6 +748,7 @@ export function WorkstationPage() {
   const deepLinkedArtifactId = searchParams.get('artifact_id');
   const refreshRunId = searchParams.get('refresh_run_id');
   const compareToVersionId = searchParams.get('compare_to');
+  const batchRefreshRunId = searchParams.get('batch_refresh_run_id');
   const requestedDeepLinkId = deepLinkedChapterId ?? deepLinkedPacketId ?? deepLinkedArtifactId;
   const requestedDeepLinkType = deepLinkedChapterId
     ? 'chapter_id'
@@ -751,6 +758,70 @@ export function WorkstationPage() {
         ? 'artifact_id'
         : null;
 
+  const batchRefreshRunQuery = useQuery({
+    queryKey: ['writing-studio-batch-refresh-run', batchRefreshRunId, currentProjectId],
+    queryFn: () => getBatchRefreshRun(batchRefreshRunId!, currentProjectId ?? ''),
+    enabled: hasProject && Boolean(batchRefreshRunId),
+  });
+
+  // Derive batch review context from batch run data
+  useEffect(() => {
+    if (!batchRefreshRunQuery.data) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setBatchReviewContext(null);
+      return;
+    }
+
+    const run = batchRefreshRunQuery.data;
+    const successfulTargets = run.targets?.filter((t) => t.status === 'succeeded') ?? [];
+    const failedTargets = run.targets?.filter((t) => t.status === 'failed') ?? [];
+
+    if (successfulTargets.length === 0) {
+       
+      setBatchReviewContext(null);
+      return;
+    }
+
+    // Build per-chapter compare target map from successful targets
+    const perChapterCompareTargets = new Map<string, string>();
+    successfulTargets.forEach((target) => {
+      if (target.chapter_id && target.compare_version_id) {
+        perChapterCompareTargets.set(target.chapter_id, target.compare_version_id);
+      }
+    });
+
+     
+    setBatchReviewContext({
+      runId: run.run_id,
+      successfulChapterIds: successfulTargets.map((t) => t.chapter_id),
+      currentIndex: 0,
+      perChapterCompareTargets,
+      failedTargetIds: failedTargets.map((t) => t.target_id),
+    });
+  }, [batchRefreshRunQuery.data]);
+
+  // Auto-select first successful chapter when batch review context is set
+  useEffect(() => {
+    if (!batchReviewContext || batchReviewContext.successfulChapterIds.length === 0) return;
+    const firstChapterId = batchReviewContext.successfulChapterIds[0];
+    if (!selectedChapterId && chapters.some((ch) => ch.chapter_id === firstChapterId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSelectedChapterId(firstChapterId);
+    }
+  }, [batchReviewContext, selectedChapterId, chapters]);
+
+  const batchReviewCompareVersionId = batchReviewContext && selectedChapter
+    ? batchReviewContext.perChapterCompareTargets.get(selectedChapter.chapter_id) ?? null
+    : null;
+  const batchReviewActiveReviewContext = batchReviewCompareVersionId && selectedChapter && batchReviewContext
+    ? {
+        targetChapterId: selectedChapter.chapter_id,
+        compareVersionId: batchReviewCompareVersionId,
+        refreshRunId: batchReviewContext.runId,
+      }
+    : null;
+  const activeReviewContext = reviewContext ?? batchReviewActiveReviewContext;
+
   const clearReviewContext = useCallback(() => {
     setReviewContext(null);
     const next = new URLSearchParams(searchParams);
@@ -758,6 +829,40 @@ export function WorkstationPage() {
     next.delete('compare_to');
     setSearchParams(next, { replace: true });
   }, [searchParams, setSearchParams]);
+
+  const clearBatchReviewContext = useCallback(() => {
+    setBatchReviewContext(null);
+    setReviewContext(null);
+    const next = new URLSearchParams(searchParams);
+    next.delete('batch_refresh_run_id');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  const exitReviewMode = useCallback(() => {
+    if (batchReviewContext) {
+      clearBatchReviewContext();
+      return;
+    }
+    clearReviewContext();
+  }, [batchReviewContext, clearBatchReviewContext, clearReviewContext]);
+
+  const handleBatchReviewNext = useCallback(() => {
+    if (!batchReviewContext) return;
+    const nextIndex = batchReviewContext.currentIndex + 1;
+    if (nextIndex >= batchReviewContext.successfulChapterIds.length) return;
+    const nextChapterId = batchReviewContext.successfulChapterIds[nextIndex];
+    setBatchReviewContext({ ...batchReviewContext, currentIndex: nextIndex });
+    setSelectedChapterId(nextChapterId);
+  }, [batchReviewContext]);
+
+  const handleBatchReviewPrevious = useCallback(() => {
+    if (!batchReviewContext) return;
+    const prevIndex = batchReviewContext.currentIndex - 1;
+    if (prevIndex < 0) return;
+    const prevChapterId = batchReviewContext.successfulChapterIds[prevIndex];
+    setBatchReviewContext({ ...batchReviewContext, currentIndex: prevIndex });
+    setSelectedChapterId(prevChapterId);
+  }, [batchReviewContext]);
 
   const childDocsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
@@ -964,18 +1069,18 @@ export function WorkstationPage() {
     enabled: Boolean(
       selectedChapter
       && currentProjectId
-      && reviewContext
-      && reviewContext.targetChapterId === selectedChapter.chapter_id,
+      && activeReviewContext
+      && activeReviewContext.targetChapterId === selectedChapter.chapter_id,
     ),
     retry: false,
   });
 
   const reviewModeActive = Boolean(
     selectedChapter
-    && reviewContext
-    && reviewContext.targetChapterId === selectedChapter.chapter_id,
+    && activeReviewContext
+    && activeReviewContext.targetChapterId === selectedChapter.chapter_id,
   );
-  const reviewCompareVersionId = reviewModeActive ? reviewContext?.compareVersionId ?? null : null;
+  const reviewCompareVersionId = reviewModeActive ? activeReviewContext?.compareVersionId ?? null : null;
   const reviewCurrentProvenanceSummaryQuery = useQuery({
     queryKey: ['writing-studio-review-current-provenance-summary', currentProjectId, selectedChapter?.chapter_id, selectedChapter?.active_version_id, reviewCompareVersionId],
     queryFn: () => getWritingStudioProvenanceSummary(
@@ -1062,13 +1167,16 @@ export function WorkstationPage() {
         })();
 
     if (!target) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDeepLinkError(
         `Writing Studio could not resolve ${requestedDeepLinkType} "${requestedDeepLinkId}" to a chapter in this project.`,
       );
       return;
     }
 
+     
     setSelectedChapterId(target.chapter_id);
+     
     setDeepLinkError(null);
 
     if (refreshRunId || compareToVersionId) {
@@ -1076,11 +1184,14 @@ export function WorkstationPage() {
         ? target.versions.find((version) => version.version_id === compareToVersionId)
         : null;
       if (!refreshRunId || !compareVersion) {
+         
         setDeepLinkError(
           `Writing Studio could not start refresh review for chapter "${target.chapter_id}" because compare context is invalid or missing.`,
         );
+         
         setReviewContext(null);
       } else {
+         
         setReviewContext({
           targetChapterId: target.chapter_id,
           compareVersionId: compareVersion.version_id,
@@ -1088,6 +1199,7 @@ export function WorkstationPage() {
         });
       }
     } else {
+       
       setReviewContext((current) => (current?.targetChapterId === target.chapter_id ? current : null));
     }
 
@@ -1103,6 +1215,7 @@ export function WorkstationPage() {
   useEffect(() => {
     if (!selectedChapter || !reviewContext) return;
     if (selectedChapter.chapter_id !== reviewContext.targetChapterId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setReviewContext(null);
     }
   }, [selectedChapter, reviewContext]);
@@ -1285,6 +1398,52 @@ export function WorkstationPage() {
                     })}
                   </div>
                 ) : (
+                  <>
+                    {batchReviewContext && (
+                      <div className="card" style={{ marginBottom: 16 }} data-testid="writing-studio-batch-review-navigation">
+                        <div className="card-header">
+                          <h4 className="card-title">Batch Flow Through Review</h4>
+                          <span className="text-xs text-muted">
+                            {batchReviewContext.currentIndex + 1} / {batchReviewContext.successfulChapterIds.length} chapters
+                          </span>
+                        </div>
+                        <div className="card-body">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={handleBatchReviewPrevious}
+                              disabled={batchReviewContext.currentIndex === 0}
+                            >
+                              Previous
+                            </button>
+                            <span className="text-xs text-muted">
+                              Chapter {batchReviewContext.successfulChapterIds[batchReviewContext.currentIndex]}
+                            </span>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={handleBatchReviewNext}
+                              disabled={batchReviewContext.currentIndex === batchReviewContext.successfulChapterIds.length - 1}
+                            >
+                              Next
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={clearBatchReviewContext}
+                            >
+                              Finish Batch Review
+                            </button>
+                          </div>
+                          {batchReviewContext.failedTargetIds.length > 0 && (
+                            <div className="text-xs text-muted" style={{ marginTop: 8 }}>
+                              {batchReviewContext.failedTargetIds.length} target{batchReviewContext.failedTargetIds.length !== 1 ? 's' : ''} failed during batch refresh
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
                     <ChapterEditorPanel
                       key={selectedChapter.chapter_id}
                       chapter={selectedChapter}
@@ -1304,10 +1463,10 @@ export function WorkstationPage() {
                       reviewPriorOperationReceipt={reviewPriorOperationReceiptQuery.data?.operation_receipt ?? null}
                       reviewCurrentRecordCount={reviewCurrentProvenanceRecordsQuery.data?.provenance_records?.length ?? 0}
                       reviewPriorRecordCount={reviewPriorProvenanceRecordsQuery.data?.provenance_records?.length ?? 0}
-                      onFinishReview={reviewModeActive ? clearReviewContext : undefined}
+                      onFinishReview={reviewModeActive ? exitReviewMode : undefined}
                       onClose={() => {
-                        if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
-                          clearReviewContext();
+                        if (batchReviewContext || reviewContext?.targetChapterId === selectedChapter.chapter_id) {
+                          exitReviewMode();
                         }
                         setSelectedChapterId(null);
                         setSelectedReferenceId(null);
@@ -1317,11 +1476,12 @@ export function WorkstationPage() {
                         revertMutation
                           .mutateAsync({ chapterId: selectedChapter.chapter_id, versionId })
                           .then(() => {
-                            if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
-                              clearReviewContext();
+                            if (reviewModeActive || batchReviewContext) {
+                              exitReviewMode();
                             }
                           })}
                     />
+                  </>
                 )}
               </div>
             </div>

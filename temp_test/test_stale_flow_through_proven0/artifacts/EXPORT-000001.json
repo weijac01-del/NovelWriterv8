@@ -1,0 +1,311 @@
+{
+  "metadata": {
+    "id": "EXPORT-000001",
+    "type": "export_manifest",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-04-22",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "export",
+      "proj-001"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Export manifest for Archive Siege."
+  },
+  "project_title": "Archive Siege",
+  "run_id": "GPRUN-ARCHIVE-SIEGE",
+  "export_posture": "Checkpoint export is surfaced throughout the flagship workstation, not only at final assembly.",
+  "available_scopes": [
+    {
+      "scope": "artifact",
+      "label": "Current artifact",
+      "description": "Download the surfaced artifact exactly as reviewed."
+    },
+    {
+      "scope": "checkpoint",
+      "label": "Current checkpoint bundle",
+      "description": "Download the selected checkpoint plus upstream references."
+    },
+    {
+      "scope": "project",
+      "label": "Working project bundle",
+      "description": "Download the full Archive Siege governed workspace state."
+    },
+    {
+      "scope": "release",
+      "label": "Governed release package",
+      "description": "Download the approved release-ready manuscript and audit bundle."
+    }
+  ],
+  "files_written": [
+    "pipeline/06_EXPORTS/archive_siege/archive-siege-project-bundle.json",
+    "pipeline/06_EXPORTS/archive_siege/archive-siege-export-manifest.json"
+  ],
+  "revision_id": "EXPORT-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "EXPORT-000001"
+  ],
+  "updated_by": "chapter-factory-export",
+  "updated_at": "2026-04-22T04:12:55.194870+00:00",
+  "lock_status": "unlocked",
+  "lock_owner": null,
+  "lock_updated_at": "2026-04-22T04:12:52.930069+00:00",
+  "release_ready": false,
+  "release_blockers": [
+    "Chapter 1: continuity_review (approval pending; continuity unresolved; qa unresolved; Continuity proposals require explicit commit or rejection.)",
+    "Chapter 2: continuity_review (approval pending; continuity unresolved; qa unresolved; Continuity proposals require explicit commit or rejection.)",
+    "Chapter 3: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)",
+    "Chapter 4: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)",
+    "Chapter 5: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)",
+    "Chapter 6: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)",
+    "Chapter 7: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)",
+    "Chapter 8: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)",
+    "Chapter 9: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)",
+    "Chapter 10: planned (approval pending; qa unresolved; Packet is seeded from the current Blueprint and planning row but drafting has not started.)"
+  ],
+  "provenance_complete": true,
+  "provenance_blockers": [],
+  "chapter_clearance": [
+    {
+      "packet_id": "CHPK-ARCHIVE-001",
+      "artifact_id": "CHPK-ARCHIVE-001-R004",
+      "chapter_number": 1,
+      "queue_state": "continuity_review",
+      "approval_cleared": false,
+      "continuity_cleared": false,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "continuity unresolved",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-002",
+      "artifact_id": "CHPK-ARCHIVE-002-R003",
+      "chapter_number": 2,
+      "queue_state": "continuity_review",
+      "approval_cleared": false,
+      "continuity_cleared": false,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "continuity unresolved",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-003",
+      "artifact_id": "CHPK-ARCHIVE-003-R001",
+      "chapter_number": 3,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-004",
+      "artifact_id": "CHPK-ARCHIVE-004-R001",
+      "chapter_number": 4,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-005",
+      "artifact_id": "CHPK-ARCHIVE-005-R001",
+      "chapter_number": 5,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-006",
+      "artifact_id": "CHPK-ARCHIVE-006-R001",
+      "chapter_number": 6,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-007",
+      "artifact_id": "CHPK-ARCHIVE-007-R001",
+      "chapter_number": 7,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-008",
+      "artifact_id": "CHPK-ARCHIVE-008-R001",
+      "chapter_number": 8,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-009",
+      "artifact_id": "CHPK-ARCHIVE-009-R001",
+      "chapter_number": 9,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-010",
+      "artifact_id": "CHPK-ARCHIVE-010-R001",
+      "chapter_number": 10,
+      "queue_state": "planned",
+      "approval_cleared": false,
+      "continuity_cleared": true,
+      "qa_cleared": false,
+      "revision_cleared": true,
+      "governing_matrix_complete": true,
+      "provenance_complete": true,
+      "blockers": [
+        "approval pending",
+        "qa unresolved"
+      ]
+    }
+  ],
+  "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+  "predraft_revision_ids": {
+    "structure_model": "STRUCT-INTEGRATION-STALE-001",
+    "scene_plan": "SCENES-000001",
+    "character_map": "CHARMAP-000001",
+    "relationship_map": "RELMAP-000001",
+    "world_rules": "WORLD-000001",
+    "planning_notes": "NOTES-000001"
+  },
+  "runtime_control_audit": [
+    {
+      "ref_id": "runtime:story_architecture.framework_id",
+      "ref_type": "runtime_control",
+      "label": "Save the Cat",
+      "artifact_id": "save-the-cat",
+      "revision_id": "save-the-cat",
+      "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.genre_bundle_id",
+      "ref_type": "runtime_control",
+      "label": "gb_thriller_psychological_v1",
+      "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+      "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+      "summary": "Thriller / Psychological Thriller bundle focused on a tense, twist-forward descent into doubt where perception is weaponized.",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.style_preset_id",
+      "ref_type": "runtime_control",
+      "label": "sp_suspense_clipped_v1",
+      "artifact_id": "SP-SUSPENSE-CLIPPED-V1",
+      "revision_id": "SP-SUSPENSE-CLIPPED-V1",
+      "summary": "Taut, clipped prose with sharp scene turns and steady tension.",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+      "ref_type": "runtime_control",
+      "label": "Industrial Hazardous \u2014 urgent instruction",
+      "artifact_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+      "revision_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+      "summary": "Urgent instruction in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must time-critical instruction must survive receiver-specific reinterpretation.",
+      "governance_mode": "validated-promoted",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+      "ref_type": "runtime_control",
+      "label": "Semantic fidelity gating",
+      "artifact_id": "ERP-SEMANTIC-GATING-V1",
+      "revision_id": "ERP-SEMANTIC-GATING-V1",
+      "summary": "Block generic abstraction drift during drafting and revision.",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    },
+    {
+      "ref_id": "runtime:runtime_controls.selected_packs.narrative_graph_id",
+      "ref_type": "runtime_control",
+      "label": "interaction_motif_graph",
+      "artifact_id": "NG-INTERACTION-MOTIFS-V1",
+      "revision_id": "NG-INTERACTION-MOTIFS-V1",
+      "summary": "abstraction_only",
+      "governance_mode": "direct-structured",
+      "rights_posture": "owned"
+    }
+  ]
+}

@@ -189,7 +189,7 @@ class ExecutionEngine:
                 )
                 context.update(checkpoint.graph_state)
                 for rec in checkpoint.step_records:
-                    if rec.status == StepStatus.completed:
+                    if rec.status in (StepStatus.completed, StepStatus.degraded):
                         completed_ids.add(rec.step_id)
                         step_records.append(rec)
 
@@ -225,7 +225,9 @@ class ExecutionEngine:
 
             step_records.append(record)
 
-            if record.status == StepStatus.completed:
+            # TRUTHFULNESS: degraded is treated as success for flow control,
+            # but preserves the degradation signal in the step record
+            if record.status in (StepStatus.completed, StepStatus.degraded):
                 completed_ids.add(step_id)
                 total_tokens += record.token_count or 0
                 total_cost += record.cost_estimate or 0.0
@@ -248,7 +250,7 @@ class ExecutionEngine:
                     step_records=list(step_records),
                     current_step=step_id,
                     graph_state=self._serialisable_context(context),
-                    resume_from=step_id if record.status != StepStatus.completed else None,
+                    resume_from=step_id if record.status not in (StepStatus.completed, StepStatus.degraded) else None,
                 ),
             )
 
@@ -344,7 +346,8 @@ class ExecutionEngine:
             record = self._execute_step(step_def, ctx)
             step_records.append(record)
 
-            if record.status == StepStatus.completed:
+            # TRUTHFULNESS: degraded is treated as success for flow control
+            if record.status in (StepStatus.completed, StepStatus.degraded):
                 completed_ids.add(step_id)
                 total_tokens += record.token_count or 0
                 total_cost += record.cost_estimate or 0.0
@@ -360,14 +363,12 @@ class ExecutionEngine:
 
             self._save_checkpoint(
                 CheckpointState(
-                    checkpoint_id=self._next_id("CHKPT"),
+                    checkpoint_id=self._next_id("CHK"),
                     run_id=run_id,
-                    project_id=project_id,
-                    created_at=self._timestamp(),
                     step_records=list(step_records),
                     current_step=step_id,
                     graph_state=self._serialisable_context(ctx),
-                    resume_from=step_id if record.status != StepStatus.completed else None,
+                    resume_from=step_id if record.status not in (StepStatus.completed, StepStatus.degraded) else None,
                 ),
             )
 
@@ -417,7 +418,7 @@ class ExecutionEngine:
         if checkpoint is not None and diverge_from_step is not None:
             order = self._topological_sort(graph)
             for rec in checkpoint.step_records:
-                if rec.status == StepStatus.completed:
+                if rec.status in (StepStatus.completed, StepStatus.degraded):
                     if rec.step_id == diverge_from_step:
                         break
                     completed_ids.add(rec.step_id)
@@ -453,7 +454,8 @@ class ExecutionEngine:
             record = self._execute_step(step_def, ctx)
             step_records.append(record)
 
-            if record.status == StepStatus.completed:
+            # TRUTHFULNESS: degraded is treated as success for flow control
+            if record.status in (StepStatus.completed, StepStatus.degraded):
                 completed_ids.add(step_id)
                 total_tokens += record.token_count or 0
                 total_cost += record.cost_estimate or 0.0
@@ -476,7 +478,7 @@ class ExecutionEngine:
                     step_records=list(step_records),
                     current_step=step_id,
                     graph_state=self._serialisable_context(ctx),
-                    resume_from=step_id if record.status != StepStatus.completed else None,
+                    resume_from=step_id if record.status not in (StepStatus.completed, StepStatus.degraded) else None,
                 ),
             )
 
@@ -522,7 +524,6 @@ class ExecutionEngine:
         attempts = 0
         last_error: str | None = None
         step_started = self._timestamp()
-        routing_warning: str | None = None
 
         while attempts <= step_def.retry_limit:
             attempts += 1
@@ -534,10 +535,12 @@ class ExecutionEngine:
                 elapsed = time.monotonic() - t0
 
                 output_id = self._next_id("OUT")
+                # Truthful status: degraded when routing fallback occurred
+                status = StepStatus.degraded if routing_warnings else StepStatus.completed
                 return StepRecord(
                     step_id=step_def.step_id,
                     step_type=step_def.step_type,
-                    status=StepStatus.completed,
+                    status=status,
                     started_at=step_started,
                     completed_at=self._timestamp(),
                     duration_seconds=round(elapsed, 4),

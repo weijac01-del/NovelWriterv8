@@ -26,7 +26,7 @@
     "the operational decision requires intelligence depth that the officer cannot provide without compromising capabilities that serve a longer timeline than the immediate operation",
     "The intelligence context can range from military to diplomatic to corporate to criminal as long as the source-protection versus operational-need tension governs the exchange."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-CHECKBACK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\refusal_with_mitigation\\PPP-REFUSE-CHECKBACK-V1.json",
   "summary": "the recipient demands full intelligence access to make an operational decision -> the intelligence officer identifies the disclosure as a source-protection violation -> the refusal must be delivered without condescension while the mitigation offers a sanitized product that the recipient can evaluate for sufficiency -> the recipient must decide whether the sanitized version provides enough to act on or whether the refusal constitutes an obstruction -> the scene closes with the recipient proceeding on incomplete information whose gaps they can identify but not fill",
   "support_strength": "high"
 }

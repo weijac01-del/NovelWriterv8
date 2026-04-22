@@ -26,7 +26,7 @@
     "the patient possesses the legal right to refuse but the clinician possesses the clinical knowledge that partial compliance may be worse than either full treatment or no treatment at all",
     "The treatment can range from surgical to pharmacological to rehabilitative to psychiatric depending on the clinical context and the patients specific boundary."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-STATUS-ASYMMETRY-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\refusal_with_mitigation\\PPP-REFUSE-STATUS-ASYMMETRY-V1.json",
   "summary": "the diagnosis is delivered with clinical authority -> the patient absorbs the information and identifies the boundary of what they will accept -> the refusal targets the comprehensive protocol while the mitigation offers acceptance of a reduced scope -> the clinician must decide whether partial compliance is clinically meaningful or merely palliative theater -> the scene closes with a negotiated middle ground that satisfies neither party fully",
   "support_strength": "high"
 }

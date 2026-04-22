@@ -27,7 +27,7 @@
     "Verify the repaired beat hands the correct prop, wound state, or timeline marker into the next beat.",
     "Confirm no duplicate action or impossible repositioning appears inside the local patch window."
   ],
-  "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\continuity_drift\\PREC-CONT-LOW-LOCAL-V1.json",
   "summary": "Chronology triage: Keeps a tiny break in sequence handoffs, carryover state, prop tracking, and elapsed-time order from being mistaken for a whole-chapter rewrite problem.",
   "support_strength": "medium"
 }

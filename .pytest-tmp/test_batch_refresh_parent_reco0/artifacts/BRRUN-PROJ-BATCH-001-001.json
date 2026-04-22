@@ -1,0 +1,29 @@
+{
+  "document_type": "batch_refresh_run",
+  "run_id": "BRRUN-PROJ-BATCH-001-001",
+  "project_id": "PROJ-BATCH-001",
+  "operation_family": "batch_chapter_refresh",
+  "status": "queued",
+  "initiated_at": "2026-04-22T00:00:00+00:00",
+  "completed_at": null,
+  "requested_chapter_ids": [
+    "CH-001",
+    "CH-002",
+    "CH-003"
+  ],
+  "requested_packet_ids": [
+    "CPKT-001",
+    "CPKT-002",
+    "CPKT-003"
+  ],
+  "target_ids": [
+    "BRTGT-BRRUN-PROJ-BATCH-001-001-001",
+    "BRTGT-BRRUN-PROJ-BATCH-001-001-002",
+    "BRTGT-BRRUN-PROJ-BATCH-001-001-003"
+  ],
+  "target_count": 3,
+  "succeeded_count": 0,
+  "failed_count": 0,
+  "successful_targets": [],
+  "failed_targets": []
+}

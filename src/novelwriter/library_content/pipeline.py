@@ -73,6 +73,16 @@ RUNTIME_REPAIR_CATALOG_PATH = PROMOTED_REPAIR_ROOT / "runtime_option_catalog.jso
 
 
 class LibraryContentError(RuntimeError):
+    """Unrecoverable exception for repo-authored substantive library validation,
+    promotion, and promoted-runtime coherence failures.
+
+    Raised when the library content pipeline encounters integrity failures such as:
+    - Empty families or failed richness validation during repo library build
+    - Missing promotion manifest family reports or non-passed/non-promoted families
+    - Stale default record IDs, validation metrics, output paths, or promoted file sets
+    - Missing or incoherent promoted output files relative to source records
+    - Stale/incomplete promoted asset IDs or overly generic runtime records
+    """
     pass
 
 

@@ -126,10 +126,10 @@ def authorship_mix_for_provenance_records(
     ai_count = 0
     unknown_count = 0
     for record in records:
-        authorship_type = str(record.get("authorship_type") or "")
+        authorship_type = str(record.get("authorship_type") or "").strip()
         if authorship_type == "human_authored":
             human_count += 1
-        elif authorship_type:
+        elif authorship_type == "ai_generated":
             ai_count += 1
         else:
             unknown_count += 1
@@ -261,4 +261,93 @@ def batch_refresh_run_response(
     return {
         **batch_run,
         "targets": targets,
+    }
+
+
+def batch_refresh_run_lookup_response(
+    *,
+    batch_run: dict[str, Any],
+    targets: list[dict[str, Any]],
+    lookup_mode: str | None = None,
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {**batch_run, "targets": targets}
+    if lookup_mode is not None:
+        payload["lookup_mode"] = lookup_mode
+    return payload
+
+
+def batch_refresh_preflight_item(
+    *,
+    chapter_id: str,
+    packet_id: str,
+    eligible: bool,
+    requires_manual_edit_loss_warning: bool = False,
+    manual_word_count: int = 0,
+    manual_added_words: int = 0,
+    active_version_source: str | None = None,
+    active_version_id: str | None = None,
+    ai_base_version_id: str | None = None,
+    reason: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "chapter_id": chapter_id,
+        "packet_id": packet_id,
+        "eligible": eligible,
+        "requires_manual_edit_loss_warning": requires_manual_edit_loss_warning,
+        "manual_word_count": manual_word_count,
+        "manual_added_words": manual_added_words,
+        "active_version_source": active_version_source,
+        "active_version_id": active_version_id,
+        "ai_base_version_id": ai_base_version_id,
+        "reason": reason,
+    }
+
+
+def batch_refresh_preflight_response(
+    *,
+    project_id: str,
+    requested_chapter_ids: list[str],
+    requested_count: int,
+    eligible_count: int,
+    ineligible_count: int,
+    eligible_chapter_ids: list[str],
+    ineligible: list[dict[str, Any]],
+    chapter_preflights: list[dict[str, Any]],
+    requires_confirmation: bool,
+) -> dict[str, Any]:
+    return {
+        "project_id": project_id,
+        "requested_chapter_ids": requested_chapter_ids,
+        "requested_count": requested_count,
+        "eligible_count": eligible_count,
+        "ineligible_count": ineligible_count,
+        "eligible_chapter_ids": eligible_chapter_ids,
+        "ineligible": ineligible,
+        "chapter_preflights": chapter_preflights,
+        "requires_confirmation": requires_confirmation,
+    }
+
+
+def batch_refresh_launch_response(
+    *,
+    run_id: str,
+    project_id: str,
+    status: str,
+    initiated_at: str,
+    requested_chapter_ids: list[str],
+    requested_count: int,
+    first_success_chapter_id: str | None = None,
+    writing_studio_path: str | None = None,
+    error: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "run_id": run_id,
+        "project_id": project_id,
+        "status": status,
+        "initiated_at": initiated_at,
+        "requested_chapter_ids": requested_chapter_ids,
+        "requested_count": requested_count,
+        "first_success_chapter_id": first_success_chapter_id,
+        "writing_studio_path": writing_studio_path,
+        "error": error,
     }

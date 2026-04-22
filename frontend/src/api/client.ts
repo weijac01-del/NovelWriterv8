@@ -71,6 +71,12 @@ import type {
   ChapterStaleStateResponse,
   RefreshPreflightResponse,
   PlanningStaleQueueResponse,
+  BatchRefreshPreflightRequest,
+  BatchRefreshPreflightResponse,
+  BatchRefreshLaunchRequest,
+  BatchRefreshLaunchResponse,
+  BatchRefreshRunRecord,
+  ProjectBatchRefreshRunLookupResponse,
 } from '../types/api';
 
 import type { ChildDocumentType } from '../types/api';
@@ -1337,4 +1343,53 @@ export const getChapterRefreshRun = (
     projectId,
   );
   return request<ChapterRefreshRunLookupResponse>(endpoint);
+};
+
+export const getBatchRefreshPreflight = (
+  body: BatchRefreshPreflightRequest,
+  projectId: string,
+): Promise<BatchRefreshPreflightResponse> => {
+  const endpoint = withProjectQuery(
+    '/api/planning-studio/refresh-chapters/preflight',
+    projectId,
+  );
+  return request<BatchRefreshPreflightResponse>(endpoint, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+};
+
+export const batchRefreshChapters = (
+  body: BatchRefreshLaunchRequest,
+  projectId: string,
+): Promise<BatchRefreshLaunchResponse> => {
+  const endpoint = withProjectQuery(
+    '/api/planning-studio/refresh-chapters',
+    projectId,
+  );
+  return request<BatchRefreshLaunchResponse>(endpoint, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+};
+
+export const getBatchRefreshRun = (
+  runId: string,
+  projectId: string,
+): Promise<BatchRefreshRunRecord> => {
+  const endpoint = withProjectQuery(
+    `/api/planning-studio/batch-refresh-runs/${encodeURIComponent(runId)}`,
+    projectId,
+  );
+  return request<BatchRefreshRunRecord>(endpoint);
+};
+
+export const getProjectBatchRefreshRun = (
+  projectId: string,
+): Promise<ProjectBatchRefreshRunLookupResponse> => {
+  const endpoint = withProjectQuery(
+    '/api/planning-studio/batch-refresh-run',
+    projectId,
+  );
+  return request<ProjectBatchRefreshRunLookupResponse>(endpoint);
 };

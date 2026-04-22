@@ -26,7 +26,7 @@
     "the standing orders are clear and authoritative but the ground reality has made compliance into a form of institutional self-harm that only the person at the contact point can see",
     "The operational context can range from military to humanitarian to corporate crisis response as long as the standing-orders-versus-ground-truth mechanic governs the deviation."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-PRIVATE-LOCK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-PRIVATE-LOCK-V1.json",
   "summary": "standing orders are clear and recently confirmed by higher command -> field conditions reveal that compliance will produce the opposite of the intended outcome -> communication with command is degraded or too slow for real-time authorization -> the junior officer must issue a counter-instruction to their own team that contradicts what everyone was briefed to do -> the scene closes with the deviation in effect and the officer carrying sole accountability for a decision that command did not authorize",
   "support_strength": "high"
 }

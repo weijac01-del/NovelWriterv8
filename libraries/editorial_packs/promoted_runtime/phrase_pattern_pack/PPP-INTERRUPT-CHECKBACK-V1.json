@@ -27,7 +27,7 @@
     "the key move is reopening prior terms in a follow-up encounter acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a rescue briefing is interrupted by a map correction that voids the current plan.",
     "Adapt setting, but keep the checkback trigger as the decisive pressure driver."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-CHECKBACK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\interruption_seizure\\PPP-INTERRUPT-CHECKBACK-V1.json",
   "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is reopening prior terms in a follow-up encounter; this record is situated in a rescue briefing is interrupted by a map correction that voids the current plan.",
   "support_strength": "high"
 }

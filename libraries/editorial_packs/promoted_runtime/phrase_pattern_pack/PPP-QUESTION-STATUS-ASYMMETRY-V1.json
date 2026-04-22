@@ -26,7 +26,7 @@
     "strategic silence after an adequate answer creates ambiguity about whether the questioner is satisfied, and the targets need to resolve that ambiguity drives voluntary disclosure",
     "The social context can range from therapeutic to adversarial to intimate as long as the silence-as-pressure mechanic drives voluntary disclosure."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
   "summary": "the questioner asks a question and receives an answer -> instead of following up, the questioner remains silent and attentive -> the silence creates pressure for the target to elaborate, qualify, or fill the gap -> each voluntary addition reveals priorities, anxieties, or information the target intended to withhold -> the questioner eventually responds to the accumulated voluntary disclosures rather than to the original answer",
   "support_strength": "high"
 }

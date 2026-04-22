@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "id": "CHAPTER-E8FA3A",
+    "type": "chapter_outline_document",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-04-22",
+    "updated": "2026-04-22",
+    "depends_on": [
+      "SPEC-45D811"
+    ],
+    "tags": [
+      "chapter-outline-document"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Chapter outline for SPEC-45D811."
+  },
+  "parent_blueprint_id": "SPEC-45D811",
+  "governance": null,
+  "dependencies": [
+    {
+      "document_id": "SPEC-45D811",
+      "document_type": "novel_spec",
+      "relation": "derives_from",
+      "impact_level": "material",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Derived from the governing Blueprint."
+    }
+  ],
+  "chapter_count": 12,
+  "target_word_count": 60000,
+  "chapter_targets": [
+    "Ch1: Hook \u2014 open with tension, introduce world and protagonist",
+    "Ch2: Setup \u2014 deepen character and stakes",
+    "Ch3: Setup \u2014 deepen character and stakes",
+    "Ch4: Setup \u2014 deepen character and stakes",
+    "Ch5: Escalation \u2014 rising stakes, complications",
+    "Ch6: Midpoint \u2014 major reversal or revelation",
+    "Ch7: Escalation \u2014 rising stakes, complications",
+    "Ch8: Escalation \u2014 rising stakes, complications",
+    "Ch9: Deepening \u2014 advance subplots and tension",
+    "Ch10: Deepening \u2014 advance subplots and tension",
+    "Ch11: Climax \u2014 maximum tension and resolution",
+    "Ch12: Denouement \u2014 emotional landing, loose ends"
+  ],
+  "pov_plan": "Single POV",
+  "cliffhanger_cadence": "Every 3 chapters"
+}

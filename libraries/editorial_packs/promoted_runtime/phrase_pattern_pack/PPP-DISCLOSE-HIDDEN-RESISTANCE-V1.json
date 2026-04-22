@@ -26,7 +26,7 @@
     "the respondent uses institutional authority to block disclosure, but the gap between the cited rule and the actual question reveals whether the resistance is genuinely procedural or personally motivated",
     "The institution can be governmental, medical, religious, military, or familial as long as it provides rules that can plausibly justify non-disclosure."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-HIDDEN-RESISTANCE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-HIDDEN-RESISTANCE-V1.json",
   "summary": "a direct question about personal knowledge or involvement is posed -> the respondent redirects to institutional protocol or professional obligation -> the questioner tests whether the cited rule actually covers the specific information requested -> the respondent either escalates the institutional framing or begins to expose the gap between the rule and their personal motivation for non-disclosure -> the exchange closes with the institutional shield either holding or exposed as personal avoidance dressed in procedural language",
   "support_strength": "high"
 }

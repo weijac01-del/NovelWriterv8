@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import secrets
 import sys
 from datetime import date
@@ -8,6 +9,8 @@ from pathlib import Path
 
 import typer
 from pydantic import ValidationError
+
+logger = logging.getLogger(__name__)
 
 from novelwriter.content_pipeline import build_content_tree, validate_content_tree
 from novelwriter.models import SCHEMA_MODEL_REGISTRY
@@ -237,8 +240,9 @@ def export_artifacts(
                 )
                 if model_cls:
                     artifacts.append(model_cls.model_validate(data))
-        except Exception:
-            pass
+        except (json.JSONDecodeError, ValidationError, OSError) as exc:
+            logger.debug("Skipping unreadable artifact %s: %s", p.name, exc)
+            continue
 
     if not artifacts:
         typer.echo("No valid artifacts found.")

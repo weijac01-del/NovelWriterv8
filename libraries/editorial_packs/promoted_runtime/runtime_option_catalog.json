@@ -14,7 +14,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MILITARY-COMMAND-BRIEF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-MILITARY-COMMAND-BRIEF-V1.json",
           "summary": "Keep command brief language objective-driven, rank-shaped, and contingency-aware without drifting into medical handoff or speculative engineering diagnostics."
         },
         {
@@ -26,7 +26,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ACADEMIC-THEORETICAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-ACADEMIC-THEORETICAL-V1.json",
           "summary": "Keep abstract argument legible by tying claims to premises, counterexamples, and stakes in a live debate rather than to generic authority."
         },
         {
@@ -38,7 +38,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ARISTOCRATIC-COURTLY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-ARISTOCRATIC-COURTLY-V1.json",
           "summary": "Preserve courtly status choreography so politeness, ornament, and precedence signal coercion rather than generic formality."
         },
         {
@@ -50,7 +50,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-BUREAUCRATIC-CASEWORK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-BUREAUCRATIC-CASEWORK-V1.json",
           "summary": "Capture administrative casework language that governs eligibility, notice, and delay without drifting into legal doctrine or academic abstraction."
         },
         {
@@ -62,7 +62,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-CRIMINAL-STREET-DEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-CRIMINAL-STREET-DEAL-V1.json",
           "summary": "Keep deal scenes compressed, distrustful, and logistics-aware so criminal exchange stays about liability and movement, not generic swagger."
         },
         {
@@ -74,7 +74,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-LEGAL-TRIAL-PREP-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-LEGAL-TRIAL-PREP-V1.json",
           "summary": "Preserve trial-prep leverage talk and evidentiary timing so legal scenes sound like strategy under rules, not like administration or theory."
         },
         {
@@ -86,7 +86,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MEDICAL-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-MEDICAL-TRIAGE-V1.json",
           "summary": "Keep triage talk precise on body state, urgency sorting, and handoff thresholds while translating stakes for non-clinicians."
         },
         {
@@ -98,7 +98,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
           "summary": "Keep ritual instruction procedural, taboo-aware, and materially anchored so occult scenes sound like rule-bound practice rather than generic spirituality."
         },
         {
@@ -110,7 +110,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RELIGIOUS-DEVOTIONAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-RELIGIOUS-DEVOTIONAL-V1.json",
           "summary": "Keep devotional language sincere, communal, and morally situated so sacred speech remains pastoral rather than procedural or occult."
         },
         {
@@ -122,7 +122,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RURAL-MANUAL-LABOR-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-RURAL-MANUAL-LABOR-V1.json",
           "summary": "Keep labor-shaped rural diction concrete, unsentimental, and tool-aware so it never collapses into generic plainspoken roughness."
         },
         {
@@ -134,7 +134,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-SPECULATIVE-TECHNICAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-SPECULATIVE-TECHNICAL-V1.json",
           "summary": "Keep systems-talk precise on baseline, calibration, and failure modes so speculative technical scenes do not read like military orders or academic abstraction."
         },
         {
@@ -146,7 +146,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-STREET-INFORMAL-POWER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\diction_pack\\DP-STREET-INFORMAL-POWER-V1.json",
           "summary": "Capture informal power brokerage through introductions, obligations, and public acknowledgment without collapsing into criminal transaction talk."
         }
       ]
@@ -165,7 +165,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
           "summary": "routine check-in establishes the channels normal rhythm -> the handler detects a compromise indicator that requires immediate extraction -> the coded instruction must be embedded in conversational language that the monitor cannot distinguish from normal traffic -> the agent must decode and comply without confirming receipt in any way that reveals the codes existence -> the exchange closes with the agents next visible action serving as the only confirmation"
         },
         {
@@ -177,7 +177,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-AFTERMATH-LEDGER-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is post-event accounting of harm and obligations; this record is situated in joint crisis statement before one side releases a private audio file."
         },
         {
@@ -189,7 +189,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-CHECKBACK-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is reopening prior terms in a follow-up encounter; this record is situated in boardroom consensus ritual minutes before a surprise no-confidence vote."
         },
         {
@@ -201,7 +201,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-CLOCK-PRESSURE-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is deadline compression that punishes delay; this record is situated in truce dinner where one guest already queued a property injunction."
         },
         {
@@ -213,7 +213,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-HIDDEN-RESISTANCE-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is covert counter-action under surface cooperation; this record is situated in co-authored grant pitch right before one researcher files an authorship grievance."
         },
         {
@@ -225,7 +225,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-MISREAD-SIGNAL-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is branch divergence caused by signal misinterpretation; this record is situated in peacekeeping briefing where a commander has secretly ordered unilateral extraction."
         },
         {
@@ -237,7 +237,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-PRIVATE-LOCK-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is gated information access controlling decisions; this record is situated in shared courtroom strategy preceding an intentional witness contradiction."
         },
         {
@@ -249,7 +249,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-PUBLIC-REVEAL-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is witness exposure that converts private leverage into collective judgment; this record is situated in family mediation handshake before an emergency guardianship filing."
         },
         {
@@ -261,7 +261,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-ALIGN-STATUS-ASYMMETRY-V1.json",
           "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is uneven risk of speaking across rank positions; this record is situated in ceasefire call while one faction has already moved snipers into range."
         },
         {
@@ -273,7 +273,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-AFTERMATH-LEDGER-V1.json",
           "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is post-event accounting of harm and obligations; this record is situated in a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses."
         },
         {
@@ -285,7 +285,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-CHECKBACK-V1.json",
           "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is reopening prior terms in a follow-up encounter; this record is situated in a teenager starts admitting arson, but the parent redirects to insurance fraud exposure."
         },
         {
@@ -297,7 +297,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-CLOCK-PRESSURE-V1.json",
           "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is deadline compression that punishes delay; this record is situated in a priest begins confessing complicity, then trustees demand names for legal triage."
         },
         {
@@ -309,7 +309,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-HIDDEN-RESISTANCE-V1.json",
           "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is covert counter-action under surface cooperation; this record is situated in an ex-partner confesses sabotage, but the conversation is pulled into custody leverage."
         },
         {
@@ -321,7 +321,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-MISREAD-SIGNAL-V1.json",
           "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is branch divergence caused by signal misinterpretation; this record is situated in a witness opens with remorse, then a detective forces timestamp reconciliation."
         },
         {
@@ -333,7 +333,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-PRIVATE-LOCK-V1.json",
           "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is gated information access controlling decisions; this record is situated in a surgeon confesses an altered chart, then administrators switch to liability containment."
         },
         {
@@ -345,7 +345,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-PUBLIC-REVEAL-V1.json",
           "summary": "A confession starts, is cut off, and gets rechanneled through fragments: each interrupted sentence becomes evidence that others weaponize before the speaker can finish the admission."
         },
         {
@@ -357,7 +357,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-CONFESS-STATUS-ASYMMETRY-V1.json",
           "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is uneven risk of speaking across rank positions; this record is situated in a sibling confesses theft, then the executor reroutes into probate duty and debts."
         },
         {
@@ -369,7 +369,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
           "summary": "a disclosure demand is made -> instead of responding to content, the respondent challenges the questioners standing to make the demand -> the questioner must either justify their right to ask, which delays the original question, or reassert the demand without justification, which appears authoritarian -> the exchange becomes a negotiation about the legitimacy of the question itself rather than about the information sought -> the exchange closes with either the original demand reinstated at higher tension or deflected into a legitimacy dispute"
         },
         {
@@ -381,7 +381,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-CHECKBACK-V1.json",
           "summary": "a disclosure demand is made and the respondent does not refuse -> instead, the respondent argues that disclosing now would be premature, dangerous, or counterproductive -> the argument for deferral is plausible enough that the questioner must choose between forcing immediate disclosure and accepting the risk of timing-dependent deferral -> the exchange closes with the disclosure either deferred to a future that the respondent controls, forced through with consequences that validate the respondents timing concern, or compromised to a partial-now-full-later arrangement"
         },
         {
@@ -393,7 +393,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-CLOCK-PRESSURE-V1.json",
           "summary": "a disclosure attempt begins with clear enough framing that the listener expects specific content -> emotion visibly interrupts the disclosure -> the listener must decide whether to press through the emotion or back off -> if they press, they risk appearing cruel; if they back off, the disclosure remains incomplete -> the exchange closes with the information partially revealed, deferred, or permanently buried under the emotional episode"
         },
         {
@@ -405,7 +405,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-HIDDEN-RESISTANCE-V1.json",
           "summary": "a direct question about personal knowledge or involvement is posed -> the respondent redirects to institutional protocol or professional obligation -> the questioner tests whether the cited rule actually covers the specific information requested -> the respondent either escalates the institutional framing or begins to expose the gap between the rule and their personal motivation for non-disclosure -> the exchange closes with the institutional shield either holding or exposed as personal avoidance dressed in procedural language"
         },
         {
@@ -417,7 +417,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-MISREAD-SIGNAL-V1.json",
           "summary": "a disclosure demand is made -> the respondent signals that the topic touches personal health, trauma, or protected experience -> social norms around these topics create a barrier the questioner must choose to cross or respect -> pressing further risks appearing insensitive or violating implicit social contracts -> the exchange closes with the questioner either respecting the boundary and losing access to the information or pressing through at social cost"
         },
         {
@@ -429,7 +429,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-PRIVATE-LOCK-V1.json",
           "summary": "a disclosure demand targets specific information -> the respondent begins an apparently responsive narrative -> the narrative reframes what the question is about by providing context, backstory, or alternative framing -> the specific information is either absent from the narrative, present but recontextualized to be harmless, or buried under so much context that its significance is neutralized -> the exchange closes with the questioner either satisfied by the narrative or recognizing that the story was an answer to a different question than the one they asked"
         },
         {
@@ -441,7 +441,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-PUBLIC-REVEAL-V1.json",
           "summary": "a demand for disclosure creates pressure to reveal something -> the respondent offers a partial truth that is technically accurate and significant enough to appear responsive -> the partial truth redirects attention away from the protected information -> the questioner must decide whether the disclosure is complete or whether to push further -> the exchange closes with the partial truth either accepted as sufficient or identified as strategic misdirection"
         },
         {
@@ -453,7 +453,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-DISCLOSE-STATUS-ASYMMETRY-V1.json",
           "summary": "a disclosure demand targets information the respondent possesses as a specialist -> the respondent provides a technically complete and accurate answer using domain-specific terminology -> the questioner cannot extract the practically relevant information from the technical shell -> asking for clarification either reveals the questioners ignorance or forces the respondent to simplify, which they can resist by claiming accuracy requires technical precision -> the exchange closes with the information technically disclosed but practically inaccessible"
         },
         {
@@ -465,7 +465,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-AFTERMATH-LEDGER-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is post-event accounting of harm and obligations; this record is situated in a captain obeys evacuation order while recording command negligence for tribunal use."
         },
         {
@@ -477,7 +477,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-CHECKBACK-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is reopening prior terms in a follow-up encounter; this record is situated in an employee signs a severance script but embeds whistleblower exhibits in the handoff."
         },
         {
@@ -489,7 +489,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-CLOCK-PRESSURE-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is deadline compression that punishes delay; this record is situated in a debtor accepts repayment terms yet routes every step through public audit witnesses."
         },
         {
@@ -501,7 +501,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-HIDDEN-RESISTANCE-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is covert counter-action under surface cooperation; this record is situated in a student follows a disciplinary contract while building an appeal packet in real time."
         },
         {
@@ -513,7 +513,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-MISREAD-SIGNAL-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is branch divergence caused by signal misinterpretation; this record is situated in a medic follows command protocol while quietly triaging the ignored casualty first."
         },
         {
@@ -525,7 +525,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-PRIVATE-LOCK-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is gated information access controlling decisions; this record is situated in a son agrees to family terms but reassigns asset control to an independent trustee."
         },
         {
@@ -537,7 +537,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-PUBLIC-REVEAL-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is witness exposure that converts private leverage into collective judgment; this record is situated in a defendant complies with gag order and shifts disclosures to admissible filings."
         },
         {
@@ -549,7 +549,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-HOSTILE-STATUS-ASYMMETRY-V1.json",
           "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is uneven risk of speaking across rank positions; this record is situated in a negotiator accepts a corridor search while tagging each breach for later sanctions."
         },
         {
@@ -561,7 +561,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-AFTERMATH-LEDGER-V1.json",
           "summary": "two separate authority channels issue directives that cannot both be followed -> the operative recognizes the contradiction before either authority does -> the time window for action closes faster than the communication channel can resolve the conflict -> the operative must select one directive and fabricate compliance with the other or find a third path that partially satisfies both -> the choice itself becomes the operatives political position going forward"
         },
         {
@@ -573,7 +573,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-CHECKBACK-V1.json",
           "summary": "mounting task density signals the commanders declining capacity before anyone names it -> a critical decision point arrives that the commander cannot process in time -> the handover instruction must be delivered as if it were a routine delegation rather than an admission of failure -> the subordinate must accept authority without hesitation that would signal the gap to others -> the scene closes with the subordinate now carrying decisions they were not prepared for"
         },
         {
@@ -585,7 +585,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
           "summary": "the specialist is incapacitated in a way that removes their physical capability but preserves their knowledge -> the procedure cannot wait for qualified help to arrive -> the specialist must decompose expert intuition into step-by-step verbal instruction in real time -> the untrained person must execute physical actions guided only by voice while managing their own fear -> the scene closes with the procedure complete or failed but the relationship between the two permanently altered by the intimacy of shared crisis"
         },
         {
@@ -597,7 +597,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
           "summary": "resource shortage reaches the threshold where rationing must be formalized -> the officer must deliver allocation criteria to a mixed audience with competing claims -> each criterion announced visibly benefits one faction and harms another -> objections arise faster than the officer can address them -> the scene closes with the rationing in effect but community cohesion damaged in ways that will outlast the shortage"
         },
         {
@@ -609,7 +609,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-PRIVATE-LOCK-V1.json",
           "summary": "standing orders are clear and recently confirmed by higher command -> field conditions reveal that compliance will produce the opposite of the intended outcome -> communication with command is degraded or too slow for real-time authorization -> the junior officer must issue a counter-instruction to their own team that contradicts what everyone was briefed to do -> the scene closes with the deviation in effect and the officer carrying sole accountability for a decision that command did not authorize"
         },
         {
@@ -621,7 +621,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-PUBLIC-REVEAL-V1.json",
           "summary": "arriving chaos forces immediate assessment -> bystander intercepts with personal urgency that conflicts with triage protocol -> the instructor must deliver classification without emotional negotiation -> each subsequent patient forces the instructor to re-assert the protocol against mounting resistance -> the scene closes when the bystander either assists or is physically removed from the decision perimeter"
         },
         {
@@ -633,7 +633,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INSTRUCT-STATUS-ASYMMETRY-V1.json",
           "summary": "prior betrayal is established or referenced so the trust deficit is active -> an urgent situation removes all alternative sources of guidance -> the instruction-giver must deliver directives knowing the recipient has reason to refuse -> the recipient must weigh compliance against the memory of deception in real time -> the scene closes with compliance that is visibly conditional and carries the residue of unresolved grievance"
         },
         {
@@ -645,7 +645,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-AFTERMATH-LEDGER-V1.json",
           "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is post-event accounting of harm and obligations; this record is situated in a hearing testimony is cut off by a procedural point that reassigns speaking order."
         },
         {
@@ -657,7 +657,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-CHECKBACK-V1.json",
           "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is reopening prior terms in a follow-up encounter; this record is situated in a rescue briefing is interrupted by a map correction that voids the current plan."
         },
         {
@@ -669,7 +669,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-CLOCK-PRESSURE-V1.json",
           "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is deadline compression that punishes delay; this record is situated in a reconciliation speech is seized by a budget alarm proving the promise is unfunded."
         },
         {
@@ -681,7 +681,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-HIDDEN-RESISTANCE-V1.json",
           "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is covert counter-action under surface cooperation; this record is situated in a plea explanation is interrupted with forensic timing evidence that flips suspicion."
         },
         {
@@ -693,7 +693,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-MISREAD-SIGNAL-V1.json",
           "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is branch divergence caused by signal misinterpretation; this record is situated in a labor vote update is cut by eligibility records that nullify half the ballots."
         },
         {
@@ -705,7 +705,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-PRIVATE-LOCK-V1.json",
           "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is gated information access controlling decisions; this record is situated in a memorial address is interrupted by a survivor who names suppressed witnesses."
         },
         {
@@ -717,7 +717,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-PUBLIC-REVEAL-V1.json",
           "summary": "During an active exchange, an interrupter seizes speaking rights by releasing a reveal artifact at a timing fault, forcing an immediate agenda rewrite under contested floor control."
         },
         {
@@ -729,7 +729,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-INTERRUPT-STATUS-ASYMMETRY-V1.json",
           "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is uneven risk of speaking across rank positions; this record is situated in a campaign rally Q&A is seized by an on-stage compliance subpoena."
         },
         {
@@ -741,7 +741,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-AFTERMATH-LEDGER-V1.json",
           "summary": "a seemingly sympathetic opening invites the target to elaborate their version -> the questioner requests specifics about timing, sequence, or witnesses -> each supplied detail creates a new verifiable claim that can be checked against known facts -> contradictions accumulate until the original story cannot hold its shape -> the exchange ends with the account either abandoned, modified, or stubbornly maintained at the cost of visible credibility"
         },
         {
@@ -753,7 +753,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-CHECKBACK-V1.json",
           "summary": "the questioner begins by getting agreement that a decision happened collectively -> they ask each participant what specifically they contributed to the decision -> individual answers start to diverge from the collective narrative -> the group must either maintain a unified account that individuals cannot personally sustain or fragment into individual self-preservation -> the exchange closes with collective solidarity either intact but individually costly or broken with individual positions now on record"
         },
         {
@@ -765,7 +765,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-CLOCK-PRESSURE-V1.json",
           "summary": "a request for expert judgment on a narrow technical matter opens the exchange -> the specialist provides an answer based on available information -> the questioner reveals additional data that complicates or contradicts the initial assessment -> the specialist must either revise their position, which signals initial carelessness, or defend it, which signals rigidity -> subsequent questions probe the revised or defended position for further vulnerabilities"
         },
         {
@@ -777,7 +777,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-HIDDEN-RESISTANCE-V1.json",
           "summary": "the questioner references a past favor or act of generosity in apparently casual reminiscence -> the conversational context makes the favor relevant to a current request -> the target recognizes that acknowledging the past favor creates an obligation they did not intend to accept -> refusing the current request now requires either denying the past favor, minimizing its significance, or accepting the debt while refusing to pay it -> any of these options damages the relationship or the targets self-image"
         },
         {
@@ -789,7 +789,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-MISREAD-SIGNAL-V1.json",
           "summary": "the questioner introduces an apparently abstract hypothetical -> the target engages with the hypothetical freely because it seems detached from their real situation -> the questioner adjusts the hypothetical to align more closely with actual events -> the target realizes too late that their answers have committed them to a position on the real issue -> the exchange closes with the target either accepting the implications or attempting an awkward reversal"
         },
         {
@@ -801,7 +801,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-PRIVATE-LOCK-V1.json",
           "summary": "apparent routine check-in opens the exchange -> the questioner references a specific event the target cannot deny knowing about -> each follow-up narrows the set of defensible answers -> the target must either confirm loyalty at personal cost or reveal the gap between stated and actual allegiance -> the exchange closes with a new constraint on the targets future freedom of action"
         },
         {
@@ -813,7 +813,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-PUBLIC-REVEAL-V1.json",
           "summary": "an apparently neutral question about values or priorities is posed -> the respondent commits to a principle -> the questioner introduces a case that makes the stated principle condemn an ally or reveal a past action -> attempts to qualify or retract the principle sound like moral cowardice -> the exchange closes with the respondent either sacrificing consistency or sacrificing loyalty"
         },
         {
@@ -825,7 +825,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
           "summary": "the questioner asks a question and receives an answer -> instead of following up, the questioner remains silent and attentive -> the silence creates pressure for the target to elaborate, qualify, or fill the gap -> each voluntary addition reveals priorities, anxieties, or information the target intended to withhold -> the questioner eventually responds to the accumulated voluntary disclosures rather than to the original answer"
         },
         {
@@ -837,7 +837,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-AFTERMATH-LEDGER-V1.json",
           "summary": "a present crisis or loss demands immediate comfort -> the speaker cannot provide immediate relief or reversal -> the speaker offers a vision of future resolution as the comfort mechanism -> the distressed party must decide whether the promised future is credible enough to provide present comfort -> the exchange closes with the future promise either providing functional hope, being rejected as too uncertain, or being accepted while both parties know it may not materialize"
         },
         {
@@ -849,7 +849,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-CHECKBACK-V1.json",
           "summary": "a crisis or fracture creates distress -> instead of offering verbal reassurance, the competent speaker begins taking practical action -> the action itself communicates that someone is in control and the situation is being managed -> the distressed party draws comfort from the visible competence rather than from promises or emotional validation -> the exchange closes with the competence display either successfully containing the distress, being exposed as performance when the situation exceeds the speakers actual capacity, or being resented because the distressed party needed emotional rather than practical response"
         },
         {
@@ -861,7 +861,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-CLOCK-PRESSURE-V1.json",
           "summary": "distress creates a need for safety or protection -> the protecting speaker offers safety contingent on compliance with specific conditions -> the conditions may be reasonable or may require the distressed party to sacrifice something they need to keep -> accepting the conditions provides safety at a cost; rejecting them leaves the threat operative -> the exchange closes with either conditional compliance, negotiation of the terms, or rejection that leaves both parties exposed"
         },
         {
@@ -873,7 +873,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-HIDDEN-RESISTANCE-V1.json",
           "summary": "distress or crisis creates a demand for reassurance -> the speaker offers comfort or a promise -> the context makes clear the speaker cannot control the outcome they are promising -> the listener must decide whether to accept the hollow comfort for its relational value or reject it for its practical emptiness -> the exchange closes with the promise either functioning as relational glue despite its emptiness or exposed as inadequate by the gap between what was promised and what can be delivered"
         },
         {
@@ -885,7 +885,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-MISREAD-SIGNAL-V1.json",
           "summary": "a distressed or vulnerable party needs to act or decide -> the reassuring speaker holds information that would change the decision but judges that sharing it now would cause harm -> the speaker offers reassurance that is technically true but informationally incomplete -> the protected party acts on incomplete information -> the exchange closes with the withheld information either remaining hidden, surfacing later to reveal the protection was also a form of control, or being discovered in ways that redefine the relationship"
         },
         {
@@ -897,7 +897,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-PRIVATE-LOCK-V1.json",
           "summary": "an abnormal or crisis situation is visibly present -> one speaker begins performing routine behavior or using normalcy language -> the performance creates a container that the other speaker can either enter or resist -> entering the normalization frame provides temporary relief but suppresses the crisis response -> resisting it acknowledges the crisis but loses the containment benefit -> the exchange closes with the normalization either holding as a functional strategy or breaking under the weight of the actual situation"
         },
         {
@@ -909,7 +909,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-PUBLIC-REVEAL-V1.json",
           "summary": "the distressed party needs reassurance that the comforter cannot deliver directly -> the comforter arranges for the comfort to arrive indirectly through a proxy person, object, or situation -> the distressed party receives the comfort but may not recognize its source -> the indirectness either protects both parties or creates a new form of distance -> the exchange closes with the proxy comfort either recognized and deepening the relationship, or unrecognized and preserving the distance that necessitated the proxy"
         },
         {
@@ -921,7 +921,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REASSURE-STATUS-ASYMMETRY-V1.json",
           "summary": "a fracture or crisis is known to both parties -> neither party names it directly -> both speakers perform normal interaction as if the fracture is not present -> the performance provides functional stability but prevents repair -> one party may eventually break the shared denial, forcing the other to either join in acknowledging the fracture or insist on maintaining the performance -> the exchange closes with the denial either holding as a mutual coping strategy or breaking under accumulated pressure to address the actual situation"
         },
         {
@@ -933,7 +933,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-AFTERMATH-LEDGER-V1.json",
           "summary": "the faction leader makes the allegiance request using the personal relationship as leverage -> the refuser acknowledges the relationship while identifying the boundary it cannot cross -> the mitigation offers personal fidelity that is genuine but structurally useless to the factions political needs -> the leader must decide whether the personal offer is enough or whether the refusal constitutes a severance -> the scene closes with the relationship redefined around a boundary that may or may not survive the political context"
         },
         {
@@ -945,7 +945,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-CHECKBACK-V1.json",
           "summary": "the recipient demands full intelligence access to make an operational decision -> the intelligence officer identifies the disclosure as a source-protection violation -> the refusal must be delivered without condescension while the mitigation offers a sanitized product that the recipient can evaluate for sufficiency -> the recipient must decide whether the sanitized version provides enough to act on or whether the refusal constitutes an obstruction -> the scene closes with the recipient proceeding on incomplete information whose gaps they can identify but not fill"
         },
         {
@@ -957,7 +957,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-CLOCK-PRESSURE-V1.json",
           "summary": "the order is delivered with full institutional authority -> the subordinate recognizes a flaw invisible from the officers vantage point -> the refusal must be delivered in language that preserves the officers public standing -> the alternative must be tactically credible enough that the officer can adopt it without appearing overruled -> the scene closes with a plan that neither party originally proposed and whose authorship remains ambiguous"
         },
         {
@@ -969,7 +969,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-HIDDEN-RESISTANCE-V1.json",
           "summary": "the advancement offer arrives framed as recognition and opportunity -> the professional identifies the embedded condition that crosses their ethical boundary -> the refusal must be delivered without moralizing in a way that would alienate the offering party -> the mitigation proposes a restructured arrangement that gives the organization what it needs without requiring the professional to cross the line -> the scene closes with the offering party weighing whether the restructured option serves their actual needs or whether the refusal was a disqualifying act"
         },
         {
@@ -981,7 +981,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-MISREAD-SIGNAL-V1.json",
           "summary": "rescuers reach the trapped person and begin extraction -> the trapped person assesses their own situation as unrecoverable or too costly relative to other survivors -> the refusal must override the rescuers institutional obligation to extract -> the redirection must be tactically specific enough that rescuers act on it rather than arguing -> the scene closes with the rescuers departing toward other survivors while the trapped person remains"
         },
         {
@@ -993,7 +993,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-PRIVATE-LOCK-V1.json",
           "summary": "the community invokes tradition to assign the ritual role -> the assigned person recognizes that performing the role would violate a personal boundary that has developed since the tradition was last enacted -> the refusal must honor the rituals importance to others while asserting the personal boundary -> the mitigation offers an alternative contribution that the community can incorporate without restructuring the entire ceremony -> the scene closes with the ritual proceeding in modified form and the communitys relationship to tradition slightly altered by the accommodation"
         },
         {
@@ -1005,7 +1005,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-PUBLIC-REVEAL-V1.json",
           "summary": "the investigator frames the request as civic or moral obligation -> the witness recognizes the danger of formal testimony but also the cost of total silence -> the witness refuses the official frame while opening a channel of indirect communication -> each oblique hint carries enough specificity to be actionable without crossing into testimony -> the scene closes with the investigator holding new leads whose source cannot be traced to a formal witness statement"
         },
         {
@@ -1017,7 +1017,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REFUSE-STATUS-ASYMMETRY-V1.json",
           "summary": "the diagnosis is delivered with clinical authority -> the patient absorbs the information and identifies the boundary of what they will accept -> the refusal targets the comprehensive protocol while the mitigation offers acceptance of a reduced scope -> the clinician must decide whether partial compliance is clinically meaningful or merely palliative theater -> the scene closes with a negotiated middle ground that satisfies neither party fully"
         },
         {
@@ -1029,7 +1029,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-AFTERMATH-LEDGER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-AFTERMATH-LEDGER-V1.json",
           "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is post-event accounting of harm and obligations; this record is situated in a former teammate re-enters via a tightly scoped night-shift duty no one else can cover."
         },
         {
@@ -1041,7 +1041,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-CHECKBACK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-CHECKBACK-V1.json",
           "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is reopening prior terms in a follow-up encounter; this record is situated in a sibling returns after estrangement through rotating hospice logistics."
         },
         {
@@ -1053,7 +1053,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-CLOCK-PRESSURE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-CLOCK-PRESSURE-V1.json",
           "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is deadline compression that punishes delay; this record is situated in a researcher rejoins a lab under monitored data-access probation."
         },
         {
@@ -1065,7 +1065,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-HIDDEN-RESISTANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-HIDDEN-RESISTANCE-V1.json",
           "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is covert counter-action under surface cooperation; this record is situated in a partner seeks reentry by rebuilding a damaged supplier relationship in plain view."
         },
         {
@@ -1077,7 +1077,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-MISREAD-SIGNAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-MISREAD-SIGNAL-V1.json",
           "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is branch divergence caused by signal misinterpretation; this record is situated in a dismissed aide returns through court-ordered transition work with full transcript logging."
         },
         {
@@ -1089,7 +1089,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-PRIVATE-LOCK-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-PRIVATE-LOCK-V1.json",
           "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is gated information access controlling decisions; this record is situated in a neighbor re-enters after harassment complaints through supervised building committee tasks."
         },
         {
@@ -1101,7 +1101,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-PUBLIC-REVEAL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-PUBLIC-REVEAL-V1.json",
           "summary": "A returning actor seeks reentry under public scrutiny, and each reveal event functions as a certification checkpoint that either opens, narrows, or revokes access rights."
         },
         {
@@ -1113,7 +1113,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-STATUS-ASYMMETRY-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\phrase_pattern_pack\\PPP-REPAIR-STATUS-ASYMMETRY-V1.json",
           "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is uneven risk of speaking across rank positions; this record is situated in a parent re-enters contact through school transport obligations and punctuality audits."
         }
       ]
@@ -1132,7 +1132,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-URGENT-INSTRUCTION-V1.json",
           "summary": "Urgent instruction in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must time-critical instruction must survive receiver-specific reinterpretation."
         },
         {
@@ -1144,7 +1144,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "Ceremonial aftershock triage is priority assignment after a public disruption where aid order must respect legitimacy hierarchy and collective optics."
         },
         {
@@ -1156,7 +1156,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-BAD-NEWS-WAIT-V1.json",
           "summary": "Ceremonial bad-news wait is sanctioned delay before public disclosure: people are forced to hold truth until protocol allows announcement, trading compassion for order stability."
         },
         {
@@ -1168,7 +1168,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-EVIDENCE-SEARCH-V1.json",
           "summary": "Ceremonial evidence search is admissibility choreography: evidence matters only when introduced through sanctioned order and witness protocol."
         },
         {
@@ -1180,7 +1180,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-FALSE-REASSURANCE-V1.json",
           "summary": "Ceremonial-formal false reassurance is a legitimacy maneuver: a sanctioned comfort claim secures public compliance before proof can be lawfully raised, creating precedent debt rather than temporary calm."
         },
         {
@@ -1192,7 +1192,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-FORCED-CONFESSION-V1.json",
           "summary": "Ceremonial forced confession is compelled admission under legitimized questioning where refusal itself becomes punishable public defiance."
         },
         {
@@ -1204,7 +1204,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-PREVIOLENCE-HUSH-V1.json",
           "summary": "In ceremonial-formal space scenes, previolence hush only becomes pair-specific when treat the silence as actionable data because formal order lets one speaker hold the floor long enough to redirect response hides danger inside stillness and the deciding question becomes which participant can force action only because order legitimizes it."
         },
         {
@@ -1216,7 +1216,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-PUBLIC-MASKING-V1.json",
           "summary": "Ceremonial public masking is reputation governance: characters preserve institutional legitimacy by performing an approved public script while hiding breach signals in plain sight."
         },
         {
@@ -1228,7 +1228,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-STATUS-NEGOTIATION-V1.json",
           "summary": "Ceremonial status negotiation is precedence bargaining under witness memory, where rank shifts require visible ritual concession."
         },
         {
@@ -1240,7 +1240,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "Ceremonial surveillance handoff is custodial transfer under protocol: oversight shifts through formal authority channels where chain-of-custody legitimacy matters as much as evidence itself."
         },
         {
@@ -1252,7 +1252,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-CERM-URGENT-INSTRUCTION-V1.json",
           "summary": "Ceremonial urgent instruction is emergency direction constrained by rank and rite: fast orders must still pass through sanctioned channels to be obeyable."
         },
         {
@@ -1264,7 +1264,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "The non-portable version of aftershock triage here is the one where collapse, darkness, and failing utilities make bad choices look temporarily unavoidable shapes the first move, keep the full cost invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly shapes the second, and which option disappears first when infrastructure fails settles the result."
         },
         {
@@ -1276,7 +1276,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-BAD-NEWS-WAIT-V1.json",
           "summary": "The non-portable version of bad-news wait here is the one where collapse, darkness, and failing utilities make bad choices look temporarily unavoidable shapes the first move, delay confirmation long enough to matter because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly shapes the second, and which option disappears first when infrastructure fails settles the result."
         },
         {
@@ -1288,7 +1288,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-EVIDENCE-SEARCH-V1.json",
           "summary": "Evidence search in decayed-neglected interior should read as impossible to transplant because pathing and timing obey structural risk changes the scene from the moment characters must retrieval plus interpretation must retain ambiguity and contamination risk."
         },
         {
@@ -1300,7 +1300,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-FALSE-REASSURANCE-V1.json",
           "summary": "In decayed-neglected interior scenes, false reassurance only becomes pair-specific when launch the comfort claim through collapse, darkness, and failing utilities make bad choices look temporarily unavoidable so the wrong reassurance buys one usable beat and the deciding question becomes which option disappears first when infrastructure fails."
         },
         {
@@ -1312,7 +1312,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-FORCED-CONFESSION-V1.json",
           "summary": "Write forced confession in decayed-neglected interior as a scene where close the speaker's cleaner exits by turning collapse, darkness, and failing utilities make bad choices look temporarily unavoidable into leverage instead of threat display; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1324,7 +1324,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-PREVIOLENCE-HUSH-V1.json",
           "summary": "The non-portable version of previolence hush here is the one where collapse, darkness, and failing utilities make bad choices look temporarily unavoidable shapes the first move, prevent a clean read of intent because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly shapes the second, and which option disappears first when infrastructure fails settles the result."
         },
         {
@@ -1336,7 +1336,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-PUBLIC-MASKING-V1.json",
           "summary": "Write public masking in decayed-neglected interior as a scene where give the audience a plausible public story because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable rewards the right surface performance; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1348,7 +1348,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-STATUS-NEGOTIATION-V1.json",
           "summary": "Status negotiation in decayed-neglected interior should read as impossible to transplant because pathing and timing obey structural risk changes the scene from the moment characters must rank shift requires enforceable concession artifact."
         },
         {
@@ -1360,7 +1360,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "In decayed-neglected interior scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable creates a dangerous transfer window and the deciding question becomes which option disappears first when infrastructure fails."
         },
         {
@@ -1372,7 +1372,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DECA-URGENT-INSTRUCTION-V1.json",
           "summary": "The non-portable version of urgent instruction here is the one where collapse, darkness, and failing utilities make bad choices look temporarily unavoidable shapes the first move, make echo-back or comprehension partial because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly shapes the second, and which option disappears first when infrastructure fails settles the result."
         },
         {
@@ -1384,7 +1384,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "Domestic aftershock triage is about allocating care, secrecy, and household function after a crisis when caretaking roles conflict."
         },
         {
@@ -1396,7 +1396,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-BAD-NEWS-WAIT-V1.json",
           "summary": "Domestic bad-news wait is a managed-disclosure scene where someone controls timing of truth to preserve short-term family stability."
         },
         {
@@ -1408,7 +1408,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-EVIDENCE-SEARCH-V1.json",
           "summary": "Evidence search in domestic-private room should read as impossible to transplant because kin hierarchy and household logistics override abstract role charts changes the scene from the moment characters must retrieval plus interpretation must retain ambiguity and contamination risk."
         },
         {
@@ -1420,7 +1420,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-FALSE-REASSURANCE-V1.json",
           "summary": "In domestic-private room scenes, false reassurance only becomes pair-specific when launch the comfort claim through home routines and family roles let somebody delay action without looking like they are delaying it so the wrong reassurance buys one usable beat and the deciding question becomes who can overrule whom inside the home."
         },
         {
@@ -1432,7 +1432,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-FORCED-CONFESSION-V1.json",
           "summary": "Domestic forced confession is a boundary-restoration scene where admission is compelled to re-establish safety rules inside ongoing cohabitation."
         },
         {
@@ -1444,7 +1444,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-PREVIOLENCE-HUSH-V1.json",
           "summary": "Previolence hush in domestic-private space is a control-access scene: the first usable move is to isolate vulnerable people and lock or open interior thresholds before anyone openly accuses."
         },
         {
@@ -1456,7 +1456,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-PUBLIC-MASKING-V1.json",
           "summary": "Write public masking in domestic-private room as a scene where give the audience a plausible public story because home routines and family roles let somebody delay action without looking like they are delaying it rewards the right surface performance; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1468,7 +1468,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-STATUS-NEGOTIATION-V1.json",
           "summary": "Status negotiation in domestic-private room should read as impossible to transplant because kin hierarchy and household logistics override abstract role charts changes the scene from the moment characters must rank shift requires enforceable concession artifact."
         },
         {
@@ -1480,7 +1480,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "In domestic-private room scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because home routines and family roles let somebody delay action without looking like they are delaying it creates a dangerous transfer window and the deciding question becomes who can overrule whom inside the home."
         },
         {
@@ -1492,7 +1492,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-DOMP-URGENT-INSTRUCTION-V1.json",
           "summary": "The non-portable version of urgent instruction here is the one where home routines and family roles let somebody delay action without looking like they are delaying it shapes the first move, make echo-back or comprehension partial because room ownership, privacy, and kin deference stop a clean cross-check shapes the second, and who can overrule whom inside the home settles the result."
         },
         {
@@ -1504,7 +1504,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "Aftershock triage in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must stabilization order must explicitly defer someone/something."
         },
         {
@@ -1516,7 +1516,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-BAD-NEWS-WAIT-V1.json",
           "summary": "Bad-news wait in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must decisions under informational lag must carry real cost."
         },
         {
@@ -1528,7 +1528,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-EVIDENCE-SEARCH-V1.json",
           "summary": "Industrial-hazardous evidence search is incident reconstruction under active risk, where clues are entangled with contamination and machine state."
         },
         {
@@ -1540,7 +1540,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-FALSE-REASSURANCE-V1.json",
           "summary": "This pair stops being a noun-swapped shell when make proof stall because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check and which safety step cannot be skipped without cascade cost decides whether the scene can stay stable."
         },
         {
@@ -1552,7 +1552,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-FORCED-CONFESSION-V1.json",
           "summary": "In industrial-hazardous site scenes, forced confession only becomes pair-specific when close the speaker's cleaner exits by turning safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous into leverage instead of threat display and the deciding question becomes which safety step cannot be skipped without cascade cost."
         },
         {
@@ -1564,7 +1564,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-PREVIOLENCE-HUSH-V1.json",
           "summary": "Previolence hush in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must restraint cues must change actionable threat geometry."
         },
         {
@@ -1576,7 +1576,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-PUBLIC-MASKING-V1.json",
           "summary": "In industrial-hazardous site scenes, public masking only becomes pair-specific when give the audience a plausible public story because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous rewards the right surface performance and the deciding question becomes which safety step cannot be skipped without cascade cost."
         },
         {
@@ -1588,7 +1588,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-STATUS-NEGOTIATION-V1.json",
           "summary": "Industrial-hazardous status negotiation is permit authority bargaining: rank shifts when someone can lawfully stop, vent, or restart dangerous systems."
         },
         {
@@ -1600,7 +1600,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INDH-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "This pair stops being a noun-swapped shell when keep the gap invisible in the moment because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check and which safety step cannot be skipped without cascade cost decides whether the scene can stay stable."
         },
         {
@@ -1612,7 +1612,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "Write aftershock triage in institutional corridor as a scene where force somebody to rank losses immediately because process, queue order, and partial clearance let a bad decision look temporarily official does not allow equal rescue; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1624,7 +1624,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-BAD-NEWS-WAIT-V1.json",
           "summary": "Write bad-news wait in institutional corridor as a scene where make somebody commit before certainty arrives because process, queue order, and partial clearance let a bad decision look temporarily official keeps the answer just out of reach; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1636,7 +1636,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-EVIDENCE-SEARCH-V1.json",
           "summary": "Institutional corridor evidence search is record-fragment reconciliation across gated spaces, queues, and partial permissions."
         },
         {
@@ -1648,7 +1648,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-FALSE-REASSURANCE-V1.json",
           "summary": "The non-portable version of false reassurance here is the one where process, queue order, and partial clearance let a bad decision look temporarily official shapes the first move, make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary shapes the second, and what can be said for record versus what must be implied settles the result."
         },
         {
@@ -1660,7 +1660,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-FORCED-CONFESSION-V1.json",
           "summary": "This pair stops being a noun-swapped shell when make sincerity impossible to test cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary and what can be said for record versus what must be implied decides whether the scene can stay stable."
         },
         {
@@ -1672,7 +1672,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-PREVIOLENCE-HUSH-V1.json",
           "summary": "Write previolence hush in institutional corridor as a scene where treat the silence as actionable data because process, queue order, and partial clearance let a bad decision look temporarily official hides danger inside stillness; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1684,7 +1684,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-PUBLIC-MASKING-V1.json",
           "summary": "This pair stops being a noun-swapped shell when keep insiders from exposing the lie cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary and what can be said for record versus what must be implied decides whether the scene can stay stable."
         },
         {
@@ -1696,7 +1696,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-STATUS-NEGOTIATION-V1.json",
           "summary": "Institutional corridor status negotiation is credential-and-priority bargaining over who may authorize exceptions in a queued system."
         },
         {
@@ -1708,7 +1708,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "The non-portable version of surveillance handoff here is the one where process, queue order, and partial clearance let a bad decision look temporarily official shapes the first move, keep the gap invisible in the moment because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary shapes the second, and what can be said for record versus what must be implied settles the result."
         },
         {
@@ -1720,7 +1720,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-INST-URGENT-INSTRUCTION-V1.json",
           "summary": "Write urgent instruction in institutional corridor as a scene where split the order into relay steps because process, queue order, and partial clearance let a bad decision look temporarily official prevents one clean command from landing everywhere; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1732,7 +1732,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "This pair stops being a noun-swapped shell when keep the full cost invisible in the moment because face-saving etiquette and managed access keep the contradiction indirect and which rank signals convert directly into actionable advantage decides whether the scene can stay stable."
         },
         {
@@ -1744,7 +1744,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-BAD-NEWS-WAIT-V1.json",
           "summary": "This pair stops being a noun-swapped shell when delay confirmation long enough to matter because face-saving etiquette and managed access keep the contradiction indirect and which rank signals convert directly into actionable advantage decides whether the scene can stay stable."
         },
         {
@@ -1756,7 +1756,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-EVIDENCE-SEARCH-V1.json",
           "summary": "The non-portable version of evidence search here is the one where polite surface behavior and service buffering let the wrong person hold the scene a little longer shapes the first move, keep the clue provisional because face-saving etiquette and managed access keep the contradiction indirect shapes the second, and which rank signals convert directly into actionable advantage settles the result."
         },
         {
@@ -1768,7 +1768,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-FALSE-REASSURANCE-V1.json",
           "summary": "Write false reassurance in luxury status space as a scene where launch the comfort claim through polite surface behavior and service buffering let the wrong person hold the scene a little longer so the wrong reassurance buys one usable beat; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1780,7 +1780,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-FORCED-CONFESSION-V1.json",
           "summary": "Forced confession in luxury status space should read as impossible to transplant because status display and service choreography police what can happen openly changes the scene from the moment characters must speech is extracted by leverage under constrained alternatives."
         },
         {
@@ -1792,7 +1792,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-PREVIOLENCE-HUSH-V1.json",
           "summary": "This pair stops being a noun-swapped shell when prevent a clean read of intent because face-saving etiquette and managed access keep the contradiction indirect and which rank signals convert directly into actionable advantage decides whether the scene can stay stable."
         },
         {
@@ -1804,7 +1804,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-PUBLIC-MASKING-V1.json",
           "summary": "Public masking in luxury status space should read as impossible to transplant because status display and service choreography police what can happen openly changes the scene from the moment characters must surface-safe behavior must conceal operational intent."
         },
         {
@@ -1816,7 +1816,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-STATUS-NEGOTIATION-V1.json",
           "summary": "The non-portable version of status negotiation here is the one where polite surface behavior and service buffering let the wrong person hold the scene a little longer shapes the first move, keep the new hierarchy unstable until it is ratified because face-saving etiquette and managed access keep the contradiction indirect shapes the second, and which rank signals convert directly into actionable advantage settles the result."
         },
         {
@@ -1828,7 +1828,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "Write surveillance handoff in luxury status space as a scene where decide where coverage overlaps or breaks because polite surface behavior and service buffering let the wrong person hold the scene a little longer creates a dangerous transfer window; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1840,7 +1840,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-LUXS-URGENT-INSTRUCTION-V1.json",
           "summary": "This pair stops being a noun-swapped shell when make echo-back or comprehension partial because face-saving etiquette and managed access keep the contradiction indirect and which rank signals convert directly into actionable advantage decides whether the scene can stay stable."
         },
         {
@@ -1852,7 +1852,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "Write aftershock triage in subterranean enclosed space as a scene where force somebody to rank losses immediately because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly does not allow equal rescue; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1864,7 +1864,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-BAD-NEWS-WAIT-V1.json",
           "summary": "Write bad-news wait in subterranean enclosed space as a scene where make somebody commit before certainty arrives because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly keeps the answer just out of reach; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1876,7 +1876,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-EVIDENCE-SEARCH-V1.json",
           "summary": "Subterranean evidence search is a contamination-and-orientation extraction scene where clues degrade under touch, moisture, and misrouting."
         },
         {
@@ -1888,7 +1888,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-FALSE-REASSURANCE-V1.json",
           "summary": "The non-portable version of false reassurance here is the one where darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly shapes the first move, make proof stall because limited light, broken orientation, and chokepoints keep proof partial and delayed shapes the second, and what becomes unverifiable once orientation certainty drops settles the result."
         },
         {
@@ -1900,7 +1900,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-FORCED-CONFESSION-V1.json",
           "summary": "This pair stops being a noun-swapped shell when make sincerity impossible to test cleanly because limited light, broken orientation, and chokepoints keep proof partial and delayed and what becomes unverifiable once orientation certainty drops decides whether the scene can stay stable."
         },
         {
@@ -1912,7 +1912,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-PREVIOLENCE-HUSH-V1.json",
           "summary": "Write previolence hush in subterranean enclosed space as a scene where treat the silence as actionable data because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly hides danger inside stillness; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1924,7 +1924,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-PUBLIC-MASKING-V1.json",
           "summary": "This pair stops being a noun-swapped shell when keep insiders from exposing the lie cleanly because limited light, broken orientation, and chokepoints keep proof partial and delayed and what becomes unverifiable once orientation certainty drops decides whether the scene can stay stable."
         },
         {
@@ -1936,7 +1936,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-STATUS-NEGOTIATION-V1.json",
           "summary": "Subterranean status negotiation is an access-and-orientation bargain where rank is traded for route authority and light custody."
         },
         {
@@ -1948,7 +1948,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "The non-portable version of surveillance handoff here is the one where darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly shapes the first move, keep the gap invisible in the moment because limited light, broken orientation, and chokepoints keep proof partial and delayed shapes the second, and what becomes unverifiable once orientation certainty drops settles the result."
         },
         {
@@ -1960,7 +1960,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-SUBE-URGENT-INSTRUCTION-V1.json",
           "summary": "Write urgent instruction in subterranean enclosed space as a scene where split the order into relay steps because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly prevents one clean command from landing everywhere; otherwise the family burden never actually changes outcome."
         },
         {
@@ -1972,7 +1972,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "This pair stops being a noun-swapped shell when keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat and what changes when the next stop arrives decides whether the scene can stay stable."
         },
         {
@@ -1984,7 +1984,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-BAD-NEWS-WAIT-V1.json",
           "summary": "Transit bad-news wait is delay under motion: truth is withheld until arrival, connection, or safe stop because disclosure mid-route would trigger dangerous or irreversible movement reactions."
         },
         {
@@ -1996,7 +1996,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-EVIDENCE-SEARCH-V1.json",
           "summary": "Transit evidence search is a moving-custody extraction scene where clues are fragmented across stops, vehicles, and short-lived witnesses."
         },
         {
@@ -2008,7 +2008,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-FALSE-REASSURANCE-V1.json",
           "summary": "Transport-transit false reassurance is a movement trap: a comfort claim is timed to a route window so people keep moving past the last easy verification point."
         },
         {
@@ -2020,7 +2020,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-FORCED-CONFESSION-V1.json",
           "summary": "Forced confession in transport-transit node should read as impossible to transplant because route clock and confined movement windows control escalation timing changes the scene from the moment characters must speech is extracted by leverage under constrained alternatives."
         },
         {
@@ -2032,7 +2032,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-PREVIOLENCE-HUSH-V1.json",
           "summary": "This pair stops being a noun-swapped shell when prevent a clean read of intent because the next stop, platform split, or closed door keeps the truth from being tested in the same beat and what changes when the next stop arrives decides whether the scene can stay stable."
         },
         {
@@ -2044,7 +2044,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-PUBLIC-MASKING-V1.json",
           "summary": "Transit public masking is crowd-flow camouflage: characters hide intent by blending with route behavior while using movement segmentation to prevent full-context scrutiny."
         },
         {
@@ -2056,7 +2056,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-STATUS-NEGOTIATION-V1.json",
           "summary": "Transit status negotiation is schedule leverage bargaining where rank is won by controlling transfer timing, tickets, and witness flow."
         },
         {
@@ -2068,7 +2068,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "Transit surveillance handoff is tracking continuity across moving zones: watch responsibility transfers at route boundaries where blind intervals and jurisdiction changes create exploitable gaps."
         },
         {
@@ -2080,7 +2080,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-TRNS-URGENT-INSTRUCTION-V1.json",
           "summary": "Transit urgent instruction is split-second routing under moving constraints: commands must account for vehicle state, stop windows, and crowd momentum."
         },
         {
@@ -2092,7 +2092,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "Aftershock triage in public urban zone should read as impossible to transplant because visibility, rumor spread, and contested ground change decisions faster than intention can catch up changes the scene from the moment characters must stabilization order must explicitly defer someone/something."
         },
         {
@@ -2104,7 +2104,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-BAD-NEWS-WAIT-V1.json",
           "summary": "Bad-news wait in public urban zone should read as impossible to transplant because visibility, rumor spread, and contested ground change decisions faster than intention can catch up changes the scene from the moment characters must decisions under informational lag must carry real cost."
         },
         {
@@ -2116,7 +2116,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-EVIDENCE-SEARCH-V1.json",
           "summary": "Write evidence search in public urban zone as a scene where decide what to touch, preserve, or risk because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth changes which clue is still usable; otherwise the family burden never actually changes outcome."
         },
         {
@@ -2128,7 +2128,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-FALSE-REASSURANCE-V1.json",
           "summary": "This pair stops being a noun-swapped shell when make proof stall because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version and who controls the narrative once others observe decides whether the scene can stay stable."
         },
         {
@@ -2140,7 +2140,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-FORCED-CONFESSION-V1.json",
           "summary": "In public urban zone scenes, forced confession only becomes pair-specific when close the speaker's cleaner exits by turning crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth into leverage instead of threat display and the deciding question becomes who controls the narrative once others observe."
         },
         {
@@ -2152,7 +2152,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-PREVIOLENCE-HUSH-V1.json",
           "summary": "Previolence hush in public urban zone should read as impossible to transplant because visibility, rumor spread, and contested ground change decisions faster than intention can catch up changes the scene from the moment characters must restraint cues must change actionable threat geometry."
         },
         {
@@ -2164,7 +2164,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-PUBLIC-MASKING-V1.json",
           "summary": "In public urban zone scenes, public masking only becomes pair-specific when give the audience a plausible public story because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth rewards the right surface performance and the deciding question becomes who controls the narrative once others observe."
         },
         {
@@ -2176,7 +2176,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-STATUS-NEGOTIATION-V1.json",
           "summary": "Write status negotiation in public urban zone as a scene where put a concession or proof token on the table because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth decides what rank movement even looks like; otherwise the family burden never actually changes outcome."
         },
         {
@@ -2188,7 +2188,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "This pair stops being a noun-swapped shell when keep the gap invisible in the moment because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version and who controls the narrative once others observe decides whether the scene can stay stable."
         },
         {
@@ -2200,7 +2200,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-URBN-URGENT-INSTRUCTION-V1.json",
           "summary": "Urgent instruction in public urban zone should read as impossible to transplant because visibility, rumor spread, and contested ground change decisions faster than intention can catch up changes the scene from the moment characters must time-critical instruction must survive receiver-specific reinterpretation."
         },
         {
@@ -2212,7 +2212,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-AFTERSHOCK-TRIAGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-AFTERSHOCK-TRIAGE-V1.json",
           "summary": "Wilderness aftershock triage is about choosing movement-viable survivors first when weather and extraction windows make equal care impossible."
         },
         {
@@ -2224,7 +2224,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-BAD-NEWS-WAIT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-BAD-NEWS-WAIT-V1.json",
           "summary": "Wilderness bad-news wait is a pre-confirmation decision scene where teams must commit route choices before signal certainty is possible."
         },
         {
@@ -2236,7 +2236,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-EVIDENCE-SEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-EVIDENCE-SEARCH-V1.json",
           "summary": "Evidence search in wilderness exposure terrain should read as impossible to transplant because terrain, weather, and exposure keep changing what counts as a survivable decision changes the scene from the moment characters must retrieval plus interpretation must retain ambiguity and contamination risk."
         },
         {
@@ -2248,7 +2248,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-FALSE-REASSURANCE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-FALSE-REASSURANCE-V1.json",
           "summary": "In wilderness exposure terrain scenes, false reassurance only becomes pair-specific when launch the comfort claim through distance, weather noise, and terrain misread let a bad call look briefly plausible so the wrong reassurance buys one usable beat and the deciding question becomes how exposure clocks rewrite what is affordable."
         },
         {
@@ -2260,7 +2260,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-FORCED-CONFESSION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-FORCED-CONFESSION-V1.json",
           "summary": "Wilderness forced confession is a survival-credibility scene where admission is compelled to recalculate route risk and group viability."
         },
         {
@@ -2272,7 +2272,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-PREVIOLENCE-HUSH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-PREVIOLENCE-HUSH-V1.json",
           "summary": "Previolence hush in wilderness exposure is a survival-reading scene: the first usable move is to relocate quietly to defensible ground before anyone names a threat, because wind, distance, and broken sightlines make spoken certainty late."
         },
         {
@@ -2284,7 +2284,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-PUBLIC-MASKING-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-PUBLIC-MASKING-V1.json",
           "summary": "Write public masking in wilderness exposure terrain as a scene where give the audience a plausible public story because distance, weather noise, and terrain misread let a bad call look briefly plausible rewards the right surface performance; otherwise the family burden never actually changes outcome."
         },
         {
@@ -2296,7 +2296,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-STATUS-NEGOTIATION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-STATUS-NEGOTIATION-V1.json",
           "summary": "Status negotiation in wilderness exposure terrain should read as impossible to transplant because terrain, weather, and exposure keep changing what counts as a survivable decision changes the scene from the moment characters must rank shift requires enforceable concession artifact."
         },
         {
@@ -2308,7 +2308,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
           "summary": "In wilderness exposure terrain scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window and the deciding question becomes how exposure clocks rewrite what is affordable."
         },
         {
@@ -2320,7 +2320,7 @@
             "rights": "owned",
             "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-URGENT-INSTRUCTION-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\scene_lexicon_pack\\SLX-WILD-URGENT-INSTRUCTION-V1.json",
           "summary": "The non-portable version of urgent instruction here is the one where distance, weather noise, and terrain misread let a bad call look briefly plausible shapes the first move, make echo-back or comprehension partial because sightlines, footing, and exposure keep proof partial until the cost is already arriving shapes the second, and how exposure clocks rewrite what is affordable settles the result."
         }
       ]
@@ -2339,7 +2339,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CMD-SIEGE-CAPTAIN-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-CMD-SIEGE-CAPTAIN-V1.json",
           "summary": "Stress pushes toward ledger language, ration math, and explicit sacrifice ordering."
         },
         {
@@ -2351,7 +2351,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-BRT-RESEARCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-BRT-RESEARCH-V1.json",
           "summary": "Stress increases citation density and defensive qualifiers around every inference."
         },
         {
@@ -2363,7 +2363,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-BRT-SEMINAR-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-BRT-SEMINAR-V1.json",
           "summary": "Stress sharpens into rhetorical traps, clipped concessions, and pointed irony."
         },
         {
@@ -2375,7 +2375,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CHR-POLITICIAN-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-CHR-POLITICIAN-V1.json",
           "summary": "Stress adds slogan recursion and selective personal disclosure to retain coalition."
         },
         {
@@ -2387,7 +2387,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CHR-STAR-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-CHR-STAR-V1.json",
           "summary": "Stress causes brand-protective evasions, abrupt candor spikes, then self-myth repair."
         },
         {
@@ -2399,7 +2399,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CLP-DETECTIVE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-CLP-DETECTIVE-V1.json",
           "summary": "Stress narrows utterances to timestamps, verbs, and contradiction checks."
         },
         {
@@ -2411,7 +2411,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CLP-DISPATCH-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-CLP-DISPATCH-V1.json",
           "summary": "Stress compresses into protocol codes, queue triage, and repeat-back discipline."
         },
         {
@@ -2423,7 +2423,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CMD-FIELD-LEADER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-CMD-FIELD-LEADER-V1.json",
           "summary": "Under pressure, compresses to time stamps and fallback branches instead of motivational talk."
         },
         {
@@ -2435,7 +2435,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EVS-SURVIVOR-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-EVS-SURVIVOR-V1.json",
           "summary": "Stress fragments chronology, swaps pronouns, and retreats into sensory shards."
         },
         {
@@ -2447,7 +2447,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EVS-WITNESS-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-EVS-WITNESS-V1.json",
           "summary": "Stress produces legal hedges, self-corrections, and narrow answer framing."
         },
         {
@@ -2459,7 +2459,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EXH-HOUSEHOLD-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-EXH-HOUSEHOLD-V1.json",
           "summary": "Stress shortens patience into task lists, clipped reminders, and guilt flashes."
         },
         {
@@ -2471,7 +2471,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EXH-MEDIC-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-EXH-MEDIC-V1.json",
           "summary": "Stress shifts to clipped triage calls and moral-injury aftershocks between tasks."
         },
         {
@@ -2483,7 +2483,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-GRD-DETAIL-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-GRD-DETAIL-V1.json",
           "summary": "Stress hardens into territorial directives and preemptive boundary setting."
         },
         {
@@ -2495,7 +2495,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-GRD-SECOND-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-GRD-SECOND-V1.json",
           "summary": "Stress creates terse mediation language and loyalty tests for wavering allies."
         },
         {
@@ -2507,7 +2507,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-IDF-JUDGE-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-IDF-JUDGE-V1.json",
           "summary": "Stress tightens language into doctrine-first holdings with reduced narrative latitude."
         },
         {
@@ -2519,7 +2519,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-IDF-REFORMER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-IDF-REFORMER-V1.json",
           "summary": "Stress shifts toward uncompromising clauses and impatience with symbolic gestures."
         },
         {
@@ -2531,7 +2531,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-MSC-CULT-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-MSC-CULT-V1.json",
           "summary": "Stress drops warmth and reveals conditional acceptance plus punishment cues."
         },
         {
@@ -2543,7 +2543,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-MSC-PATRON-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-MSC-PATRON-V1.json",
           "summary": "Stress reveals transactional scorekeeping and threat of withdrawal."
         },
         {
@@ -2555,7 +2555,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-SPR-CONFESSOR-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-SPR-CONFESSOR-V1.json",
           "summary": "Stress narrows into doctrine recitation and reduced empathic paraphrase."
         },
         {
@@ -2567,7 +2567,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-SPR-VOWED-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-SPR-VOWED-V1.json",
           "summary": "Stress compresses speech into vow formulas, refusals, and embodied endurance."
         },
         {
@@ -2579,7 +2579,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-VOL-GANG-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-VOL-GANG-V1.json",
           "summary": "Stress spikes into taunts, overpromises, and sudden status panic."
         },
         {
@@ -2591,7 +2591,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-VOL-WARLORD-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-VOL-WARLORD-V1.json",
           "summary": "Stress toggles between paranoid purges and grand strategic proclamations."
         },
         {
@@ -2603,7 +2603,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-WRM-CAREGIVER-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-WRM-CAREGIVER-V1.json",
           "summary": "Stress trims warmth into brisk practicality but preserves nonjudgmental tone."
         },
         {
@@ -2615,7 +2615,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-WRM-CREW-CHIEF-V1.json",
+          "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-WRM-CREW-CHIEF-V1.json",
           "summary": "Stress sharpens into no-nonsense coaching and triaged encouragement."
         }
       ]

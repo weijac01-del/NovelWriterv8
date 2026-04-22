@@ -1,0 +1,16 @@
+{
+  "document_type": "batch_refresh_target",
+  "target_id": "BRTGT-BRRUN-PROJ-BATCH-002-001-002",
+  "run_id": "BRRUN-PROJ-BATCH-002-001",
+  "project_id": "PROJ-BATCH-002",
+  "requested_order_index": 1,
+  "chapter_id": "CH-011",
+  "packet_id": "CPKT-011",
+  "status": "failed",
+  "version_id": null,
+  "operation_receipt_id": null,
+  "prior_version_id": "VER-110",
+  "compare_version_id": "VER-110",
+  "writing_studio_path": null,
+  "error": "Upstream gate blocked refresh."
+}

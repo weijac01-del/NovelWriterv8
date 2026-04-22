@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "id": "LEDGER-BF2027",
+    "type": "continuity_ledger",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-04-22",
+    "updated": "2026-04-22",
+    "depends_on": [
+      "SPEC-45D811"
+    ],
+    "tags": [
+      "continuity_ledger"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Continuity ledger for 'SPEC-45D811'"
+  },
+  "entities": [
+    {
+      "entity_id": "CHAR-DA015F",
+      "entity_type": "character",
+      "name": "Cartographer",
+      "details": "Role: protagonist. Arc: Transformation from resistance to embracing quiet vs cartographer."
+    },
+    {
+      "entity_id": "LOC-E733AA",
+      "entity_type": "location",
+      "name": "Literary Fiction setting anchored to quiet",
+      "details": "Location in Literary Fiction setting anchored to quiet."
+    },
+    {
+      "entity_id": "LOC-97F298",
+      "entity_type": "location",
+      "name": "Secondary location",
+      "details": "Location in Literary Fiction setting anchored to quiet."
+    }
+  ],
+  "timeline": [
+    {
+      "event_id": "EVT-23470A",
+      "summary": "Chapter 1: Chapter 1 (271 words drafted)",
+      "chapter_ref": "CH-F19109"
+    },
+    {
+      "event_id": "EVT-BF2065",
+      "summary": "Chapter 2: Chapter 2 (178 words drafted)",
+      "chapter_ref": "CH-E92E6D"
+    },
+    {
+      "event_id": "EVT-D85E38",
+      "summary": "Chapter 3: Chapter 3 (178 words drafted)",
+      "chapter_ref": "CH-DCFA2F"
+    },
+    {
+      "event_id": "EVT-42DD9E",
+      "summary": "Chapter 4: Chapter 4 (178 words drafted)",
+      "chapter_ref": "CH-13EB10"
+    },
+    {
+      "event_id": "EVT-07826B",
+      "summary": "Chapter 5: Chapter 5 (178 words drafted)",
+      "chapter_ref": "CH-68BA24"
+    },
+    {
+      "event_id": "EVT-8E6FF3",
+      "summary": "Chapter 6: Chapter 6 (217 words drafted)",
+      "chapter_ref": "CH-4CB402"
+    },
+    {
+      "event_id": "EVT-689BA1",
+      "summary": "Chapter 7: Chapter 7 (178 words drafted)",
+      "chapter_ref": "CH-EA859E"
+    },
+    {
+      "event_id": "EVT-28C8B5",
+      "summary": "Chapter 8: Chapter 8 (178 words drafted)",
+      "chapter_ref": "CH-A24EB3"
+    },
+    {
+      "event_id": "EVT-84D3EE",
+      "summary": "Chapter 9: Chapter 9 (178 words drafted)",
+      "chapter_ref": "CH-CD07E2"
+    },
+    {
+      "event_id": "EVT-29E7D4",
+      "summary": "Chapter 10: Chapter 10 (178 words drafted)",
+      "chapter_ref": "CH-40F533"
+    },
+    {
+      "event_id": "EVT-0B2B7B",
+      "summary": "Chapter 11: Chapter 11 (178 words drafted)",
+      "chapter_ref": "CH-C84A6D"
+    },
+    {
+      "event_id": "EVT-C51CFE",
+      "summary": "Chapter 12: Chapter 12 (233 words drafted)",
+      "chapter_ref": "CH-B1C405"
+    }
+  ],
+  "setup_payoff": [
+    {
+      "setup": "quiet vs cartographer setup",
+      "payoff": "payoff"
+    }
+  ],
+  "unresolved_threads": [
+    "What drives Cartographer?"
+  ]
+}

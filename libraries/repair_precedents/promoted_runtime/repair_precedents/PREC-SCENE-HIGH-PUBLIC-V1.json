@@ -27,7 +27,7 @@
     "Test the repaired scene for reader-visible squeeze: the pressure should be felt through action and consequence, not announced.",
     "Check that visible stakes, resistance, and timing all reinforce one another after the repair."
   ],
-  "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\scene_pressure_failure\\PREC-SCENE-HIGH-PUBLIC-V1.json",
   "summary": "Pressure engine: Treats the defect as public squeeze restoration on the page rather than as invisible note cleanup.",
   "support_strength": "high"
 }

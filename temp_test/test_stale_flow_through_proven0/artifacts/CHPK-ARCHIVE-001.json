@@ -1,0 +1,1390 @@
+{
+  "metadata": {
+    "id": "CHPK-ARCHIVE-001",
+    "type": "chapter_packet",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-03-27",
+    "depends_on": [
+      "SPEC-000001",
+      "PLAN-SPEC-000001-001"
+    ],
+    "tags": [
+      "chapter-packet",
+      "proj-001",
+      "planned"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Governed chapter packet for Archive Siege Chapter 1."
+  },
+  "packet_id": "CHPK-ARCHIVE-001",
+  "chapter_id": "CH-ARCHIVE-001",
+  "chapter_number": 1,
+  "title": "Inventory of the Dead",
+  "queue_state": "planned",
+  "approval_status": "pending",
+  "spec_id": "SPEC-000001",
+  "spec_revision_id": "SPEC-000001",
+  "governed_by_spec_revision_id": "SPEC-000001",
+  "governing_matrix": {
+    "spec_revision_id": "SPEC-000001",
+    "framework_id": "save-the-cat",
+    "predraft_refs": {
+      "structure_model": {
+        "ref_id": "predraft:structure_model",
+        "ref_type": "predraft_artifact",
+        "label": "Structure model",
+        "artifact_id": "STRUCT-000001",
+        "revision_id": "STRUCT-000001",
+        "summary": "Archive Siege structure model governing beats, pacing, and chapter-to-beat mapping.",
+        "governance_mode": "locked-upstream",
+        "rights_posture": "owned"
+      },
+      "scene_plan": {
+        "ref_id": "predraft:scene_plan",
+        "ref_type": "predraft_artifact",
+        "label": "Scene plan",
+        "artifact_id": "SCENES-000001",
+        "revision_id": "SCENES-000001",
+        "summary": "Archive Siege chapter and scene plan governed by the locked Novel Spec.",
+        "governance_mode": "locked-upstream",
+        "rights_posture": "owned"
+      },
+      "character_map": {
+        "ref_id": "predraft:character_map",
+        "ref_type": "predraft_artifact",
+        "label": "Character map",
+        "artifact_id": "CHARMAP-000001",
+        "revision_id": "CHARMAP-000001",
+        "summary": "Archive Siege character map for direct pre-draft cast control.",
+        "governance_mode": "locked-upstream",
+        "rights_posture": "owned"
+      },
+      "relationship_map": {
+        "ref_id": "predraft:relationship_map",
+        "ref_type": "predraft_artifact",
+        "label": "Relationship map",
+        "artifact_id": "RELMAP-000001",
+        "revision_id": "RELMAP-000001",
+        "summary": "Archive Siege relationship map tied directly to the governing spec.",
+        "governance_mode": "locked-upstream",
+        "rights_posture": "owned"
+      },
+      "world_rules": {
+        "ref_id": "predraft:world_rules",
+        "ref_type": "predraft_artifact",
+        "label": "World rules",
+        "artifact_id": "WORLD-000001",
+        "revision_id": "WORLD-000001",
+        "summary": "Archive Siege world rules artifact surfaced as a real pre-draft control surface.",
+        "governance_mode": "locked-upstream",
+        "rights_posture": "owned"
+      },
+      "planning_notes": {
+        "ref_id": "predraft:planning_notes",
+        "ref_type": "predraft_artifact",
+        "label": "Planning notes",
+        "artifact_id": "NOTES-000001",
+        "revision_id": "NOTES-000001",
+        "summary": "Archive Siege planning notes connecting spec, runtime controls, QA posture, and export posture.",
+        "governance_mode": "locked-upstream",
+        "rights_posture": "owned"
+      }
+    },
+    "structure_obligations": [
+      {
+        "obligation_id": "struct:001:beat",
+        "category": "structure",
+        "label": "Opening Image beat must stay visible.",
+        "summary": "Chapter 1 must perform the 'Opening Image' structural job set by the active framework.",
+        "source_ref_ids": [
+          "predraft:structure_model",
+          "predraft:scene_plan"
+        ],
+        "expected_signals": [
+          "Opening Image",
+          "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory."
+        ]
+      },
+      {
+        "obligation_id": "struct:001:pacing",
+        "category": "structure",
+        "label": "Pacing expectation must remain legible.",
+        "summary": "Deliver the opening image beat while honoring GB-THRILLER-PSYCHOLOGICAL-V1 pacing and SP-SUSPENSE-CLIPPED-V1 line pressure.",
+        "source_ref_ids": [
+          "predraft:structure_model"
+        ],
+        "expected_signals": [
+          "Deliver the opening image beat while honoring GB-THRILLER-PSYCHOLOGICAL-V1 pacing and SP-SUSPENSE-CLIPPED-V1 line pressure."
+        ]
+      }
+    ],
+    "scene_obligations": [
+      {
+        "obligation_id": "scene:001:summary",
+        "category": "scene",
+        "label": "Chapter summary obligation",
+        "summary": "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+        "source_ref_ids": [
+          "predraft:scene_plan"
+        ],
+        "expected_signals": [
+          "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory."
+        ]
+      },
+      {
+        "obligation_id": "scene:001:pov",
+        "category": "scene",
+        "label": "POV obligation",
+        "summary": "Maintain close control through Mara Vale.",
+        "source_ref_ids": [
+          "predraft:scene_plan"
+        ],
+        "expected_signals": [
+          "Mara Vale"
+        ]
+      },
+      {
+        "obligation_id": "scene:001:events",
+        "category": "scene",
+        "label": "Key events obligation",
+        "summary": "Key planning events must remain visible in some form on the page.",
+        "source_ref_ids": [
+          "predraft:scene_plan"
+        ],
+        "expected_signals": [
+          "Riot ledger changes in cold storage",
+          "Checksum mismatch appears where none should exist",
+          "Mara quietly preserves an illicit local copy"
+        ]
+      },
+      {
+        "obligation_id": "scene:001:length",
+        "category": "scene",
+        "label": "Target length obligation",
+        "summary": "Aim for roughly 7600 words while preserving clarity.",
+        "source_ref_ids": [
+          "predraft:scene_plan"
+        ],
+        "expected_signals": [
+          "7600"
+        ]
+      }
+    ],
+    "cast_obligations": [
+      {
+        "obligation_id": "cast:CHAR-000001:001",
+        "category": "cast",
+        "label": "Mara Vale must stay legible.",
+        "summary": "Mara Vale serves as protagonist / municipal archivist. Arc pressure should honor 'Rule-bound custodian to public defender of contested truth' and needs 'Accept that truth needs allies, not just procedures.'.",
+        "source_ref_ids": [
+          "predraft:character_map",
+          "predraft:scene_plan"
+        ],
+        "expected_signals": [
+          "Mara Vale",
+          "Rule-bound custodian to public defender of contested truth",
+          "Accept that truth needs allies, not just procedures."
+        ]
+      }
+    ],
+    "relationship_obligations": [
+      {
+        "obligation_id": "relationship:REL-000001:001",
+        "category": "relationship",
+        "label": "Frictional investigative alliance",
+        "summary": "Mara needs Jonah's reach while distrusting his appetite for spectacle. Hidden tension: Each suspects the other could still trade truth for survival.",
+        "source_ref_ids": [
+          "predraft:relationship_map",
+          "predraft:character_map"
+        ],
+        "expected_signals": [
+          "Mara needs Jonah's reach while distrusting his appetite for spectacle.",
+          "Trust must advance through verified evidence rather than emotional confession.",
+          "Their alliance should sharpen public-risk stakes, not dilute them."
+        ]
+      }
+    ],
+    "world_rule_obligations": [
+      {
+        "obligation_id": "world:WRLD-000001:001",
+        "category": "world",
+        "label": "civic-record-governance",
+        "summary": "Every official public-memory update should pass through a signed provenance chain. Cost: Tampering requires either insider access or a detectable checksum discontinuity. Exception: Cold storage mirror gaps create narrow windows where unauthorized edits can hide before replication.",
+        "source_ref_ids": [
+          "predraft:world_rules",
+          "predraft:planning_notes"
+        ],
+        "expected_signals": [
+          "Every official public-memory update should pass through a signed provenance chain.",
+          "Tampering requires either insider access or a detectable checksum discontinuity.",
+          "Scene construction and QA should make chain-of-custody consequences visible whenever records change."
+        ]
+      },
+      {
+        "obligation_id": "world:WRLD-000002:001",
+        "category": "world",
+        "label": "memory-market-economy",
+        "summary": "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records. Cost: When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage. Exception: Emergency injunctions can temporarily seal records, which power blocs exploit as cover.",
+        "source_ref_ids": [
+          "predraft:world_rules",
+          "predraft:planning_notes"
+        ],
+        "expected_signals": [
+          "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records.",
+          "When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage.",
+          "Drafts should treat market pressure as a system of leverage, not a magic rewrite button."
+        ]
+      }
+    ],
+    "runtime_control_obligations": [
+      {
+        "ref_id": "runtime:story_architecture.framework_id",
+        "ref_type": "runtime_control",
+        "label": "Save the Cat",
+        "artifact_id": "save-the-cat",
+        "revision_id": "save-the-cat",
+        "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      },
+      {
+        "ref_id": "runtime:runtime_controls.genre_bundle_id",
+        "ref_type": "runtime_control",
+        "label": "gb_thriller_psychological_v1",
+        "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+        "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+        "summary": "Thriller / Psychological Thriller bundle focused on a tense, twist-forward descent into doubt where perception is weaponized.",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      },
+      {
+        "ref_id": "runtime:runtime_controls.style_preset_id",
+        "ref_type": "runtime_control",
+        "label": "sp_suspense_clipped_v1",
+        "artifact_id": "SP-SUSPENSE-CLIPPED-V1",
+        "revision_id": "SP-SUSPENSE-CLIPPED-V1",
+        "summary": "Taut, clipped prose with sharp scene turns and steady tension.",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      },
+      {
+        "ref_id": "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "ref_type": "runtime_control",
+        "label": "Industrial Hazardous \u2014 urgent instruction",
+        "artifact_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+        "revision_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+        "summary": "Urgent instruction in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must time-critical instruction must survive receiver-specific reinterpretation.",
+        "governance_mode": "validated-promoted",
+        "rights_posture": "owned"
+      },
+      {
+        "ref_id": "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "ref_type": "runtime_control",
+        "label": "Semantic fidelity gating",
+        "artifact_id": "ERP-SEMANTIC-GATING-V1",
+        "revision_id": "ERP-SEMANTIC-GATING-V1",
+        "summary": "Block generic abstraction drift during drafting and revision.",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      },
+      {
+        "ref_id": "runtime:runtime_controls.selected_packs.narrative_graph_id",
+        "ref_type": "runtime_control",
+        "label": "interaction_motif_graph",
+        "artifact_id": "NG-INTERACTION-MOTIFS-V1",
+        "revision_id": "NG-INTERACTION-MOTIFS-V1",
+        "summary": "abstraction_only",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      }
+    ],
+    "editorial_posture": {
+      "revision_priorities": [
+        {
+          "priority": "developmental",
+          "goal": "Keep the archive-governance machinery dramatic and legible without turning scenes into exposition dumps.",
+          "guardrail": "Do not weaken evidence-chain causality or public stakes to simplify scenes."
+        },
+        {
+          "priority": "continuity",
+          "goal": "Preserve stable record provenance, custody, and political timeline facts across every chapter.",
+          "guardrail": "No revision may introduce an unexplained archive-state contradiction."
+        },
+        {
+          "priority": "line",
+          "goal": "Maintain clipped suspense pressure aligned to the selected style preset and voice controls.",
+          "guardrail": "Avoid ornamental prose that blurs investigative clarity."
+        }
+      ],
+      "non_regression_constraints": [
+        "Locked story framework beats remain visible in chapter construction.",
+        "Imported runtime packs remain abstraction-only when rights are unknown.",
+        "Revision must not erase surfaced continuity obligations or QA trace."
+      ],
+      "export_posture": {
+        "working_bundle": {
+          "scope": "project",
+          "required_artifacts": [
+            "novel_spec",
+            "structure_model",
+            "scene_plan",
+            "character_map",
+            "relationship_map",
+            "world_rules",
+            "planning_notes",
+            "chapter_packet"
+          ],
+          "audit_notes": [
+            "Checkpoint and working exports must retain the surfaced upstream planning matrix.",
+            "Runtime-control provenance must remain visible in working bundles."
+          ]
+        },
+        "release_bundle": {
+          "scope": "release",
+          "required_artifacts": [
+            "novel_spec",
+            "scene_plan",
+            "chapter_packet",
+            "continuity_ledger",
+            "qa_results",
+            "revision_log",
+            "editorial_brief",
+            "export_manifest"
+          ],
+          "audit_notes": [
+            "Release exports must include the locked spec snapshot and QA/revision evidence.",
+            "Release manifest must state the originality-safe posture for imported packs."
+          ]
+        }
+      },
+      "runtime_control_notes": [
+        "Framework, genre, and style defaults are surfaced as explicit controls rather than hidden generation settings.",
+        "Imported extraction packs remain inspectable and editable, but unknown-rights packs stay in structured abstraction mode."
+      ]
+    }
+  },
+  "planning_row_id": "PLAN-SPEC-000001-001",
+  "structure_artifact_id": "STRUCT-000001",
+  "scene_plan_artifact_id": "SCENES-000001",
+  "planning_snapshot": {
+    "structure_role": "Opening Image",
+    "pov": "Mara Vale",
+    "target_words": 7600,
+    "summary": "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+    "key_events": [
+      "Riot ledger changes in cold storage",
+      "Checksum mismatch appears where none should exist",
+      "Mara quietly preserves an illicit local copy"
+    ],
+    "emotional_arc": "Professional certainty fractures into private alarm.",
+    "governed_by_spec_revision_id": "SPEC-000001"
+  },
+  "runtime_controls_snapshot": {
+    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+    "selected_packs": {
+      "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+      "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+      "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+      "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+      "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+      "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+    },
+    "control_notes": [
+      "Framework, genre, and style defaults are surfaced as explicit controls rather than hidden generation settings.",
+      "Imported extraction packs remain inspectable and editable, but unknown-rights packs stay in structured abstraction mode."
+    ]
+  },
+  "trace_metadata": {
+    "framework_id": "save-the-cat",
+    "framework_notes": "Archive Siege defaults to a commercial thriller frame with visible catalyst, midpoint reversal, all-is-lost pressure, and final-image accountability.",
+    "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+    "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
+    "project_id": "PROJ-001",
+    "project_title": "Archive Siege",
+    "predraft_refs": {
+      "structure_artifact_id": "STRUCT-000001",
+      "structure_model_id": "STRUCT-000001",
+      "scene_plan_artifact_id": "SCENES-000001",
+      "scene_plan_id": "SCENES-000001",
+      "character_map_artifact_id": "CHARMAP-000001",
+      "character_map_id": "CHARMAP-000001",
+      "relationship_map_artifact_id": "RELMAP-000001",
+      "relationship_map_id": "RELMAP-000001",
+      "world_rules_artifact_id": "WORLD-000001",
+      "world_rules_id": "WORLD-000001",
+      "planning_notes_artifact_id": "NOTES-000001",
+      "planning_notes_id": "NOTES-000001",
+      "predraft_revision_ids": {
+        "structure_model": "STRUCT-000001",
+        "scene_plan": "SCENES-000001",
+        "character_map": "CHARMAP-000001",
+        "relationship_map": "RELMAP-000001",
+        "world_rules": "WORLD-000001",
+        "planning_notes": "NOTES-000001"
+      }
+    },
+    "qa_expectations": [
+      "Maintain the active Archive Siege story posture.",
+      "Make the Opening Image role legible in chapter architecture."
+    ],
+    "editorial_context": {
+      "rights_posture": "Imported packs remain abstraction-only when rights are unknown.",
+      "story_contract": "Current governing contract for Archive Siege."
+    },
+    "generation_mode": "locked-spec-driven",
+    "governing_matrix_ref_ids": [
+      "structure_model",
+      "scene_plan",
+      "character_map",
+      "relationship_map",
+      "world_rules",
+      "planning_notes",
+      "runtime:story_architecture.framework_id",
+      "runtime:runtime_controls.genre_bundle_id",
+      "runtime:runtime_controls.style_preset_id",
+      "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+      "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+      "runtime:runtime_controls.selected_packs.narrative_graph_id"
+    ],
+    "workflow_mode": "hybrid",
+    "compiled_governing_snapshot_id": "GSNAP-SPEC-000001",
+    "reconcile": {
+      "status": "required",
+      "freshness_state": "stale",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ]
+    }
+  },
+  "manuscript_html": "<p>Mara Vale trusted the archive more than she trusted any elected official in the city, which was why the casualty list made her nauseous before she could explain it.</p><p>The dead boy's name had been there at midnight. By dawn, the line carried a blank registry token and a timestamp no one in cold storage was authorized to touch.</p>",
+  "manuscript_revision_ids": [
+    "MANU-000001"
+  ],
+  "chapter_draft_versions": [],
+  "active_chapter_draft_version_id": null,
+  "chapter_freshness_state": "fresh",
+  "continuity_proposals": [],
+  "qa_gate_results": [
+    {
+      "gate_id": "pov-consistency",
+      "label": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "blocking": true,
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "expected_signals": [
+        "Mara Vale"
+      ],
+      "observed_signals": [
+        "Mara Vale"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "gate_id": "chapter-plan-alignment",
+      "label": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "blocking": true,
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "expected_signals": [
+        "Opening Image",
+        "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+        "Deliver the opening image beat while honoring GB-THRILLER-PSYCHOLOGICAL-V1 pacing and SP-SUSPENSE-CLIPPED-V1 line pressure.",
+        "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+        "Mara Vale",
+        "Riot ledger changes in cold storage",
+        "Checksum mismatch appears where none should exist",
+        "7600"
+      ],
+      "observed_signals": [
+        "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+        "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+        "Mara Vale"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "gate_id": "locked-spec-compliance",
+      "label": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "blocking": true,
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "expected_signals": [
+        "Every official public-memory update should pass through a signed provenance chain.",
+        "Tampering requires either insider access or a detectable checksum discontinuity.",
+        "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records.",
+        "When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage.",
+        "Mara Vale",
+        "Rule-bound custodian to public defender of contested truth"
+      ],
+      "observed_signals": [
+        "archive"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "gate_id": "continuity-conflict-detection",
+      "label": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "blocking": true,
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "expected_signals": [
+        "Mara needs Jonah's reach while distrusting his appetite for spectacle.",
+        "Trust must advance through verified evidence rather than emotional confession.",
+        "Every official public-memory update should pass through a signed provenance chain.",
+        "Tampering requires either insider access or a detectable checksum discontinuity.",
+        "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records.",
+        "When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage."
+      ],
+      "observed_signals": [
+        "committed continuity clear"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "gate_id": "repetition-line-warning",
+      "label": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "blocking": true,
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "expected_signals": [
+        "Save the Cat",
+        "gb_thriller_psychological_v1",
+        "sp_suspense_clipped_v1",
+        "Industrial Hazardous \u2014 urgent instruction",
+        "Semantic fidelity gating",
+        "interaction_motif_graph"
+      ],
+      "observed_signals": [
+        "provenance mentions: 0"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "gate_id": "safety-originality-posture",
+      "label": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "blocking": true,
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "expected_signals": [
+        "direct-structured",
+        "direct-structured",
+        "direct-structured",
+        "validated-promoted",
+        "direct-structured",
+        "direct-structured"
+      ],
+      "observed_signals": [
+        "structured abstraction mode preserved"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    }
+  ],
+  "revision_tasks": [],
+  "revision_lane_summary": [
+    {
+      "lane": "developmental",
+      "open_count": 0,
+      "completed_count": 0,
+      "rejected_count": 0
+    },
+    {
+      "lane": "continuity",
+      "open_count": 0,
+      "completed_count": 0,
+      "rejected_count": 0
+    },
+    {
+      "lane": "line",
+      "open_count": 0,
+      "completed_count": 0,
+      "rejected_count": 0
+    }
+  ],
+  "blocking_reasons": [
+    "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+  ],
+  "regeneration_budget": 2,
+  "regeneration_used": 0,
+  "state_history": [
+    {
+      "state": "planned",
+      "changed_at": "2026-03-27T12:01:00+00:00",
+      "note": "Bootstrapped from locked spec and approved planning row."
+    }
+  ],
+  "revision_id": "CHPK-ARCHIVE-001",
+  "parent_revision": null,
+  "revision_history": [
+    "CHPK-ARCHIVE-001"
+  ],
+  "updated_by": "project-seed",
+  "updated_at": "2026-03-27T12:00:00+00:00",
+  "mode_metadata": {
+    "workflow_mode": "hybrid",
+    "default_mode": true,
+    "stronger_lock_posture": false,
+    "mode_note": "Balanced governance with flexible upstream documents, impact-aware changes, and explicit governing baseline approval.",
+    "active_document_stack": [
+      "premise",
+      "market_positioning",
+      "beat_sheet",
+      "character_documents",
+      "continuity_ledger",
+      "chapter_drafts",
+      "editorial_assessment",
+      "revision_plan"
+    ],
+    "hidden_document_types": [],
+    "required_before_drafting": [
+      "premise",
+      "market_positioning",
+      "beat_sheet",
+      "character_documents"
+    ],
+    "mode_set_at": "",
+    "mode_origin": "project_record"
+  },
+  "compiled_governing_snapshot": {
+    "snapshot_id": "GSNAP-SPEC-000001",
+    "source_document_ids": [
+      "SPEC-000001",
+      "STRUCT-000001",
+      "SCENES-000001"
+    ],
+    "compiled_from_revision_id": "SPEC-000001",
+    "lock_status": "locked",
+    "freshness_state": "fresh",
+    "reconcile_state": "not_required",
+    "stale_reasons": []
+  },
+  "governance": {
+    "lifecycle_state": "active",
+    "review_state": "unreviewed",
+    "governing_state": "non_governing",
+    "freshness_state": "stale",
+    "readiness_state": "failed",
+    "reconcile_state": "required",
+    "export_state": "blocked",
+    "compatibility_fields": {
+      "queue_state": "planned",
+      "approval_status": "pending"
+    },
+    "notes": [
+      "Chapter Brief approval governs the paired chapter draft.",
+      "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit.",
+      "Current blocking reasons prevent export and require explicit reconcile or revision."
+    ]
+  },
+  "dependencies": [
+    {
+      "document_id": "SPEC-000001",
+      "document_type": "novel_spec",
+      "relation": "governs",
+      "impact_level": "blocking",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "The approved Blueprint governs the chapter brief and downstream draft."
+    },
+    {
+      "document_id": "PLAN-SPEC-000001-001",
+      "document_type": "planning_row",
+      "relation": "derives_from",
+      "impact_level": "material",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "The chapter brief derives from the approved Planning Studio scene card."
+    },
+    {
+      "document_id": "GSNAP-SPEC-000001",
+      "document_type": "compiled_governing_snapshot",
+      "relation": "snapshots",
+      "impact_level": "blocking",
+      "freshness_state": "stale",
+      "reconcile_state": "required",
+      "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs."
+    },
+    {
+      "document_id": "STRUCT-000001",
+      "document_type": "predraft_artifact",
+      "relation": "references",
+      "impact_level": "advisory",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Predraft reference 'Structure model' remains part of the chapter brief evidence set."
+    },
+    {
+      "document_id": "SCENES-000001",
+      "document_type": "predraft_artifact",
+      "relation": "references",
+      "impact_level": "advisory",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Predraft reference 'Scene plan' remains part of the chapter brief evidence set."
+    },
+    {
+      "document_id": "CHARMAP-000001",
+      "document_type": "predraft_artifact",
+      "relation": "references",
+      "impact_level": "advisory",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Predraft reference 'Character map' remains part of the chapter brief evidence set."
+    },
+    {
+      "document_id": "RELMAP-000001",
+      "document_type": "predraft_artifact",
+      "relation": "references",
+      "impact_level": "advisory",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Predraft reference 'Relationship map' remains part of the chapter brief evidence set."
+    },
+    {
+      "document_id": "WORLD-000001",
+      "document_type": "predraft_artifact",
+      "relation": "references",
+      "impact_level": "advisory",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Predraft reference 'World rules' remains part of the chapter brief evidence set."
+    },
+    {
+      "document_id": "NOTES-000001",
+      "document_type": "predraft_artifact",
+      "relation": "references",
+      "impact_level": "advisory",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Predraft reference 'Planning notes' remains part of the chapter brief evidence set."
+    }
+  ],
+  "chapter_brief": {
+    "document_id": "BRIEF-CHPK-ARCHIVE-001",
+    "document_type": "chapter_brief",
+    "planning_row_id": "PLAN-SPEC-000001-001",
+    "governed_by_spec_revision_id": "SPEC-000001",
+    "planning_snapshot": {
+      "structure_role": "Opening Image",
+      "pov": "Mara Vale",
+      "target_words": 7600,
+      "summary": "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+      "key_events": [
+        "Riot ledger changes in cold storage",
+        "Checksum mismatch appears where none should exist",
+        "Mara quietly preserves an illicit local copy"
+      ],
+      "emotional_arc": "Professional certainty fractures into private alarm.",
+      "governed_by_spec_revision_id": "SPEC-000001"
+    },
+    "governing_matrix": {
+      "spec_revision_id": "SPEC-000001",
+      "framework_id": "save-the-cat",
+      "predraft_refs": {
+        "structure_model": {
+          "ref_id": "predraft:structure_model",
+          "ref_type": "predraft_artifact",
+          "label": "Structure model",
+          "artifact_id": "STRUCT-000001",
+          "revision_id": "STRUCT-000001",
+          "summary": "Archive Siege structure model governing beats, pacing, and chapter-to-beat mapping.",
+          "governance_mode": "locked-upstream",
+          "rights_posture": "owned"
+        },
+        "scene_plan": {
+          "ref_id": "predraft:scene_plan",
+          "ref_type": "predraft_artifact",
+          "label": "Scene plan",
+          "artifact_id": "SCENES-000001",
+          "revision_id": "SCENES-000001",
+          "summary": "Archive Siege chapter and scene plan governed by the locked Novel Spec.",
+          "governance_mode": "locked-upstream",
+          "rights_posture": "owned"
+        },
+        "character_map": {
+          "ref_id": "predraft:character_map",
+          "ref_type": "predraft_artifact",
+          "label": "Character map",
+          "artifact_id": "CHARMAP-000001",
+          "revision_id": "CHARMAP-000001",
+          "summary": "Archive Siege character map for direct pre-draft cast control.",
+          "governance_mode": "locked-upstream",
+          "rights_posture": "owned"
+        },
+        "relationship_map": {
+          "ref_id": "predraft:relationship_map",
+          "ref_type": "predraft_artifact",
+          "label": "Relationship map",
+          "artifact_id": "RELMAP-000001",
+          "revision_id": "RELMAP-000001",
+          "summary": "Archive Siege relationship map tied directly to the governing spec.",
+          "governance_mode": "locked-upstream",
+          "rights_posture": "owned"
+        },
+        "world_rules": {
+          "ref_id": "predraft:world_rules",
+          "ref_type": "predraft_artifact",
+          "label": "World rules",
+          "artifact_id": "WORLD-000001",
+          "revision_id": "WORLD-000001",
+          "summary": "Archive Siege world rules artifact surfaced as a real pre-draft control surface.",
+          "governance_mode": "locked-upstream",
+          "rights_posture": "owned"
+        },
+        "planning_notes": {
+          "ref_id": "predraft:planning_notes",
+          "ref_type": "predraft_artifact",
+          "label": "Planning notes",
+          "artifact_id": "NOTES-000001",
+          "revision_id": "NOTES-000001",
+          "summary": "Archive Siege planning notes connecting spec, runtime controls, QA posture, and export posture.",
+          "governance_mode": "locked-upstream",
+          "rights_posture": "owned"
+        }
+      },
+      "structure_obligations": [
+        {
+          "obligation_id": "struct:001:beat",
+          "category": "structure",
+          "label": "Opening Image beat must stay visible.",
+          "summary": "Chapter 1 must perform the 'Opening Image' structural job set by the active framework.",
+          "source_ref_ids": [
+            "predraft:structure_model",
+            "predraft:scene_plan"
+          ],
+          "expected_signals": [
+            "Opening Image",
+            "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory."
+          ]
+        },
+        {
+          "obligation_id": "struct:001:pacing",
+          "category": "structure",
+          "label": "Pacing expectation must remain legible.",
+          "summary": "Deliver the opening image beat while honoring GB-THRILLER-PSYCHOLOGICAL-V1 pacing and SP-SUSPENSE-CLIPPED-V1 line pressure.",
+          "source_ref_ids": [
+            "predraft:structure_model"
+          ],
+          "expected_signals": [
+            "Deliver the opening image beat while honoring GB-THRILLER-PSYCHOLOGICAL-V1 pacing and SP-SUSPENSE-CLIPPED-V1 line pressure."
+          ]
+        }
+      ],
+      "scene_obligations": [
+        {
+          "obligation_id": "scene:001:summary",
+          "category": "scene",
+          "label": "Chapter summary obligation",
+          "summary": "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory.",
+          "source_ref_ids": [
+            "predraft:scene_plan"
+          ],
+          "expected_signals": [
+            "Mara discovers a casualty record that changed between shifts, proving the archive is rewriting a riot victim out of civic memory."
+          ]
+        },
+        {
+          "obligation_id": "scene:001:pov",
+          "category": "scene",
+          "label": "POV obligation",
+          "summary": "Maintain close control through Mara Vale.",
+          "source_ref_ids": [
+            "predraft:scene_plan"
+          ],
+          "expected_signals": [
+            "Mara Vale"
+          ]
+        },
+        {
+          "obligation_id": "scene:001:events",
+          "category": "scene",
+          "label": "Key events obligation",
+          "summary": "Key planning events must remain visible in some form on the page.",
+          "source_ref_ids": [
+            "predraft:scene_plan"
+          ],
+          "expected_signals": [
+            "Riot ledger changes in cold storage",
+            "Checksum mismatch appears where none should exist",
+            "Mara quietly preserves an illicit local copy"
+          ]
+        },
+        {
+          "obligation_id": "scene:001:length",
+          "category": "scene",
+          "label": "Target length obligation",
+          "summary": "Aim for roughly 7600 words while preserving clarity.",
+          "source_ref_ids": [
+            "predraft:scene_plan"
+          ],
+          "expected_signals": [
+            "7600"
+          ]
+        }
+      ],
+      "cast_obligations": [
+        {
+          "obligation_id": "cast:CHAR-000001:001",
+          "category": "cast",
+          "label": "Mara Vale must stay legible.",
+          "summary": "Mara Vale serves as protagonist / municipal archivist. Arc pressure should honor 'Rule-bound custodian to public defender of contested truth' and needs 'Accept that truth needs allies, not just procedures.'.",
+          "source_ref_ids": [
+            "predraft:character_map",
+            "predraft:scene_plan"
+          ],
+          "expected_signals": [
+            "Mara Vale",
+            "Rule-bound custodian to public defender of contested truth",
+            "Accept that truth needs allies, not just procedures."
+          ]
+        }
+      ],
+      "relationship_obligations": [
+        {
+          "obligation_id": "relationship:REL-000001:001",
+          "category": "relationship",
+          "label": "Frictional investigative alliance",
+          "summary": "Mara needs Jonah's reach while distrusting his appetite for spectacle. Hidden tension: Each suspects the other could still trade truth for survival.",
+          "source_ref_ids": [
+            "predraft:relationship_map",
+            "predraft:character_map"
+          ],
+          "expected_signals": [
+            "Mara needs Jonah's reach while distrusting his appetite for spectacle.",
+            "Trust must advance through verified evidence rather than emotional confession.",
+            "Their alliance should sharpen public-risk stakes, not dilute them."
+          ]
+        }
+      ],
+      "world_rule_obligations": [
+        {
+          "obligation_id": "world:WRLD-000001:001",
+          "category": "world",
+          "label": "civic-record-governance",
+          "summary": "Every official public-memory update should pass through a signed provenance chain. Cost: Tampering requires either insider access or a detectable checksum discontinuity. Exception: Cold storage mirror gaps create narrow windows where unauthorized edits can hide before replication.",
+          "source_ref_ids": [
+            "predraft:world_rules",
+            "predraft:planning_notes"
+          ],
+          "expected_signals": [
+            "Every official public-memory update should pass through a signed provenance chain.",
+            "Tampering requires either insider access or a detectable checksum discontinuity.",
+            "Scene construction and QA should make chain-of-custody consequences visible whenever records change."
+          ]
+        },
+        {
+          "obligation_id": "world:WRLD-000002:001",
+          "category": "world",
+          "label": "memory-market-economy",
+          "summary": "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records. Cost: When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage. Exception: Emergency injunctions can temporarily seal records, which power blocs exploit as cover.",
+          "source_ref_ids": [
+            "predraft:world_rules",
+            "predraft:planning_notes"
+          ],
+          "expected_signals": [
+            "Memory-market licenses can expose fragments of civic history but cannot legally overwrite official records.",
+            "When market buyers influence records anyway, the city absorbs public trust and electoral legitimacy damage.",
+            "Drafts should treat market pressure as a system of leverage, not a magic rewrite button."
+          ]
+        }
+      ],
+      "runtime_control_obligations": [
+        {
+          "ref_id": "runtime:story_architecture.framework_id",
+          "ref_type": "runtime_control",
+          "label": "Save the Cat",
+          "artifact_id": "save-the-cat",
+          "revision_id": "save-the-cat",
+          "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+          "governance_mode": "direct-structured",
+          "rights_posture": "owned"
+        },
+        {
+          "ref_id": "runtime:runtime_controls.genre_bundle_id",
+          "ref_type": "runtime_control",
+          "label": "gb_thriller_psychological_v1",
+          "artifact_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+          "revision_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
+          "summary": "Thriller / Psychological Thriller bundle focused on a tense, twist-forward descent into doubt where perception is weaponized.",
+          "governance_mode": "direct-structured",
+          "rights_posture": "owned"
+        },
+        {
+          "ref_id": "runtime:runtime_controls.style_preset_id",
+          "ref_type": "runtime_control",
+          "label": "sp_suspense_clipped_v1",
+          "artifact_id": "SP-SUSPENSE-CLIPPED-V1",
+          "revision_id": "SP-SUSPENSE-CLIPPED-V1",
+          "summary": "Taut, clipped prose with sharp scene turns and steady tension.",
+          "governance_mode": "direct-structured",
+          "rights_posture": "owned"
+        },
+        {
+          "ref_id": "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+          "ref_type": "runtime_control",
+          "label": "Industrial Hazardous \u2014 urgent instruction",
+          "artifact_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+          "revision_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+          "summary": "Urgent instruction in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must time-critical instruction must survive receiver-specific reinterpretation.",
+          "governance_mode": "validated-promoted",
+          "rights_posture": "owned"
+        },
+        {
+          "ref_id": "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+          "ref_type": "runtime_control",
+          "label": "Semantic fidelity gating",
+          "artifact_id": "ERP-SEMANTIC-GATING-V1",
+          "revision_id": "ERP-SEMANTIC-GATING-V1",
+          "summary": "Block generic abstraction drift during drafting and revision.",
+          "governance_mode": "direct-structured",
+          "rights_posture": "owned"
+        },
+        {
+          "ref_id": "runtime:runtime_controls.selected_packs.narrative_graph_id",
+          "ref_type": "runtime_control",
+          "label": "interaction_motif_graph",
+          "artifact_id": "NG-INTERACTION-MOTIFS-V1",
+          "revision_id": "NG-INTERACTION-MOTIFS-V1",
+          "summary": "abstraction_only",
+          "governance_mode": "direct-structured",
+          "rights_posture": "owned"
+        }
+      ],
+      "editorial_posture": {
+        "revision_priorities": [
+          {
+            "priority": "developmental",
+            "goal": "Keep the archive-governance machinery dramatic and legible without turning scenes into exposition dumps.",
+            "guardrail": "Do not weaken evidence-chain causality or public stakes to simplify scenes."
+          },
+          {
+            "priority": "continuity",
+            "goal": "Preserve stable record provenance, custody, and political timeline facts across every chapter.",
+            "guardrail": "No revision may introduce an unexplained archive-state contradiction."
+          },
+          {
+            "priority": "line",
+            "goal": "Maintain clipped suspense pressure aligned to the selected style preset and voice controls.",
+            "guardrail": "Avoid ornamental prose that blurs investigative clarity."
+          }
+        ],
+        "non_regression_constraints": [
+          "Locked story framework beats remain visible in chapter construction.",
+          "Imported runtime packs remain abstraction-only when rights are unknown.",
+          "Revision must not erase surfaced continuity obligations or QA trace."
+        ],
+        "export_posture": {
+          "working_bundle": {
+            "scope": "project",
+            "required_artifacts": [
+              "novel_spec",
+              "structure_model",
+              "scene_plan",
+              "character_map",
+              "relationship_map",
+              "world_rules",
+              "planning_notes",
+              "chapter_packet"
+            ],
+            "audit_notes": [
+              "Checkpoint and working exports must retain the surfaced upstream planning matrix.",
+              "Runtime-control provenance must remain visible in working bundles."
+            ]
+          },
+          "release_bundle": {
+            "scope": "release",
+            "required_artifacts": [
+              "novel_spec",
+              "scene_plan",
+              "chapter_packet",
+              "continuity_ledger",
+              "qa_results",
+              "revision_log",
+              "editorial_brief",
+              "export_manifest"
+            ],
+            "audit_notes": [
+              "Release exports must include the locked spec snapshot and QA/revision evidence.",
+              "Release manifest must state the originality-safe posture for imported packs."
+            ]
+          }
+        },
+        "runtime_control_notes": [
+          "Framework, genre, and style defaults are surfaced as explicit controls rather than hidden generation settings.",
+          "Imported extraction packs remain inspectable and editable, but unknown-rights packs stay in structured abstraction mode."
+        ]
+      }
+    },
+    "governance": {
+      "lifecycle_state": "active",
+      "review_state": "unreviewed",
+      "governing_state": "non_governing",
+      "freshness_state": "stale",
+      "readiness_state": "failed",
+      "reconcile_state": "required",
+      "export_state": "blocked",
+      "compatibility_fields": {
+        "queue_state": "planned",
+        "approval_status": "pending"
+      },
+      "notes": [
+        "Chapter Brief approval governs the paired chapter draft.",
+        "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit.",
+        "Current blocking reasons prevent export and require explicit reconcile or revision."
+      ]
+    },
+    "dependencies": [
+      {
+        "document_id": "SPEC-000001",
+        "document_type": "novel_spec",
+        "relation": "governs",
+        "impact_level": "blocking",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "The approved Blueprint governs the chapter brief and downstream draft."
+      },
+      {
+        "document_id": "PLAN-SPEC-000001-001",
+        "document_type": "planning_row",
+        "relation": "derives_from",
+        "impact_level": "material",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "The chapter brief derives from the approved Planning Studio scene card."
+      },
+      {
+        "document_id": "GSNAP-SPEC-000001",
+        "document_type": "compiled_governing_snapshot",
+        "relation": "snapshots",
+        "impact_level": "blocking",
+        "freshness_state": "stale",
+        "reconcile_state": "required",
+        "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs."
+      },
+      {
+        "document_id": "STRUCT-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Structure model' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "SCENES-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Scene plan' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "CHARMAP-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Character map' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "RELMAP-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Relationship map' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "WORLD-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'World rules' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "NOTES-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Planning notes' remains part of the chapter brief evidence set."
+      }
+    ],
+    "summary": "Governed execution brief for Inventory of the Dead."
+  },
+  "chapter_draft": {
+    "document_id": "MANU-000001",
+    "document_type": "chapter_draft",
+    "manuscript_html": "<p>Mara Vale trusted the archive more than she trusted any elected official in the city, which was why the casualty list made her nauseous before she could explain it.</p><p>The dead boy's name had been there at midnight. By dawn, the line carried a blank registry token and a timestamp no one in cold storage was authorized to touch.</p>",
+    "manuscript_revision_ids": [
+      "MANU-000001"
+    ],
+    "chapter_draft_versions": [],
+    "active_chapter_draft_version_id": null,
+    "chapter_freshness_state": "fresh",
+    "governance": {
+      "lifecycle_state": "active",
+      "review_state": "unreviewed",
+      "governing_state": "non_governing",
+      "freshness_state": "stale",
+      "readiness_state": "failed",
+      "reconcile_state": "required",
+      "export_state": "blocked",
+      "compatibility_fields": {
+        "queue_state": "planned",
+        "approval_status": "pending"
+      },
+      "notes": [
+        "Chapter Brief approval governs the paired chapter draft.",
+        "Upstream changes should mark the chapter packet stale or conflicting until reconcile is explicit.",
+        "Current blocking reasons prevent export and require explicit reconcile or revision."
+      ]
+    },
+    "dependencies": [
+      {
+        "document_id": "SPEC-000001",
+        "document_type": "novel_spec",
+        "relation": "governs",
+        "impact_level": "blocking",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "The approved Blueprint governs the chapter brief and downstream draft."
+      },
+      {
+        "document_id": "PLAN-SPEC-000001-001",
+        "document_type": "planning_row",
+        "relation": "derives_from",
+        "impact_level": "material",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "The chapter brief derives from the approved Planning Studio scene card."
+      },
+      {
+        "document_id": "GSNAP-SPEC-000001",
+        "document_type": "compiled_governing_snapshot",
+        "relation": "snapshots",
+        "impact_level": "blocking",
+        "freshness_state": "stale",
+        "reconcile_state": "required",
+        "summary": "Current draft execution consumes the compiled governing snapshot, not a silent live rewrite of upstream docs."
+      },
+      {
+        "document_id": "STRUCT-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Structure model' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "SCENES-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Scene plan' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "CHARMAP-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Character map' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "RELMAP-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Relationship map' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "WORLD-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'World rules' remains part of the chapter brief evidence set."
+      },
+      {
+        "document_id": "NOTES-000001",
+        "document_type": "predraft_artifact",
+        "relation": "references",
+        "impact_level": "advisory",
+        "freshness_state": "fresh",
+        "reconcile_state": "not_required",
+        "summary": "Predraft reference 'Planning notes' remains part of the chapter brief evidence set."
+      }
+    ],
+    "summary": "Paired prose manuscript for Inventory of the Dead."
+  }
+}

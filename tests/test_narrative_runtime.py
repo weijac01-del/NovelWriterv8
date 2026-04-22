@@ -207,7 +207,8 @@ class TestOrchestratorEnhanced:
             trace = engine.execute(graph, "PROJ-WARN", {"seed": "x"})
             assert trace.success
             record = trace.steps[0]
-            assert record.status.value == "completed"
+            # TRUTHFULNESS: degraded status when provider routing fallback occurred
+            assert record.status.value == "degraded"
             assert record.warnings
             assert record.error_message is None
 

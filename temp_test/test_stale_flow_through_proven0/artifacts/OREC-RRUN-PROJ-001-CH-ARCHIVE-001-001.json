@@ -1,0 +1,26 @@
+{
+  "document_type": "ai_operation_receipt",
+  "receipt_id": "OREC-RRUN-PROJ-001-CH-ARCHIVE-001-001",
+  "operation_family": "chapter_refresh",
+  "run_id": "RRUN-PROJ-001-CH-ARCHIVE-001-001",
+  "project_id": "PROJ-001",
+  "chapter_id": "CH-ARCHIVE-001",
+  "version_id": "CDV-CHPK-ARCHIVE-001-002",
+  "initiating_writer": "planning-studio",
+  "initiated_at": "2026-04-22T04:12:54.738982+00:00",
+  "completed_at": "2026-04-22T04:12:54.825991+00:00",
+  "status": "succeeded",
+  "model_provider": "local",
+  "model_name": "chapter-factory-draft",
+  "prompt_version_id": "v1.0",
+  "pack_references": {
+    "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+    "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+    "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+    "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+    "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+    "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+  },
+  "error": null,
+  "prior_version_id": "CDV-CHPK-ARCHIVE-001-001"
+}

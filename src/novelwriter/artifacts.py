@@ -345,6 +345,7 @@ class StepStatus(StrEnum):
     pending = "pending"
     running = "running"
     completed = "completed"
+    degraded = "degraded"  # Completed but with routing warnings or non-fatal issues
     failed = "failed"
     skipped = "skipped"
 

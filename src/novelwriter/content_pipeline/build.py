@@ -50,6 +50,15 @@ SOURCE_MAP_ID = "source_map"
 
 
 class ContentPipelineError(RuntimeError):
+    """Unrecoverable exception for governed content-tree build and validation invariant violations.
+
+    Raised when the content pipeline encounters integrity failures such as:
+    - Overlay bundle path mismatches or asset ID changes across base/overlay
+    - Unknown product asset buckets or broken source references
+    - Cross-family asset ID collisions or forbidden runtime bundle leakage
+    - Canonical asset tree empty, runtime bundle tree empty, or invalid
+      provenance-only asset frontend shipping configurations
+    """
     pass
 
 

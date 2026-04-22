@@ -28,7 +28,7 @@
     "dependency leverage tracking",
     "Patron soft-control voice: transactional warmth with hidden invoices."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/manipulative_soft_control/VP-MSC-PATRON-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\manipulative_soft_control\\VP-MSC-PATRON-V1.json",
   "summary": "Stress reveals transactional scorekeeping and threat of withdrawal.",
   "support_strength": "high"
 }

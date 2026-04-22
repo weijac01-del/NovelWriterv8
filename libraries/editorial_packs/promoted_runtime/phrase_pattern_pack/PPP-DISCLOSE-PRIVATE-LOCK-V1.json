@@ -26,7 +26,7 @@
     "a responsive narrative redefines what the question is actually about, satisfying the emotional demand for disclosure while protecting the specific information that was targeted",
     "The narrative reframe can work through providing too much irrelevant context, through emotional storytelling that redirects empathy, or through a philosophical reframing that changes what counts as relevant."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-PRIVATE-LOCK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-PRIVATE-LOCK-V1.json",
   "summary": "a disclosure demand targets specific information -> the respondent begins an apparently responsive narrative -> the narrative reframes what the question is about by providing context, backstory, or alternative framing -> the specific information is either absent from the narrative, present but recontextualized to be harmless, or buried under so much context that its significance is neutralized -> the exchange closes with the questioner either satisfied by the narrative or recognizing that the story was an answer to a different question than the one they asked",
   "support_strength": "high"
 }

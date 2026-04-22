@@ -28,7 +28,7 @@
     "First move: set an information gate (who is told now, who is shielded, who must be present).",
     "Leverage comes from emotional guardianship and control of communication channels."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-BAD-NEWS-WAIT-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\domestic_private\\SLX-DOMP-BAD-NEWS-WAIT-V1.json",
   "summary": "Domestic bad-news wait is a managed-disclosure scene where someone controls timing of truth to preserve short-term family stability.",
   "support_strength": "medium"
 }

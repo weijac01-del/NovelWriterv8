@@ -26,7 +26,7 @@
     "the recipient must act on instructions from a source they have concrete reason to distrust because the situation eliminates the option of waiting for trustworthy guidance",
     "The betrayal can range from a broken promise to active deception to negligent harm as long as it produces a specific trust wound the recipient carries into the urgent moment."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-STATUS-ASYMMETRY-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-STATUS-ASYMMETRY-V1.json",
   "summary": "prior betrayal is established or referenced so the trust deficit is active -> an urgent situation removes all alternative sources of guidance -> the instruction-giver must deliver directives knowing the recipient has reason to refuse -> the recipient must weigh compliance against the memory of deception in real time -> the scene closes with compliance that is visibly conditional and carries the residue of unresolved grievance",
   "support_strength": "high"
 }

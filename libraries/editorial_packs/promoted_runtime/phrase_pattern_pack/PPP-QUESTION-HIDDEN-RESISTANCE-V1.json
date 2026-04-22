@@ -26,7 +26,7 @@
     "past generosity is invoked to create a transactional frame around a current request, and the target cannot refuse without appearing to deny or devalue what was previously given",
     "The favor can be financial, emotional, protective, or professional as long as it creates a genuine asymmetry that the current request exploits."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-HIDDEN-RESISTANCE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-HIDDEN-RESISTANCE-V1.json",
   "summary": "the questioner references a past favor or act of generosity in apparently casual reminiscence -> the conversational context makes the favor relevant to a current request -> the target recognizes that acknowledging the past favor creates an obligation they did not intend to accept -> refusing the current request now requires either denying the past favor, minimizing its significance, or accepting the debt while refusing to pay it -> any of these options damages the relationship or the targets self-image",
   "support_strength": "high"
 }

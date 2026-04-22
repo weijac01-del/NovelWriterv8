@@ -1,0 +1,21 @@
+{
+  "document_type": "batch_refresh_run",
+  "run_id": "BRRUN-PROJ-BATCH-007-001",
+  "project_id": "PROJ-BATCH-007",
+  "operation_family": "batch_chapter_refresh",
+  "status": "running",
+  "initiated_at": "2026-04-22T00:00:00+00:00",
+  "completed_at": null,
+  "requested_chapter_ids": [
+    "CH-501"
+  ],
+  "requested_packet_ids": [],
+  "target_ids": [
+    "BRTGT-BRRUN-PROJ-BATCH-007-001-001"
+  ],
+  "target_count": 1,
+  "succeeded_count": 0,
+  "failed_count": 0,
+  "successful_targets": [],
+  "failed_targets": []
+}

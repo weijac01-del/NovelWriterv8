@@ -26,7 +26,7 @@
     "the trapped person holds location intelligence about other survivors that will expire if the rescuers spend their limited capacity on an extraction the trapped person has judged unrecoverable",
     "The environment can range from collapsed structures to flooded zones to wilderness to combat zones as long as the capacity-versus-information exchange mechanic governs the decision."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-MISREAD-SIGNAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\refusal_with_mitigation\\PPP-REFUSE-MISREAD-SIGNAL-V1.json",
   "summary": "rescuers reach the trapped person and begin extraction -> the trapped person assesses their own situation as unrecoverable or too costly relative to other survivors -> the refusal must override the rescuers institutional obligation to extract -> the redirection must be tactically specific enough that rescuers act on it rather than arguing -> the scene closes with the rescuers departing toward other survivors while the trapped person remains",
   "support_strength": "high"
 }

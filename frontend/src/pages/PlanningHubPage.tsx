@@ -15,6 +15,9 @@ import {
   updateChapterPacketPlanning,
   updatePlanningDocumentNotes,
   updatePlanningRow,
+  getBatchRefreshPreflight,
+  batchRefreshChapters,
+  getProjectBatchRefreshRun,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
@@ -39,6 +42,9 @@ import type {
   ChapterPacketPlanningSnapshot,
   PlanningStaleQueueChapter,
   RefreshPreflightResponse,
+  BatchRefreshPreflightRequest,
+  BatchRefreshPreflightResponse,
+  BatchRefreshLaunchRequest,
 } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
@@ -100,11 +106,12 @@ type PlanningDocGroup = {
 };
 
 type OperationBannerState = {
-  kind: 'compose' | 'refresh';
+  kind: 'compose' | 'refresh' | 'batch_refresh';
   chapterId: string;
   status: string;
   message: string;
   severity: 'info' | 'warning' | 'error' | 'success';
+  runId?: string;
 };
 
 const GROUP_ORDER: PlanningGroupKey[] = ['chapter_packet', 'scene_card', 'sequence_notes', 'planning_notes'];
@@ -120,6 +127,19 @@ function completionBadge(state: PlanningDocumentItem['completionState']): { labe
   if (state === 'complete') return { label: 'Ready for drafting handoff', variant: 'success' };
   if (state === 'in_progress') return { label: 'In progress', variant: 'info' };
   return { label: 'Not started', variant: 'neutral' };
+}
+
+function formatStaleQueueChange(change: Record<string, unknown>): { key: string; previous: string; current: string; impact: string } {
+  const key = String(change.key ?? change.document_type ?? change.description ?? 'upstream_change');
+  const previous = String(change.previous ?? change.from_revision_id ?? 'unknown');
+  const current = String(change.current ?? change.to_revision_id ?? 'unknown');
+  const impact = String(change.impact ?? 'changed');
+
+  if (key === 'upstream_change' || previous === 'unknown' || current === 'unknown') {
+    console.warn('[formatStaleQueueChange] Using fallback values for change:', change);
+  }
+
+  return { key, previous, current, impact };
 }
 
 function summarizePacketSnapshot(snapshot: ChapterPacketPlanningSnapshot): string[] {
@@ -401,13 +421,16 @@ function ChapterPacketEditorPanel({
                   </strong>
                   <div className="text-xs text-muted">Active source: {staleQueueEntry.active_version_source}</div>
                   <ul style={{ marginTop: 8, paddingLeft: 18 }}>
-                    {staleQueueEntry.changes.map((change) => (
-                      <li key={`${change.key}-${change.current}`}>
-                        {change.key}
-                        {' '}
-                        ({change.impact}): {change.previous} → {change.current}
-                      </li>
-                    ))}
+                    {staleQueueEntry.changes.map((change, index) => {
+                      const formatted = formatStaleQueueChange(change);
+                      return (
+                        <li key={`${formatted.key}-${formatted.current}-${index}`}>
+                          {formatted.key}
+                          {' '}
+                          ({formatted.impact}): {formatted.previous} → {formatted.current}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -528,6 +551,12 @@ export function PlanningHubPage() {
     enabled: hasProject,
   });
 
+  const projectBatchRefreshRunQuery = useQuery({
+    queryKey: ['planning-studio-project-batch-refresh-run', currentProjectId],
+    queryFn: () => getProjectBatchRefreshRun(currentProjectId ?? ''),
+    enabled: hasProject,
+  });
+
   const specExists = (artifactsQuery.data?.artifacts ?? []).some((artifact) => artifact.type === 'novel_spec');
   const planningDocuments = useMemo(
     () => buildPlanningDocumentItems(planningQuery.data, packetsQuery.data?.packets ?? []),
@@ -539,6 +568,13 @@ export function PlanningHubPage() {
   const [selectedManualWarningChapter, setSelectedManualWarningChapter] = useState<string | null>(null);
   const [refreshConfirmationTarget, setRefreshConfirmationTarget] = useState<{ chapterId: string; packetId: string } | null>(null);
   const [operationBanner, setOperationBanner] = useState<OperationBannerState | null>(null);
+
+  // Batch refresh state
+  const [selectedBatchChapterIds, setSelectedBatchChapterIds] = useState<Set<string>>(new Set());
+  const [batchPreflight, setBatchPreflight] = useState<BatchRefreshPreflightResponse | null>(null);
+  const [showBatchPreflight, setShowBatchPreflight] = useState(false);
+  const [batchPreflightLoading, setBatchPreflightLoading] = useState(false);
+  const [batchPreflightError, setBatchPreflightError] = useState<string | null>(null);
 
   const groupedDocuments = useMemo<PlanningDocGroup[]>(() => {
     const grouped = new Map<PlanningGroupKey, PlanningDocumentItem[]>();
@@ -755,7 +791,7 @@ export function PlanningHubPage() {
         chapterId,
         status: recovered.status,
         message: statusMessage,
-        severity: recovered.status === 'failed' ? 'error' : recovered.status === 'committed_pending_finalization' ? 'warning' : recovered.status === 'succeeded' ? 'success' : 'info',
+        severity: recovered.status === 'succeeded' || recovered.status === 'committed_pending_finalization' ? 'success' : recovered.status === 'failed' || recovered.status === 'cancelled' ? 'error' : 'info',
       });
       if (recovered.writing_studio_path) {
         const toastLevel = recovered.status === 'committed_pending_finalization' ? 'warning' : 'success';
@@ -813,6 +849,92 @@ export function PlanningHubPage() {
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
 
+  const batchRefreshMutation = useMutation({
+    mutationFn: (request: BatchRefreshLaunchRequest) => batchRefreshChapters(request, currentProjectId ?? ''),
+    onSuccess: (response) => {
+      setBatchPreflight(null);
+      setShowBatchPreflight(false);
+      setSelectedBatchChapterIds(new Set());
+      queryClient.invalidateQueries({ queryKey: ['planning-studio-stale-queue', currentProjectId] });
+      queryClient.invalidateQueries({ queryKey: ['planning-studio-packets', currentProjectId] });
+      queryClient.invalidateQueries({ queryKey: ['planning-studio-project-batch-refresh-run', currentProjectId] });
+
+      if (response.status === 'succeeded' || response.status === 'partially_succeeded') {
+        if (response.writing_studio_path) {
+          addToast(`Batch Flow Through ${response.status === 'succeeded' ? 'completed' : 'partially succeeded'}. Opening Writing Studio…`, 'success');
+          navigate(buildProjectPath(response.writing_studio_path, currentProjectId));
+          return;
+        }
+        addToast(`Batch Flow Through ${response.status === 'succeeded' ? 'completed' : 'partially succeeded'}.`, 'success');
+      } else if (response.status === 'failed') {
+        setOperationBanner({
+          kind: 'batch_refresh',
+          chapterId: '',
+          status: response.status,
+          message: 'Batch Flow Through failed. Some chapters may have failed.',
+          severity: 'error',
+          runId: response.run_id,
+        });
+        addToast('Batch Flow Through failed. Check individual chapter status.', 'error');
+      } else {
+        addToast(`Batch Flow Through status: ${response.status}.`, 'info');
+      }
+    },
+    onError: (error: Error) => {
+      setBatchPreflight(null);
+      setShowBatchPreflight(false);
+      addToast(describeApiError(error, 'Batch Flow Through initiation failed.'), 'error');
+    },
+  });
+
+  const handleBatchPreflight = async () => {
+    if (selectedBatchChapterIds.size === 0) return;
+
+    setBatchPreflightLoading(true);
+    setBatchPreflightError(null);
+
+    try {
+      const request: BatchRefreshPreflightRequest = {
+        chapter_ids: Array.from(selectedBatchChapterIds),
+      };
+      const response = await getBatchRefreshPreflight(request, currentProjectId ?? '');
+      setBatchPreflight(response);
+      setShowBatchPreflight(true);
+    } catch (error) {
+      setBatchPreflightError(describeApiError(error as Error, 'Batch preflight failed.'));
+      addToast(describeApiError(error as Error, 'Batch preflight failed.'), 'error');
+    } finally {
+      setBatchPreflightLoading(false);
+    }
+  };
+
+  const handleBatchRefreshLaunch = () => {
+    if (!batchPreflight || selectedBatchChapterIds.size === 0) return;
+
+    const request: BatchRefreshLaunchRequest = {
+      chapter_ids: Array.from(selectedBatchChapterIds),
+      note: null,
+    };
+    batchRefreshMutation.mutate(request);
+  };
+
+  const toggleBatchSelection = (chapterId: string) => {
+    setSelectedBatchChapterIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(chapterId)) {
+        next.delete(chapterId);
+      } else {
+        next.add(chapterId);
+      }
+      return next;
+    });
+  };
+
+  const isChapterEligibleForBatch = (chapter: PlanningStaleQueueChapter) => {
+    // Only AI-composed or AI-refreshed chapters are eligible for batch refresh
+    return chapter.active_version_source === 'ai_composition' || chapter.active_version_source === 'ai_refresh';
+  };
+
   if (resolution === 'resolving' || planningQuery.isLoading || packetsQuery.isLoading || staleQueueQuery.isLoading) {
     return <LoadingSpinner message="Loading Planning Studio…" />;
   }
@@ -854,11 +976,90 @@ export function PlanningHubPage() {
           </p>
         </div>
       </div>
+
+      {projectBatchRefreshRunQuery.data && operationBanner?.kind === 'batch_refresh' && (
+        <div
+          className={`alert ${operationBanner.severity === 'error' ? 'alert-danger' : operationBanner.severity === 'warning' ? 'alert-warning' : operationBanner.severity === 'success' ? 'alert-success' : 'alert-info'}`}
+          role="status"
+          style={{ marginBottom: 16 }}
+          data-testid="planning-operation-banner-batch-refresh"
+        >
+          <strong>Batch Flow Through:</strong>
+          {' '}
+          {operationBanner.message}
+          {projectBatchRefreshRunQuery.data.status === 'partially_succeeded' && (
+            <div style={{ marginTop: 8 }}>
+              <p className="text-sm">
+                Succeeded: {projectBatchRefreshRunQuery.data.succeeded_count} / {projectBatchRefreshRunQuery.data.target_count} chapters
+              </p>
+              {projectBatchRefreshRunQuery.data.targets && (
+                <div style={{ marginTop: 4 }}>
+                  <p className="text-xs text-muted">Failed chapters:</p>
+                  <ul style={{ paddingLeft: 18, marginTop: 4 }}>
+                    {projectBatchRefreshRunQuery.data.targets
+                      .filter((t) => t.status === 'failed')
+                      .map((target) => (
+                        <li key={target.target_id}>
+                          Chapter {target.chapter_id}: {target.error || 'Failed'}
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+          {projectBatchRefreshRunQuery.data.targets && projectBatchRefreshRunQuery.data.targets.length > 0 && (
+            <div style={{ marginTop: 8 }}>
+              {(() => {
+                const firstSuccessfulTarget = projectBatchRefreshRunQuery.data.targets.find((t) => t.status === 'succeeded');
+                if (firstSuccessfulTarget?.writing_studio_path) {
+                  return (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => navigate(buildProjectPath(firstSuccessfulTarget.writing_studio_path!, currentProjectId))}
+                    >
+                      Open in Writing Studio
+                    </button>
+                  );
+                }
+                return null;
+              })()}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="card" data-testid="planning-stale-queue-card">
         <div className="card-header">
           <h3 className="card-title">Stale Chapters Queue</h3>
           <span className="text-xs text-muted">{staleQueueQuery.data?.count ?? 0} chapters</span>
         </div>
+        {selectedBatchChapterIds.size > 0 && (
+          <div className="card-body" style={{ padding: '8px 16px', borderBottom: '1px solid var(--color-border, #e5e7eb)' }}>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs text-muted" data-testid="planning-batch-refresh-selection-summary">
+                {selectedBatchChapterIds.size} chapter{selectedBatchChapterIds.size !== 1 ? 's' : ''} selected
+              </span>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={handleBatchPreflight}
+                disabled={batchPreflightLoading}
+                data-testid="planning-batch-refresh-preflight"
+              >
+                {batchPreflightLoading ? 'Checking…' : 'Batch Flow Through'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setSelectedBatchChapterIds(new Set())}
+              >
+                Clear selection
+              </button>
+            </div>
+          </div>
+        )}
         <div className="card-body">
           {staleQueueQuery.isError ? (
             <EmptyState
@@ -877,16 +1078,33 @@ export function PlanningHubPage() {
                 <div key={chapter.chapter_id} className="card" data-testid={`stale-queue-item-${chapter.chapter_id}`}>
                   <div className="card-body" style={{ padding: 12 }}>
                     <div className="flex items-center gap-2 flex-wrap">
+                      {isChapterEligibleForBatch(chapter) && (
+                        <input
+                          type="checkbox"
+                          checked={selectedBatchChapterIds.has(chapter.chapter_id)}
+                          onChange={() => toggleBatchSelection(chapter.chapter_id)}
+                          style={{ cursor: 'pointer' }}
+                          data-testid={`stale-queue-checkbox-${chapter.chapter_id}`}
+                        />
+                      )}
                       <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
-                      <Badge label={chapter.state} variant={chapter.state === 'conflicting' ? 'danger' : chapter.state === 'stale' ? 'warning' : 'info'} />
+                      <Badge label={chapter.state} variant={chapter.state === 'conflicting' ? 'error' : chapter.state === 'stale' ? 'warning' : 'info'} />
                       <span className="text-xs text-muted">Source: {chapter.active_version_source}</span>
+                      {!isChapterEligibleForBatch(chapter) && (
+                        <span className="text-xs text-muted" style={{ marginLeft: 8 }}>
+                          (Manual-only chapters not eligible for batch refresh)
+                        </span>
+                      )}
                     </div>
                     <ul style={{ paddingLeft: 18, marginTop: 8 }}>
-                      {chapter.changes.map((change) => (
-                        <li key={`${chapter.chapter_id}-${change.key}`}>
-                          {change.key}: {change.previous} → {change.current} ({change.impact})
-                        </li>
-                      ))}
+                      {chapter.changes.map((change, index) => {
+                        const formatted = formatStaleQueueChange(change);
+                        return (
+                          <li key={`${chapter.chapter_id}-${formatted.key}-${index}`}>
+                            {formatted.key}: {formatted.previous} → {formatted.current} ({formatted.impact})
+                          </li>
+                        );
+                      })}
                     </ul>
                     <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
                       <button
@@ -911,6 +1129,105 @@ export function PlanningHubPage() {
           )}
         </div>
       </div>
+
+      {showBatchPreflight && batchPreflight && (
+        <div className="card" style={{ marginTop: 16 }} data-testid="planning-batch-refresh-preflight-modal">
+          <div className="card-header">
+            <h3 className="card-title">Batch Flow Through Preflight</h3>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setShowBatchPreflight(false);
+                setBatchPreflight(null);
+              }}
+            >
+              Close
+            </button>
+          </div>
+          <div className="card-body">
+            {batchPreflightError && (
+              <div className="alert alert-danger" role="alert" style={{ marginBottom: 12 }}>
+                {batchPreflightError}
+              </div>
+            )}
+            <div style={{ marginBottom: 12 }}>
+              <p className="text-sm">
+                <strong>Requested:</strong> {batchPreflight.requested_count} chapters
+              </p>
+              <p className="text-sm">
+                <strong>Eligible:</strong> {batchPreflight.eligible_count} chapters
+              </p>
+              <p className="text-sm">
+                <strong>Ineligible:</strong> {batchPreflight.ineligible_count} chapters
+              </p>
+            </div>
+            {batchPreflight.requires_confirmation && (
+              <div className="alert alert-warning" role="alert" style={{ marginBottom: 12 }}>
+                <strong>Confirmation required:</strong>
+                {' '}
+                One or more chapters have manual edits that may be lost during Flow Through.
+              </div>
+            )}
+            <div style={{ marginBottom: 12 }}>
+              <h4 style={{ fontSize: '0.875rem', marginBottom: 8 }}>Chapter Details</h4>
+              <div style={{ display: 'grid', gap: 8 }}>
+                {batchPreflight.chapter_preflights.map((preflight) => (
+                  <div
+                    key={preflight.chapter_id}
+                    className="card"
+                    style={{ padding: 8 }}
+                    data-testid={`planning-batch-refresh-preflight-row-${preflight.chapter_id}`}
+                  >
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <strong>Chapter {preflight.chapter_id}</strong>
+                      <Badge
+                        label={preflight.eligible ? 'Eligible' : 'Ineligible'}
+                        variant={preflight.eligible ? 'success' : 'warning'}
+                      />
+                      {preflight.requires_manual_edit_loss_warning && (
+                        <Badge label="Manual edit warning" variant="warning" />
+                      )}
+                    </div>
+                    {!preflight.eligible && preflight.reason && (
+                      <p className="text-xs text-muted" style={{ marginTop: 4 }}>
+                        Reason: {preflight.reason}
+                      </p>
+                    )}
+                    {preflight.requires_manual_edit_loss_warning && preflight.manual_added_words > 0 && (
+                      <p className="text-xs text-muted" style={{ marginTop: 4 }}>
+                        {preflight.manual_added_words} changed/added words detected.
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  setShowBatchPreflight(false);
+                  setBatchPreflight(null);
+                }}
+              >
+                Cancel
+              </button>
+              {batchPreflight.eligible_count > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={handleBatchRefreshLaunch}
+                  disabled={batchRefreshMutation.isPending}
+                >
+                  {batchRefreshMutation.isPending ? 'Running Batch Flow Through…' : 'Launch Batch Flow Through'}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {!specExists ? (
         <div className="card" data-testid="planning-studio-empty-blueprint">

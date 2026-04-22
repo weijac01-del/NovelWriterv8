@@ -26,7 +26,7 @@
     "the specialists knowledge cannot reach the problem except through the untrained hands of someone who must trust verbal guidance over their own instincts",
     "The procedure can range from surgical to mechanical to navigational to chemical depending on the specialists domain and the crisis context."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
   "summary": "the specialist is incapacitated in a way that removes their physical capability but preserves their knowledge -> the procedure cannot wait for qualified help to arrive -> the specialist must decompose expert intuition into step-by-step verbal instruction in real time -> the untrained person must execute physical actions guided only by voice while managing their own fear -> the scene closes with the procedure complete or failed but the relationship between the two permanently altered by the intimacy of shared crisis",
   "support_strength": "high"
 }

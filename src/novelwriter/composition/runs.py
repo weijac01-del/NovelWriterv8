@@ -1,10 +1,15 @@
 from __future__ import annotations
 
+import json
+import logging
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from fastapi import HTTPException
+
+logger = logging.getLogger(__name__)
 
 from novelwriter.composition.contracts import (
     BATCH_REFRESH_OPERATION_FAMILY,
@@ -108,7 +113,8 @@ def list_runs_for_chapter(
                 allow_non_live=False,
                 context=f"Composition run {run_id}",
             )
-        except Exception:
+        except (json.JSONDecodeError, FileNotFoundError, PermissionError, OSError) as exc:
+            logger.warning("Skipping unreadable composition run %s: %s", run_id, exc)
             continue
         if (
             record.get("document_type") == COMPOSITION_RUN_DOCUMENT_TYPE
@@ -239,7 +245,6 @@ def load_batch_refresh_run_record(
 def list_batch_refresh_targets_for_run(
     *,
     artifact_path: Callable[[str], Path],
-    parent_run_id: str,
     project_id: str,
     target_ids: list[str],
     run_id: str,
@@ -275,10 +280,10 @@ def list_batch_refresh_targets_for_run(
                 status_code=500,
                 detail=f"Batch refresh target {target_id} has mismatched target_id payload.",
             )
-        if record.get("run_id") != parent_run_id or run_id != parent_run_id:
+        if record.get("run_id") != run_id:
             raise HTTPException(
                 status_code=500,
-                detail=f"Batch refresh target {target_id} does not belong to run {parent_run_id}.",
+                detail=f"Batch refresh target {target_id} does not belong to run {run_id}.",
             )
         if record.get("project_id") != project_id:
             raise HTTPException(
@@ -295,3 +300,44 @@ def list_batch_refresh_targets_for_run(
             )
         records.append(record)
     return records
+
+
+def project_active_or_latest_batch_refresh_run(
+    *,
+    artifact_dir: Path,
+    project_id: str,
+    load_classified_json: Callable[..., dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Return the currently running batch refresh run, or the latest terminal run if none is running.
+
+    Mirrors the chapter-scoped recovery pattern in chapter_active_or_latest_run.
+    """
+    prefix = f"BRRUN-{project_id}-"
+    records: list[tuple[int, dict[str, Any]]] = []
+    for path in artifact_dir.glob(f"{prefix}*.json"):
+        run_id = path.stem
+        seq_match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", run_id)
+        if not seq_match:
+            continue
+        try:
+            record = load_classified_json(
+                path,
+                allow_non_live=False,
+                context=f"Batch refresh run {run_id}",
+            )
+        except (json.JSONDecodeError, FileNotFoundError, PermissionError, OSError) as exc:
+            logger.warning("Skipping unreadable batch refresh run %s: %s", run_id, exc)
+            continue
+        if (
+            record.get("document_type") == BATCH_REFRESH_RUN_DOCUMENT_TYPE
+            and record.get("project_id") == project_id
+        ):
+            records.append((int(seq_match.group(1)), record))
+    if not records:
+        return None
+    records.sort(key=lambda item: item[0])
+    runs = [record for _, record in records]
+    running = [run for run in runs if run.get("status") == "running"]
+    if running:
+        return running[-1]
+    return runs[-1]

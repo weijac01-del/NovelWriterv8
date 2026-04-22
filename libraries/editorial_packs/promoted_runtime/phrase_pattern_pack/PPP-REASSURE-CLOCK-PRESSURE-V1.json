@@ -26,7 +26,7 @@
     "safety is offered with conditions that convert reassurance into a new form of pressure because the distressed party must comply with terms that may cost them something they need in order to access protection",
     "The conditions can be informational, behavioral, relational, or financial as long as they represent a genuine cost to the distressed party."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-CLOCK-PRESSURE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\reassurance_under_fracture\\PPP-REASSURE-CLOCK-PRESSURE-V1.json",
   "summary": "distress creates a need for safety or protection -> the protecting speaker offers safety contingent on compliance with specific conditions -> the conditions may be reasonable or may require the distressed party to sacrifice something they need to keep -> accepting the conditions provides safety at a cost; rejecting them leaves the threat operative -> the exchange closes with either conditional compliance, negotiation of the terms, or rejection that leaves both parties exposed",
   "support_strength": "high"
 }

@@ -26,7 +26,7 @@
     "the personal relationship carries genuine weight but the political dimension requires a form of commitment that the refuser cannot provide without compromising their own position or principles",
     "The political context can range from revolutionary movement to electoral campaign to institutional faction to dynastic succession as long as the personal-political boundary drives the refusal."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-AFTERMATH-LEDGER-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\refusal_with_mitigation\\PPP-REFUSE-AFTERMATH-LEDGER-V1.json",
   "summary": "the faction leader makes the allegiance request using the personal relationship as leverage -> the refuser acknowledges the relationship while identifying the boundary it cannot cross -> the mitigation offers personal fidelity that is genuine but structurally useless to the factions political needs -> the leader must decide whether the personal offer is enough or whether the refusal constitutes a severance -> the scene closes with the relationship redefined around a boundary that may or may not survive the political context",
   "support_strength": "high"
 }

@@ -26,7 +26,7 @@
     "the speaker genuinely wants to provide reassurance but lacks the capacity to back the promise, and the gap between intention and capacity becomes the operative tension rather than the content of the promise itself",
     "The speakers incapacity can be physical, institutional, informational, or temporal as long as the gap between promise and delivery is structurally present."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-HIDDEN-RESISTANCE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\reassurance_under_fracture\\PPP-REASSURE-HIDDEN-RESISTANCE-V1.json",
   "summary": "distress or crisis creates a demand for reassurance -> the speaker offers comfort or a promise -> the context makes clear the speaker cannot control the outcome they are promising -> the listener must decide whether to accept the hollow comfort for its relational value or reject it for its practical emptiness -> the exchange closes with the promise either functioning as relational glue despite its emptiness or exposed as inadequate by the gap between what was promised and what can be delivered",
   "support_strength": "high"
 }

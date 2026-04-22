@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import Any
 
 from novelwriter.composition.contracts import (
-    COMPOSITION_OPERATION_FAMILY,
     COMPOSITION_INITIATOR,
+    COMPOSITION_OPERATION_FAMILY,
     COMPOSITION_SNAPSHOT_DOCUMENT_TYPE,
 )
 

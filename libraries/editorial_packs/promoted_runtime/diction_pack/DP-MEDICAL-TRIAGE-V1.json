@@ -29,7 +29,7 @@
     "medical scenes sound like mission briefings with objective language but no patient-state qualifiers",
     "balanced"
   ],
-  "source_record_path": "libraries/editorial_packs/diction_pack/medical/DP-MEDICAL-TRIAGE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\diction_pack\\medical\\DP-MEDICAL-TRIAGE-V1.json",
   "summary": "Keep triage talk precise on body state, urgency sorting, and handoff thresholds while translating stakes for non-clinicians.",
   "support_strength": "high"
 }

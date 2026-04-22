@@ -1,0 +1,16 @@
+{
+  "document_type": "batch_refresh_target",
+  "target_id": "BRTGT-BRRUN-PROJ-BATCH-002-001-001",
+  "run_id": "BRRUN-PROJ-BATCH-002-001",
+  "project_id": "PROJ-BATCH-002",
+  "requested_order_index": 0,
+  "chapter_id": "CH-010",
+  "packet_id": "CPKT-010",
+  "status": "succeeded",
+  "version_id": "VER-010",
+  "operation_receipt_id": "OREC-RRUN-CH-010",
+  "prior_version_id": "VER-009",
+  "compare_version_id": "VER-009",
+  "writing_studio_path": "/workstation?chapter_id=CH-010&refresh_run_id=RRUN-CH-010",
+  "error": null
+}

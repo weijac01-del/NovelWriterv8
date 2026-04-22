@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "id": "LEDGER-000001",
+    "type": "continuity_ledger",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-04-22",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "continuity",
+      "proj-001"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Continuity ledger for Archive Siege."
+  },
+  "entities": [
+    {
+      "entity_id": "CHAR-000001",
+      "entity_type": "character",
+      "name": "Mara Vale",
+      "details": "Municipal archivist and primary POV."
+    },
+    {
+      "entity_id": "SYS-000001",
+      "entity_type": "system",
+      "name": "Provenance Chain",
+      "details": "Official archive checksum chain that should be immutable."
+    }
+  ],
+  "timeline": [],
+  "setup_payoff": [
+    {
+      "setup": "Blank casualty token",
+      "payoff": "Public hearing exposes rewrite engine"
+    },
+    {
+      "setup": "Missing exception report",
+      "payoff": "Checksum fragments prove internal compromise"
+    }
+  ],
+  "unresolved_threads": [
+    "Who commissioned the original rewrite engine?",
+    "How many civic records have already been irreversibly laundered?"
+  ],
+  "revision_id": "LEDGER-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "LEDGER-000001"
+  ],
+  "updated_by": "chapter-factory-continuity",
+  "updated_at": "2026-04-22T04:12:54.244822+00:00",
+  "lock_status": "unlocked",
+  "lock_owner": null,
+  "lock_updated_at": "2026-04-22T04:12:52.820518+00:00",
+  "validated_entries": [],
+  "ledger_version": 0,
+  "last_chapter_processed": "",
+  "chapter_provenance": [
+    {
+      "packet_id": "CHPK-ARCHIVE-001",
+      "chapter_number": 1,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-002",
+      "chapter_number": 2,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-003",
+      "chapter_number": 3,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-004",
+      "chapter_number": 4,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-005",
+      "chapter_number": 5,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-006",
+      "chapter_number": 6,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-007",
+      "chapter_number": 7,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-008",
+      "chapter_number": 8,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-009",
+      "chapter_number": 9,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    },
+    {
+      "packet_id": "CHPK-ARCHIVE-010",
+      "chapter_number": 10,
+      "governing_spec_revision_id": "SPEC-INTEGRATION-STALE-001",
+      "committed_proposals": []
+    }
+  ]
+}

@@ -28,7 +28,7 @@
     "Verify the local exchange now points to one surviving fact claim only.",
     "Check that no recap phrase or stage direction repeats the discarded branch in the same scene."
   ],
-  "source_record_path": "libraries/repair_precedents/contradiction/PREC-CONTR-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\contradiction\\PREC-CONTR-LOW-LOCAL-V1.json",
   "summary": "Canon split: Turns fact ownership, canon branch selection, reaction logic, and consequence alignment into a pinpoint repair decision instead of a fuzzy rewrite debate.",
   "support_strength": "medium"
 }

@@ -64,7 +64,7 @@ def _read_json(path: Path) -> dict[str, Any]:
         return {}
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except (json.JSONDecodeError, FileNotFoundError, PermissionError, OSError):
         return {}
 
 

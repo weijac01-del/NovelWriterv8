@@ -26,7 +26,7 @@
     "deferral frames the obligation to disclose as accepted while moving the actual disclosure to a future moment the respondent controls, creating the risk that delay becomes permanent avoidance",
     "The timing justification can cite physical danger, legal process, diplomatic sensitivity, or personal readiness as long as the argument is structurally plausible."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-CHECKBACK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-CHECKBACK-V1.json",
   "summary": "a disclosure demand is made and the respondent does not refuse -> instead, the respondent argues that disclosing now would be premature, dangerous, or counterproductive -> the argument for deferral is plausible enough that the questioner must choose between forcing immediate disclosure and accepting the risk of timing-dependent deferral -> the exchange closes with the disclosure either deferred to a future that the respondent controls, forced through with consequences that validate the respondents timing concern, or compromised to a partial-now-full-later arrangement",
   "support_strength": "high"
 }

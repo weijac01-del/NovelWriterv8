@@ -54,7 +54,7 @@ class GovernancePersistenceAdapter:
     def last_load_status(self) -> GovernanceLoadStatus:
         return self._last_load_status
 
-    def _set_last_load_status(self, status: "GovernanceLoadStatus") -> "GovernanceLoadStatus":
+    def _set_last_load_status(self, status: GovernanceLoadStatus) -> GovernanceLoadStatus:
         self._last_load_status = status
         return status
 
@@ -62,7 +62,7 @@ class GovernancePersistenceAdapter:
     # Public API
     # ------------------------------------------------------------------
 
-    def inspect_persisted_status(self, *, update_last_status: bool = False) -> "GovernanceLoadStatus":
+    def inspect_persisted_status(self, *, update_last_status: bool = False) -> GovernanceLoadStatus:
         """Inspect current on-disk governance state without mutating engine state."""
         if not self._state_file.exists():
             status = GovernanceLoadStatus(state="missing")
@@ -124,7 +124,7 @@ class GovernancePersistenceAdapter:
         status = GovernanceLoadStatus(state="loaded")
         return self._set_last_load_status(status) if update_last_status else status
 
-    def load_into(self, engine: ImpactPropagationEngine) -> "GovernanceLoadStatus":
+    def load_into(self, engine: ImpactPropagationEngine) -> GovernanceLoadStatus:
         """Load persisted state into *engine*, if a state file exists.
 
         Restores both the dependency graph edges and the engine state

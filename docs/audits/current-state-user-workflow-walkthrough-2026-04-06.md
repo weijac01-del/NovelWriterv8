@@ -1,7 +1,17 @@
 # Current-State User Workflow Walkthrough
 
-> **Historical snapshot (non-authoritative):** This audit may contain superseded terminology. Use `docs/architecture/README.md`, `docs/CURRENT_STATE.md`, and `docs/ACTIVE_ISSUES.md` for active truth.
-
+> **Historical snapshot — non-authoritative for active writer-facing terminology.**
+>
+> This document preserves stale historical surface terminology for traceability only. It explicitly uses deprecated terms including:
+> - `Planning Board` (superseded by Planning Studio / Planning Document)
+> - `Workstation` / `/workstation` route (superseded by Writing Studio)
+> - Internal historical route/surface naming such as `/workstation`
+>
+> Do not use this document as authority for current product language.  
+> For active writer-facing terminology, see:
+> - `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md` (binding terminology policy)
+> - `docs/CURRENT_STATE.md` (current implementation truth)
+> - `docs/ACTIVE_ISSUES.md` (open issue ledger)
 
 _Date: 2026-04-06_  
 _Basis: direct inspection of `frontend/src/`, related hooks/stores, and current route/API wiring_

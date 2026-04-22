@@ -7,10 +7,15 @@ system/user templates, variable declarations, and metadata.
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 from typing import Any
 
+from pydantic import ValidationError
+
 from novelwriter.ai.models import PromptDefinition
+
+logger = logging.getLogger(__name__)
 
 # Try to import yaml; fall back to a simple parser if not available
 try:
@@ -168,8 +173,9 @@ class PromptRegistry:
                     variables=data.get("variables", []),
                 )
                 registry.register(prompt)
-            except Exception:
+            except (OSError, ValidationError, KeyError, TypeError) as exc:
                 # Skip malformed prompt files rather than crashing the registry
+                logger.debug("Skipping malformed prompt file %s: %s", yml_path.name, exc)
                 continue
 
         return registry

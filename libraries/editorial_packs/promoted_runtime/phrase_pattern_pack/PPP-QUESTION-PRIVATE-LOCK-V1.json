@@ -26,7 +26,7 @@
     "the questioner already holds partial evidence and each question is designed to narrow the gap between what the target claims and what can be independently verified",
     "The institutional context can shift from military to corporate to familial hierarchy as long as the evidence-gap narrowing mechanic stays intact."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-PRIVATE-LOCK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-PRIVATE-LOCK-V1.json",
   "summary": "apparent routine check-in opens the exchange -> the questioner references a specific event the target cannot deny knowing about -> each follow-up narrows the set of defensible answers -> the target must either confirm loyalty at personal cost or reveal the gap between stated and actual allegiance -> the exchange closes with a new constraint on the targets future freedom of action",
   "support_strength": "high"
 }

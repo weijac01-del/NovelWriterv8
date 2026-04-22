@@ -1,0 +1,16 @@
+{
+  "document_type": "batch_refresh_target",
+  "target_id": "BRTGT-BRRUN-PROJ-BATCH-004-001-001",
+  "run_id": "BRRUN-PROJ-BATCH-004-001",
+  "project_id": "PROJ-BATCH-004",
+  "requested_order_index": 0,
+  "chapter_id": "CH-201",
+  "packet_id": "CPKT-201",
+  "status": "succeeded",
+  "version_id": "VER-201",
+  "operation_receipt_id": "OREC-201",
+  "prior_version_id": null,
+  "compare_version_id": null,
+  "writing_studio_path": null,
+  "error": null
+}

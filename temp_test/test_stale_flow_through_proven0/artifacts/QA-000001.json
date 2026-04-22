@@ -1,0 +1,1181 @@
+{
+  "metadata": {
+    "id": "QA-000001",
+    "type": "qa_report",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-03-20",
+    "updated": "2026-04-22",
+    "depends_on": [
+      "SPEC-000001"
+    ],
+    "tags": [
+      "qa",
+      "proj-001"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Editorial review summary for Archive Siege."
+  },
+  "target_id": "SPEC-000001",
+  "overall_status": "pass",
+  "checks": [
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "POV consistency",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Chapter-plan alignment",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:structure_model",
+        "predraft:scene_plan"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Locked-spec compliance",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:world_rules",
+        "predraft:character_map",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Continuity conflict detection",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "predraft:relationship_map",
+        "predraft:world_rules",
+        "predraft:planning_notes"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Repetition / line-warning summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    },
+    {
+      "check": "Safety / originality posture summary",
+      "status": "pending",
+      "severity": "medium",
+      "notes": "Gate has not been run for the current surfaced draft yet.",
+      "remediation": "Run QA after drafting and continuity review.",
+      "source_refs": [
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ],
+      "decision_basis": "Gate is awaiting a downstream QA run against the current surfaced draft.",
+      "failed_obligations": []
+    }
+  ],
+  "revision_id": "QA-000001",
+  "parent_revision": null,
+  "revision_history": [
+    "QA-000001"
+  ],
+  "updated_by": "chapter-factory-qa",
+  "updated_at": "2026-04-22T04:12:54.279865+00:00",
+  "lock_status": "unlocked",
+  "lock_owner": null,
+  "lock_updated_at": "2026-04-22T04:12:52.858571+00:00",
+  "failure_summary_by_chapter": [
+    {
+      "chapter_number": 1,
+      "packet_id": "CHPK-ARCHIVE-001",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 2,
+      "packet_id": "CHPK-ARCHIVE-002",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 3,
+      "packet_id": "CHPK-ARCHIVE-003",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 4,
+      "packet_id": "CHPK-ARCHIVE-004",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 5,
+      "packet_id": "CHPK-ARCHIVE-005",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 6,
+      "packet_id": "CHPK-ARCHIVE-006",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 7,
+      "packet_id": "CHPK-ARCHIVE-007",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 8,
+      "packet_id": "CHPK-ARCHIVE-008",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 9,
+      "packet_id": "CHPK-ARCHIVE-009",
+      "failed_gate_ids": []
+    },
+    {
+      "chapter_number": 10,
+      "packet_id": "CHPK-ARCHIVE-010",
+      "failed_gate_ids": []
+    }
+  ],
+  "failure_summary_by_source_family": {},
+  "chapter_packets": [
+    {
+      "chapter_number": 1,
+      "packet_id": "CHPK-ARCHIVE-001",
+      "queue_state": "continuity_review",
+      "blocking_reasons": [
+        "Continuity proposals require explicit commit or rejection."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "packet_id": "CHPK-ARCHIVE-002",
+      "queue_state": "continuity_review",
+      "blocking_reasons": [
+        "Continuity proposals require explicit commit or rejection."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "packet_id": "CHPK-ARCHIVE-003",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "packet_id": "CHPK-ARCHIVE-004",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "packet_id": "CHPK-ARCHIVE-005",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "packet_id": "CHPK-ARCHIVE-006",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "packet_id": "CHPK-ARCHIVE-007",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "packet_id": "CHPK-ARCHIVE-008",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "packet_id": "CHPK-ARCHIVE-009",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "packet_id": "CHPK-ARCHIVE-010",
+      "queue_state": "planned",
+      "blocking_reasons": [
+        "Packet is seeded from the current Blueprint and planning row but drafting has not started."
+      ],
+      "governing_matrix_ref_ids": [
+        "structure_model",
+        "scene_plan",
+        "character_map",
+        "relationship_map",
+        "world_rules",
+        "planning_notes",
+        "runtime:story_architecture.framework_id",
+        "runtime:runtime_controls.genre_bundle_id",
+        "runtime:runtime_controls.style_preset_id",
+        "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime:runtime_controls.selected_packs.editorial_rule_pack_id",
+        "runtime:runtime_controls.selected_packs.narrative_graph_id"
+      ]
+    }
+  ]
+}

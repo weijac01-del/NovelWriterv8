@@ -26,7 +26,7 @@
     "technical accuracy is used as a disclosure barrier because the respondent can claim they answered fully while the questioner cannot extract the relevant practical content from domain-specific language",
     "The domain can be medical, legal, financial, engineering, or academic as long as the jargon barrier is functionally real."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-STATUS-ASYMMETRY-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-STATUS-ASYMMETRY-V1.json",
   "summary": "a disclosure demand targets information the respondent possesses as a specialist -> the respondent provides a technically complete and accurate answer using domain-specific terminology -> the questioner cannot extract the practically relevant information from the technical shell -> asking for clarification either reveals the questioners ignorance or forces the respondent to simplify, which they can resist by claiming accuracy requires technical precision -> the exchange closes with the information technically disclosed but practically inaccessible",
   "support_strength": "high"
 }

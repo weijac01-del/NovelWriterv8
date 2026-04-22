@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "id": "MARKET-P-1E7342",
+    "type": "market_positioning",
+    "status": "active",
+    "version": "v1.0",
+    "created": "2026-04-22",
+    "updated": "2026-04-22",
+    "depends_on": [
+      "SPEC-45D811"
+    ],
+    "tags": [
+      "market-positioning"
+    ],
+    "provenance": {
+      "source": "generated",
+      "rights": "owned"
+    },
+    "summary": "Market positioning for SPEC-45D811."
+  },
+  "parent_blueprint_id": "SPEC-45D811",
+  "governance": null,
+  "dependencies": [
+    {
+      "document_id": "SPEC-45D811",
+      "document_type": "novel_spec",
+      "relation": "derives_from",
+      "impact_level": "material",
+      "freshness_state": "fresh",
+      "reconcile_state": "not_required",
+      "summary": "Derived from the governing Blueprint."
+    }
+  ],
+  "genre": "Literary Fiction",
+  "subgenre": "literary fiction conventions",
+  "audience_segment": "Adult literary fiction readers",
+  "promise_statement": "A deeply personal story about quiet vs cartographer that will keep you thinking long after the last page.",
+  "trope_bundle": {
+    "must": [
+      "literary fiction conventions"
+    ],
+    "prefer": [
+      "unreliable narrator",
+      "ticking clock"
+    ],
+    "avoid": [
+      "deus ex machina"
+    ]
+  },
+  "comps_shape": [
+    "Comp in Literary Fiction space"
+  ],
+  "series_strategy": "Standalone"
+}

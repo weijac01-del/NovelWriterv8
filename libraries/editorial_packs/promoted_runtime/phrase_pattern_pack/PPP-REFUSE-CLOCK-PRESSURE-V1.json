@@ -26,7 +26,7 @@
     "the subordinate must refuse without damaging the officers authority because the institutional structure requires that the officer appear to retain command even when the decision originated below",
     "The institutional context can range from military hierarchy to corporate chain to familial authority as long as the public-face preservation mechanic governs the refusal."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-CLOCK-PRESSURE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\refusal_with_mitigation\\PPP-REFUSE-CLOCK-PRESSURE-V1.json",
   "summary": "the order is delivered with full institutional authority -> the subordinate recognizes a flaw invisible from the officers vantage point -> the refusal must be delivered in language that preserves the officers public standing -> the alternative must be tactically credible enough that the officer can adopt it without appearing overruled -> the scene closes with a plan that neither party originally proposed and whose authorship remains ambiguous",
   "support_strength": "high"
 }

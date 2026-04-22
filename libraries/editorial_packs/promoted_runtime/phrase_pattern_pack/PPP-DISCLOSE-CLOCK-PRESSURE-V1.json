@@ -26,7 +26,7 @@
     "emotional overwhelm interrupts disclosure at the critical moment, and the listener cannot press without appearing insensitive, creating a protection mechanism that may or may not be deliberate",
     "The emotion can be grief, anger, shame, or fear as long as it interrupts at a narratively critical moment."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-CLOCK-PRESSURE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-CLOCK-PRESSURE-V1.json",
   "summary": "a disclosure attempt begins with clear enough framing that the listener expects specific content -> emotion visibly interrupts the disclosure -> the listener must decide whether to press through the emotion or back off -> if they press, they risk appearing cruel; if they back off, the disclosure remains incomplete -> the exchange closes with the information partially revealed, deferred, or permanently buried under the emotional episode",
   "support_strength": "high"
 }

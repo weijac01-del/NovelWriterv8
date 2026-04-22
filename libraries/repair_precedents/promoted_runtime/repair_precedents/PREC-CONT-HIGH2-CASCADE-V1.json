@@ -27,7 +27,7 @@
     "Walk the cascade ledger and confirm every dependent beat now reflects the corrected order of events.",
     "Check that no reopened branch still carries the obsolete state or duplicated callback."
   ],
-  "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\continuity_drift\\PREC-CONT-HIGH2-CASCADE-V1.json",
   "summary": "Chronology triage: Frames the defect as callback propagation through a timeline dependency tree rather than as a pile of independent continuity glitches.",
   "support_strength": "high"
 }

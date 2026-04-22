@@ -26,7 +26,7 @@
     "challenging the questioners right to ask shifts the conversational burden from the respondent to the questioner, converting a disclosure demand into a legitimacy negotiation",
     "The standing challenge can target professional authority, personal relationship, moral position, or procedural entitlement."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
   "summary": "a disclosure demand is made -> instead of responding to content, the respondent challenges the questioners standing to make the demand -> the questioner must either justify their right to ask, which delays the original question, or reassert the demand without justification, which appears authoritarian -> the exchange becomes a negotiation about the legitimacy of the question itself rather than about the information sought -> the exchange closes with either the original demand reinstated at higher tension or deflected into a legitimacy dispute",
   "support_strength": "high"
 }

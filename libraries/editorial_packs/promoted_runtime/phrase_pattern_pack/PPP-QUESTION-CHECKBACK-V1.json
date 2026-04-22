@@ -26,7 +26,7 @@
     "individual specificity requests fracture the collective narrative because personal memories and motivations cannot sustain a unified account under granular questioning",
     "The group can be a family, a professional team, a political faction, or an ad hoc alliance as long as the collective-to-individual pressure mechanic operates."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-CHECKBACK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\question_trap\\PPP-QUESTION-CHECKBACK-V1.json",
   "summary": "the questioner begins by getting agreement that a decision happened collectively -> they ask each participant what specifically they contributed to the decision -> individual answers start to diverge from the collective narrative -> the group must either maintain a unified account that individuals cannot personally sustain or fragment into individual self-preservation -> the exchange closes with collective solidarity either intact but individually costly or broken with individual positions now on record",
   "support_strength": "high"
 }

@@ -1,0 +1,18 @@
+{
+  "document_type": "composition_snapshot",
+  "snapshot_id": "CSNAP-PROJ-CH1-001",
+  "project_id": "PROJ",
+  "chapter_id": "CH1",
+  "created_at": "2026-04-22T05:25:13.998578+00:00",
+  "initiated_by": "planning-studio",
+  "blueprint_revision_id": null,
+  "planning_packet_revision_id": "R1",
+  "workflow_mode": "hybrid",
+  "pack_references": {},
+  "upstream_versions": {},
+  "description": "Snapshot for chapter_composition on chapter CH1 in project PROJ.",
+  "load_health": "degraded",
+  "load_warnings": [
+    "spec_load_failed:missing spec"
+  ]
+}

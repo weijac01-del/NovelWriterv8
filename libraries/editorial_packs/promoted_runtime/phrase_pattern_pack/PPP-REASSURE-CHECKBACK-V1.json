@@ -26,7 +26,7 @@
     "practical competence substitutes for verbal reassurance, communicating safety through demonstrated capability rather than through emotional language, and the distressed party must decide whether this indirect comfort is sufficient",
     "The practical competence can be medical, mechanical, organizational, or domestic as long as the action communicates manageability."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-CHECKBACK-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\reassurance_under_fracture\\PPP-REASSURE-CHECKBACK-V1.json",
   "summary": "a crisis or fracture creates distress -> instead of offering verbal reassurance, the competent speaker begins taking practical action -> the action itself communicates that someone is in control and the situation is being managed -> the distressed party draws comfort from the visible competence rather than from promises or emotional validation -> the exchange closes with the competence display either successfully containing the distress, being exposed as performance when the situation exceeds the speakers actual capacity, or being resented because the distressed party needed emotional rather than practical response",
   "support_strength": "high"
 }

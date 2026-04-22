@@ -8,6 +8,7 @@ import re
 import secrets
 import threading
 import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from copy import deepcopy
@@ -16,7 +17,7 @@ from difflib import SequenceMatcher, unified_diff
 from functools import cache, lru_cache
 from html import unescape
 from pathlib import Path
-from typing import Annotated, Any, Callable, Literal
+from typing import Annotated, Any, Literal
 from urllib.parse import quote
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
@@ -25,21 +26,31 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from novelwriter.artifacts import EvalReport
-from novelwriter.content_pipeline.access import (
-    VALID_SURFACE_NAMES,
-    load_asset_payload,
-    load_surface_bundle,
-)
 from novelwriter.composition.contracts import (
-    BATCH_REFRESH_OPERATION_FAMILY,
+    BATCH_REFRESH_RUN_DOCUMENT_TYPE,
+    BATCH_REFRESH_TARGET_DOCUMENT_TYPE,
     COMPOSITION_OPERATION_FAMILY,
     REFRESH_OPERATION_FAMILY,
+)
+from novelwriter.composition.contracts import (
     batch_refresh_run_id as _batch_refresh_run_id_value,
+)
+from novelwriter.composition.contracts import (
     batch_refresh_target_id as _batch_refresh_target_id_value,
+)
+from novelwriter.composition.contracts import (
     composition_run_id as _composition_run_id_value,
+)
+from novelwriter.composition.contracts import (
     composition_snapshot_id as _composition_snapshot_id_value,
+)
+from novelwriter.composition.contracts import (
     operation_receipt_id as _operation_receipt_id_value,
+)
+from novelwriter.composition.contracts import (
     provenance_block_id as _provenance_block_id_value,
+)
+from novelwriter.composition.contracts import (
     refresh_run_id as _refresh_run_id_value,
 )
 from novelwriter.composition.provenance import (
@@ -48,6 +59,10 @@ from novelwriter.composition.provenance import (
 )
 from novelwriter.composition.read_models import (
     authorship_mix_for_provenance_records,
+    batch_refresh_launch_response,
+    batch_refresh_preflight_item,
+    batch_refresh_preflight_response,
+    batch_refresh_run_lookup_response,
     batch_refresh_run_response,
     compose_chapter_response,
     compose_run_lookup_response,
@@ -70,10 +85,16 @@ from novelwriter.composition.runs import (
     load_run_record,
     next_batch_refresh_seq,
     next_compose_seq,
+    project_active_or_latest_batch_refresh_run,
 )
 from novelwriter.composition.snapshots import build_snapshot_record
 from novelwriter.composition.stale_state import StaleStateClassifier
 from novelwriter.composition.versions import append_chapter_draft_version
+from novelwriter.content_pipeline.access import (
+    VALID_SURFACE_NAMES,
+    load_asset_payload,
+    load_surface_bundle,
+)
 from novelwriter.continuity_ledger import ContinuityLedgerV2
 from novelwriter.editorial import ContextBundleInspector, RunInspector
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
@@ -3675,6 +3696,7 @@ class GoldenPathSessionState(BaseModel):
     spec_review: dict | None = None
     result: dict | None = None
     structure_model_id: str | None = None
+    session_state_health: str | None = None  # Added by workflow_jobs.py
 
 
 class PlanningBoardReorderRequest(BaseModel):
@@ -3875,6 +3897,23 @@ class RefreshChapterRequest(BaseModel):
 
     chapter_id: str | None = Field(default=None)
     packet_id: str | None = Field(default=None)
+    note: str | None = Field(default=None)
+
+
+class BatchRefreshPreflightRequest(BaseModel):
+    """Request body for POST /api/planning-studio/refresh-chapters/preflight."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_ids: list[str] = Field(default_factory=list)
+
+
+class BatchRefreshLaunchRequest(BaseModel):
+    """Request body for POST /api/planning-studio/refresh-chapters."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_ids: list[str] = Field(default_factory=list)
     note: str | None = Field(default=None)
 
 
@@ -4534,6 +4573,7 @@ def _golden_path_stage_status(raw_status: str | None) -> str:
     mapping = {
         "success": "completed",
         "completed": "completed",
+        "degraded": "degraded",  # TRUTHFULNESS: preserve degraded status
         "failed": "failed",
         "running": "running",
         "pending": "pending",
@@ -4542,7 +4582,7 @@ def _golden_path_stage_status(raw_status: str | None) -> str:
 
 
 def _normalize_run_status(raw_status: str) -> str:
-    if raw_status in {"completed", "failed", "running"}:
+    if raw_status in {"completed", "degraded", "failed", "running"}:
         return raw_status
     return "pending"
 
@@ -4550,7 +4590,14 @@ def _normalize_run_status(raw_status: str) -> str:
 def _checkpoint_run_status(cp) -> str:
     failed = any(s.status.value == "failed" for s in cp.step_records)
     running = any(s.status.value == "running" for s in cp.step_records)
-    return "failed" if failed else "running" if running else "completed"
+    degraded = any(s.status.value == "degraded" for s in cp.step_records)
+    if failed:
+        return "failed"
+    if running:
+        return "running"
+    if degraded:
+        return "degraded"  # TRUTHFULNESS: preserve degraded status
+    return "completed"
 
 
 def _checkpoint_run_row(row: dict, cp) -> dict[str, Any]:
@@ -4919,11 +4966,11 @@ def _workflow_state_payload(run_id: str) -> dict:
                     allow_non_live=_allow_archive_siege_non_live_opt_in(),
                     context="Archive Siege workflow state",
                 )
-            except (json.JSONDecodeError, ValueError):
+            except (json.JSONDecodeError, ValueError) as e:
                 raise HTTPException(
                     status_code=404,
                     detail="Archive Siege demo workflow state is unreadable.",
-                ) from None
+                ) from e
         raise HTTPException(
             status_code=404,
             detail=(
@@ -5357,6 +5404,13 @@ def _read_artifact_for_view(artifact_id: str) -> dict[str, Any] | None:
 def _write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def _persist_document(payload: dict[str, Any], document_id: str, document_type: str) -> None:
+    """Persist a document to the artifact directory."""
+    path = _artifact_path(document_id)
+    payload["document_type"] = document_type
+    _write_json(path, payload)
 
 
 def _archive_siege_metadata(
@@ -8711,6 +8765,115 @@ def _load_chapter_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     return payload
 
 
+def _find_packet_by_chapter_id(chapter_id: str, project_id: str) -> dict[str, Any] | None:
+    """Find a chapter packet by its chapter_id for a given project."""
+    packets = _list_chapter_packets(project_id)
+    for packet in packets:
+        if str(packet.get("chapter_id")) == chapter_id:
+            return packet
+    return None
+
+
+def _get_chapter_packet(packet_id: str, project_id: str) -> dict[str, Any]:
+    """Get a chapter packet by packet_id for a given project."""
+    return _load_chapter_packet(packet_id, project_id)
+
+
+def _deep_copy_packet(packet: dict[str, Any]) -> dict[str, Any]:
+    """Create a deep copy of a chapter packet."""
+    return deepcopy(packet)
+
+
+def _refresh_chapter_core(
+    chapter_id: str,
+    packet_id: str,
+    project_id: str,
+    note: str | None = None,
+    batch_run_id: str | None = None,
+) -> dict[str, Any]:
+    """Core refresh logic for a chapter, used by both single and batch refresh."""
+    try:
+        packet = _load_chapter_packet(packet_id, project_id)
+        now = datetime.now(tz=UTC).isoformat()
+        seq = _next_refresh_seq(project_id, chapter_id)
+        snapshot_seq = _next_snapshot_seq(project_id, chapter_id)
+        run_id = _refresh_run_id(project_id, chapter_id, seq)
+        snapshot_id = _composition_snapshot_id(project_id, chapter_id, snapshot_seq)
+        receipt_id = _operation_receipt_id(run_id)
+
+        _build_composition_snapshot(
+            project_id,
+            chapter_id,
+            packet,
+            snapshot_seq,
+            operation_family=REFRESH_OPERATION_FAMILY,
+        )
+        running_record = build_running_run_record(
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            receipt_id=receipt_id,
+            initiated_at=now,
+            operation_family=REFRESH_OPERATION_FAMILY,
+        )
+        _save_composition_run(running_record)
+
+        # Prepare packet for refresh
+        prepared_packet = _prepare_packet_for_refresh(
+            packet_id,
+            project_id,
+            run_id=run_id,
+            note=note,
+            composition_metadata={"batch_run_id": batch_run_id} if batch_run_id else None,
+        )
+
+        # Get version info before persisting
+        prior_version_id = packet.get("active_chapter_draft_version_id")
+        compare_version_id = prior_version_id
+
+        # Persist the revision
+        new_version_id = _precompute_refresh_version_id(prepared_packet, packet_id)
+        _persist_packet_revision(
+            packet_id,
+            project_id,
+            prepared_packet,
+            force_new_version=True,
+            precomputed_version_id=new_version_id,
+        )
+
+        # Build terminal record
+        terminal_record = build_terminal_run_record(
+            running_record=running_record,
+            status="succeeded",
+            version_id=new_version_id,
+            completed_at=datetime.now(tz=UTC).isoformat(),
+            error=None,
+            writing_studio_path=f"/writing-studio/{project_id}/chapter/{chapter_id}",
+        )
+        _save_composition_run(terminal_record)
+
+        return {
+            "status": "succeeded",
+            "prior_version_id": prior_version_id,
+            "compare_version_id": compare_version_id,
+            "version_id": new_version_id,
+            "writing_studio_path": terminal_record.get("writing_studio_path"),
+            "error": None,
+        }
+    except Exception as exc:
+        logger.error("Refresh chapter core failed: %s", exc)
+        return {
+            "status": "failed",
+            "prior_version_id": None,
+            "compare_version_id": None,
+            "version_id": None,
+            "writing_studio_path": None,
+            "error": str(exc),
+        }
+
+
 def _list_chapter_packets(project_id: str) -> list[dict[str, Any]]:
     state = _load_workstation_state(project_id)
     packets = list(_current_chapter_packet_artifacts(project_id, state).values())
@@ -10272,6 +10435,109 @@ def _next_refresh_seq(project_id: str, chapter_id: str) -> int:
     return len(list(ARTIFACT_DIR.glob(f"{prefix}*.json"))) + 1
 
 
+def _execute_single_refresh(
+    chapter_id: str,
+    packet_id: str,
+    project_id: str,
+    note: str | None,
+    batch_run_id: str,
+    target_seq: int,
+) -> dict[str, Any]:
+    """Execute a single chapter refresh as part of a batch.
+
+    Returns a dict with:
+    - status: "succeeded" | "failed"
+    - target_record: the BatchRefreshTargetRecord (if created)
+    - version_id: str | None
+    - writing_studio_path: str | None
+    - error: str | None
+    """
+    try:
+        packet = _get_chapter_packet(packet_id, project_id)
+        current_chapter_id = str(packet.get("chapter_id") or "")
+        if current_chapter_id != chapter_id:
+            raise ValueError(f"Packet {packet_id} chapter_id mismatch.")
+
+        seq = _next_refresh_seq(project_id, chapter_id)
+        run_id = _refresh_run_id(project_id, chapter_id, seq)
+        snapshot_id = _composition_snapshot_id(project_id, chapter_id, seq)
+
+        # Build snapshot with batch context
+        packet_copy = _deep_copy_packet(packet)
+        snapshot = build_snapshot_record(
+            snapshot_id=snapshot_id,
+            run_id=run_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet=packet_copy,
+            chapter_packets=None,
+            scene_cards=None,
+            blueprint=None,
+        )
+        _persist_document(snapshot, snapshot_id, "composition_snapshot")
+
+        # Execute refresh (reuse existing refresh logic)
+        refresh_result = _refresh_chapter_core(
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            project_id=project_id,
+            note=note,
+            batch_run_id=batch_run_id,
+        )
+
+        target_id = _batch_refresh_target_id(batch_run_id, target_seq)
+        if refresh_result.get("status") == "succeeded":
+            target_record = build_batch_refresh_target_record(
+                target_id=target_id,
+                run_id=batch_run_id,
+                project_id=project_id,
+                requested_order_index=target_seq - 1,
+                chapter_id=chapter_id,
+                packet_id=packet_id,
+                status="succeeded",
+                prior_version_id=refresh_result.get("prior_version_id"),
+                compare_version_id=refresh_result.get("compare_version_id"),
+                version_id=refresh_result.get("version_id"),
+                operation_receipt_id=refresh_result.get("operation_receipt_id"),
+                writing_studio_path=refresh_result.get("writing_studio_path"),
+            )
+            _persist_document(target_record, target_id, BATCH_REFRESH_TARGET_DOCUMENT_TYPE)
+            return {
+                "status": "succeeded",
+                "target_record": target_record,
+                "version_id": refresh_result.get("version_id"),
+                "writing_studio_path": refresh_result.get("writing_studio_path"),
+                "error": None,
+            }
+        else:
+            target_record = build_batch_refresh_target_record(
+                target_id=target_id,
+                run_id=batch_run_id,
+                project_id=project_id,
+                requested_order_index=target_seq - 1,
+                chapter_id=chapter_id,
+                packet_id=packet_id,
+                status="failed",
+                error=refresh_result.get("error") or "Refresh failed.",
+            )
+            _persist_document(target_record, target_id, BATCH_REFRESH_TARGET_DOCUMENT_TYPE)
+            return {
+                "status": "failed",
+                "target_record": target_record,
+                "version_id": None,
+                "writing_studio_path": None,
+                "error": refresh_result.get("error") or "Refresh failed.",
+            }
+    except Exception as exc:
+        return {
+            "status": "failed",
+            "target_record": None,
+            "version_id": None,
+            "writing_studio_path": None,
+            "error": str(exc),
+        }
+
+
 def _next_batch_refresh_seq(project_id: str) -> int:
     return next_batch_refresh_seq(ARTIFACT_DIR, project_id)
 
@@ -10386,7 +10652,7 @@ def _retry_refresh_authoritative_writes(
     last_exc: Exception | None = None
     for attempt in range(1, max_attempts + 1):
         try:
-            for write_name, write in writes:
+            for _write_name, write in writes:
                 write()
             return
         except Exception as exc:
@@ -10396,7 +10662,7 @@ def _retry_refresh_authoritative_writes(
                 failure_detail,
                 attempt,
                 max_attempts,
-                write_name,
+                _write_name,
                 exc,
             )
     raise HTTPException(status_code=500, detail=f"{failure_detail}: {last_exc}") from last_exc
@@ -10434,7 +10700,6 @@ def _load_batch_refresh_run_with_targets(run_id: str, project_id: str) -> dict[s
         )
     targets = list_batch_refresh_targets_for_run(
         artifact_path=_artifact_path,
-        parent_run_id=run_id,
         project_id=project_id,
         target_ids=target_ids,
         run_id=run_id,
@@ -15011,6 +15276,172 @@ def create_app() -> FastAPI:
         )
         return {"project_id": project_id, "count": len(queue_items), "chapters": queue_items}
 
+    @app.get("/api/planning-studio/batch-refresh-runs/{run_id}")
+    def planning_studio_get_batch_refresh_run(run_id: str, project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        return _load_batch_refresh_run_with_targets(run_id, project_id)
+
+    @app.get("/api/planning-studio/batch-refresh-run")
+    def planning_studio_get_project_batch_refresh_run(project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        batch_run = project_active_or_latest_batch_refresh_run(
+            artifact_dir=ARTIFACT_DIR,
+            project_id=project_id,
+            load_classified_json=_load_classified_json,
+        )
+        if batch_run is None:
+            raise HTTPException(status_code=404, detail="No batch refresh run found for project.")
+        run_id = str(batch_run.get("run_id") or "")
+        targets = list_batch_refresh_targets_for_run(
+            artifact_path=_artifact_path,
+            project_id=project_id,
+            target_ids=list(batch_run.get("target_ids") or []),
+            run_id=run_id,
+            load_classified_json=_load_classified_json,
+        )
+        return batch_refresh_run_lookup_response(
+            batch_run=batch_run,
+            targets=targets,
+            lookup_mode="running" if batch_run.get("status") == "running" else "latest_terminal",
+        )
+
+    @app.post("/api/planning-studio/refresh-chapters/preflight")
+    def planning_studio_batch_refresh_preflight(
+        request: BatchRefreshPreflightRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        chapter_preflights: list[dict[str, Any]] = []
+        eligible_chapter_ids: list[str] = []
+        ineligible: list[dict[str, Any]] = []
+        requires_confirmation = False
+
+        for chapter_id in request.chapter_ids:
+            packet = _find_packet_by_chapter_id(chapter_id, project_id)
+            if packet is None:
+                ineligible.append({"chapter_id": chapter_id, "reason": "No chapter packet found."})
+                continue
+            packet_id = str(packet.get("packet_id") or "")
+            preflight = _refresh_manual_edit_preflight(chapter_id, packet_id, project_id)
+            is_eligible = preflight.get("is_eligible", False)
+            item = batch_refresh_preflight_item(
+                chapter_id=chapter_id,
+                packet_id=packet_id,
+                eligible=is_eligible,
+                reason=preflight.get("reason") if not is_eligible else None,
+                requires_manual_edit_loss_warning=preflight.get("requires_manual_edit_loss_warning", False),
+                manual_word_count=preflight.get("manual_word_count", 0),
+                manual_added_words=preflight.get("manual_added_words", 0),
+                active_version_source=preflight.get("active_version_source", ""),
+                active_version_id=preflight.get("active_version_id", ""),
+                ai_base_version_id=preflight.get("ai_base_version_id"),
+            )
+            chapter_preflights.append(item)
+            if is_eligible:
+                eligible_chapter_ids.append(chapter_id)
+            else:
+                ineligible.append({"chapter_id": chapter_id, "reason": item.get("reason") or "Ineligible."})
+            if item.get("requires_manual_edit_loss_warning"):
+                requires_confirmation = True
+
+        return batch_refresh_preflight_response(
+            project_id=project_id,
+            requested_chapter_ids=request.chapter_ids,
+            requested_count=len(request.chapter_ids),
+            eligible_count=len(eligible_chapter_ids),
+            ineligible_count=len(ineligible),
+            eligible_chapter_ids=eligible_chapter_ids,
+            ineligible=ineligible,
+            chapter_preflights=chapter_preflights,
+            requires_confirmation=requires_confirmation,
+        )
+
+    @app.post("/api/planning-studio/refresh-chapters")
+    def planning_studio_batch_refresh_chapters(
+        request: BatchRefreshLaunchRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+
+        # Create batch run record
+        batch_seq = _next_batch_refresh_seq(project_id)
+        batch_run_id = _batch_refresh_run_id(project_id, batch_seq)
+        batch_run = build_batch_refresh_run_record(
+            run_id=batch_run_id,
+            project_id=project_id,
+            status="running",
+            initiated_at=datetime.now(UTC).isoformat(),
+            requested_chapter_ids=request.chapter_ids,
+        )
+        _persist_document(batch_run, batch_run_id, BATCH_REFRESH_RUN_DOCUMENT_TYPE)
+
+        successful_targets: list[str] = []
+        failed_targets: list[str] = []
+        target_ids: list[str] = []
+        first_success_chapter_id: str | None = None
+        first_success_path: str | None = None
+
+        for idx, chapter_id in enumerate(request.chapter_ids, start=1):
+            packet = _find_packet_by_chapter_id(chapter_id, project_id)
+            if packet is None:
+                failed_targets.append(chapter_id)
+                continue
+            packet_id = str(packet.get("packet_id") or "")
+            result = _execute_single_refresh(
+                chapter_id=chapter_id,
+                packet_id=packet_id,
+                project_id=project_id,
+                note=request.note,
+                batch_run_id=batch_run_id,
+                target_seq=idx,
+            )
+            if result.get("target_record"):
+                target_ids.append(str(result["target_record"].get("target_id") or ""))
+            if result.get("status") == "succeeded":
+                successful_targets.append(chapter_id)
+                if first_success_chapter_id is None:
+                    first_success_chapter_id = chapter_id
+                    first_success_path = result.get("writing_studio_path")
+            else:
+                failed_targets.append(chapter_id)
+
+        # Determine final status
+        if len(successful_targets) == len(request.chapter_ids):
+            final_status = "succeeded"
+        elif len(failed_targets) == len(request.chapter_ids):
+            final_status = "failed"
+        else:
+            final_status = "partially_succeeded"
+
+        # Update batch run
+        batch_run["status"] = final_status
+        batch_run["completed_at"] = datetime.now(UTC).isoformat()
+        batch_run["target_count"] = len(request.chapter_ids)
+        batch_run["succeeded_count"] = len(successful_targets)
+        batch_run["failed_count"] = len(failed_targets)
+        batch_run["successful_targets"] = successful_targets
+        batch_run["failed_targets"] = failed_targets
+        batch_run["target_ids"] = target_ids
+        _persist_document(batch_run, batch_run_id, BATCH_REFRESH_RUN_DOCUMENT_TYPE)
+
+        writing_studio_path: str | None = None
+        if first_success_chapter_id and first_success_path:
+            writing_studio_path = f"/workstation?chapter_id={first_success_chapter_id}&batch_refresh_run_id={batch_run_id}"
+
+        return batch_refresh_launch_response(
+            run_id=batch_run_id,
+            project_id=project_id,
+            status=final_status,
+            initiated_at=batch_run["initiated_at"],
+            requested_chapter_ids=request.chapter_ids,
+            requested_count=len(request.chapter_ids),
+            first_success_chapter_id=first_success_chapter_id,
+            writing_studio_path=writing_studio_path,
+            error=None if final_status != "failed" else "All targets failed to refresh.",
+        )
+
     @app.patch("/api/workstation/chapter-packets/{packet_ref}")
     def workstation_update_chapter_packet(
         packet_ref: str,
@@ -16625,7 +17056,7 @@ def create_app() -> FastAPI:
         except ValueError:
             raise HTTPException(
                 status_code=422, detail=f"Invalid document_kind: {document_kind_str!r}."
-            )
+            ) from None
 
         # Wave 1: only chapter_packet is live
         if kind != PlanningDocumentKind.chapter_packet:
@@ -16648,7 +17079,7 @@ def create_app() -> FastAPI:
         try:
             envelope = V2Envelope.model_validate(raw_envelope)
         except Exception as exc:
-            raise HTTPException(status_code=422, detail=f"Invalid envelope: {exc}")
+            raise HTTPException(status_code=422, detail=f"Invalid envelope: {exc}") from None
 
         # Enforce target identity: envelope target must match request
         if envelope.target_document.kind != kind:
@@ -16672,7 +17103,7 @@ def create_app() -> FastAPI:
         try:
             mapped_fields = map_chapter_packet(envelope.fields)
         except ValueError as exc:
-            raise HTTPException(status_code=422, detail=f"ERC mapping failed: {exc}")
+            raise HTTPException(status_code=422, detail=f"ERC mapping failed: {exc}") from None
 
         title = mapped_fields.get("title", "").strip()
         planning_notes = mapped_fields.get("planning_notes", "")
@@ -16686,7 +17117,7 @@ def create_app() -> FastAPI:
             raise HTTPException(
                 status_code=404,
                 detail=f"Chapter packet '{document_id}' not found for project '{project_id}'.",
-            )
+            ) from None
 
         # Real commit through the actual Planning Studio save path
         try:
@@ -16701,7 +17132,7 @@ def create_app() -> FastAPI:
             raise HTTPException(
                 status_code=500,
                 detail=f"Commit failed: {exc}",
-            )
+            ) from None
 
         release_state = _chapter_packet_release_state(project_id)
         return {
@@ -16744,7 +17175,7 @@ def create_app() -> FastAPI:
         except ValueError:
             raise HTTPException(
                 status_code=422, detail=f"Invalid document_kind: {document_kind_str!r}."
-            )
+            ) from None
 
         # Wave 1: only chapter_packet is live
         if kind != PlanningDocumentKind.chapter_packet:
@@ -16766,7 +17197,7 @@ def create_app() -> FastAPI:
             raise HTTPException(
                 status_code=404,
                 detail=f"Chapter packet '{document_id}' not found for project '{project_id}'.",
-            )
+            ) from None
 
         # Derive authoritative target identity from the real packet (not client label)
         packet_title = packet.get("title", "") or document_id
@@ -16778,8 +17209,8 @@ def create_app() -> FastAPI:
         except HTTPException:
             raise HTTPException(
                 status_code=500,
-                detail=f"Failed to load project spec/Blueprint for project '{project_id}'. Cannot generate prompt without Blueprint context.",
-            )
+                detail=f"Failed to load project spec/Blueprint for project '{project_id}'. Cannot generate prompt without Blueprint.",
+            ) from None
 
         # Extract Blueprint section data from the real spec
         # Map writer-section field_paths to actual spec content

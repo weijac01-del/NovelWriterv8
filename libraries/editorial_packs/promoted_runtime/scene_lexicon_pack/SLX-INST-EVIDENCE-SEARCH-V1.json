@@ -28,7 +28,7 @@
     "First move: lock retrieval order across records, corridors, and custodians before data expires or is refiled.",
     "Leverage model: procedural literacy in navigating custodians and record systems."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-EVIDENCE-SEARCH-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\institutional_corridor\\SLX-INST-EVIDENCE-SEARCH-V1.json",
   "summary": "Institutional corridor evidence search is record-fragment reconciliation across gated spaces, queues, and partial permissions.",
   "support_strength": "medium"
 }

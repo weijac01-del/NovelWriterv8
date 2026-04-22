@@ -27,7 +27,7 @@
     "Verify the repaired beat now performs the right structural job for its immediate position.",
     "Check that neighboring beats no longer duplicate or pre-empt the same story function."
   ],
-  "source_record_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\structure_beat_mismatch\\PREC-STRUCT-LOW-LOCAL-V1.json",
   "summary": "Beat slotting: Treats the defect as one misassigned structural job instead of a general architecture complaint.",
   "support_strength": "medium"
 }

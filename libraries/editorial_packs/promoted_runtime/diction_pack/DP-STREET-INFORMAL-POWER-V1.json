@@ -29,7 +29,7 @@
     "street-power scenes default to drug-deal vocabulary instead of names, access, callbacks, or public acknowledgment",
     "balanced"
   ],
-  "source_record_path": "libraries/editorial_packs/diction_pack/street/DP-STREET-INFORMAL-POWER-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\diction_pack\\street\\DP-STREET-INFORMAL-POWER-V1.json",
   "summary": "Capture informal power brokerage through introductions, obligations, and public acknowledgment without collapsing into criminal transaction talk.",
   "support_strength": "high"
 }

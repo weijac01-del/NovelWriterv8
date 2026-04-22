@@ -24,7 +24,7 @@
         "diagnostics",
         "validation"
       ],
-      "source_asset_path": "content/20_canonical_assets/heuristics/writing/emotion_rendering.json",
+      "source_asset_path": "content\\20_canonical_assets\\heuristics\\writing\\emotion_rendering.json",
       "subfamily": "writing",
       "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
       "visibility": "hidden_runtime_support"
@@ -46,7 +46,7 @@
         "diagnostics",
         "validation"
       ],
-      "source_asset_path": "content/20_canonical_assets/heuristics/writing/scene_health.json",
+      "source_asset_path": "content\\20_canonical_assets\\heuristics\\writing\\scene_health.json",
       "subfamily": "writing",
       "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
       "visibility": "hidden_runtime_support"
@@ -68,7 +68,7 @@
         "diagnostics",
         "validation"
       ],
-      "source_asset_path": "content/20_canonical_assets/heuristics/writing/show_dont_tell.json",
+      "source_asset_path": "content\\20_canonical_assets\\heuristics\\writing\\show_dont_tell.json",
       "subfamily": "writing",
       "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
       "visibility": "hidden_runtime_support"
@@ -93,7 +93,7 @@
         "scaffold",
         "template"
       ],
-      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/chapter_packet.json",
+      "source_asset_path": "content\\20_canonical_assets\\templates\\planning_templates\\chapter_packet.json",
       "subfamily": "planning_templates",
       "summary": "A chapter planning packet that converts Blueprint decisions into a concrete execution plan for drafting.",
       "visibility": "user_visible"
@@ -116,7 +116,7 @@
         "scaffold",
         "template"
       ],
-      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/planning_note.json",
+      "source_asset_path": "content\\20_canonical_assets\\templates\\planning_templates\\planning_note.json",
       "subfamily": "planning_templates",
       "summary": "A lightweight planning note that stays downstream from Blueprint and feeds drafting decisions rather than becoming a prose workspace.",
       "visibility": "user_visible"
@@ -141,7 +141,7 @@
         "scaffold",
         "template"
       ],
-      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/scene_card.json",
+      "source_asset_path": "content\\20_canonical_assets\\templates\\planning_templates\\scene_card.json",
       "subfamily": "planning_templates",
       "summary": "A scene planning card built around clear intent, friction, turn, and continuity rather than loose notes.",
       "visibility": "user_visible"
@@ -165,7 +165,7 @@
         "scaffold",
         "template"
       ],
-      "source_asset_path": "content/20_canonical_assets/templates/planning_templates/sequence_refinement.json",
+      "source_asset_path": "content\\20_canonical_assets\\templates\\planning_templates\\sequence_refinement.json",
       "subfamily": "planning_templates",
       "summary": "A sequence-level planning surface for moving, compressing, splitting, or sharpening stretches of story without changing Blueprint authority.",
       "visibility": "user_visible"

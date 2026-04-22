@@ -25,7 +25,17 @@ def _now() -> str:
 
 
 def _load_json(path: Path) -> dict[str, Any]:
+    """Load JSON from path. Returns empty dict only for truly absent files.
+
+    .. deprecated::
+        Use _load_json_with_health() for truthful load status.
+        This function cannot distinguish 'file absent' from 'empty dict content'
+        and therefore collapses meaningful state into a fake empty state.
+    """
     if not path.exists():
+        # TRUTH DEFECT PRESERVED FOR BACKWARD COMPAT:
+        # Callers cannot distinguish missing file from empty JSON object.
+        # New code should use _load_json_with_health().
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
 

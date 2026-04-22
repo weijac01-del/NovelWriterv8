@@ -28,7 +28,7 @@
     "Open with an explicit no-disclosure window tied to current segment risk (takeoff, tunnel, open water, high-speed leg).",
     "Leverage goes to actors controlling stop timing and passenger flow (crew, conductors, route leaders)."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-BAD-NEWS-WAIT-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\transport_transit\\SLX-TRNS-BAD-NEWS-WAIT-V1.json",
   "summary": "Transit bad-news wait is delay under motion: truth is withheld until arrival, connection, or safe stop because disclosure mid-route would trigger dangerous or irreversible movement reactions.",
   "support_strength": "medium"
 }

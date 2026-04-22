@@ -26,7 +26,7 @@
     "the witness possesses critical information but formal testimony would expose them to retaliation that the institutional framework cannot prevent",
     "The investigative context can range from criminal to corporate to political as long as the formal-versus-oblique communication mechanic governs the exchange."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\refusal_with_mitigation\\PPP-REFUSE-PUBLIC-REVEAL-V1.json",
   "summary": "the investigator frames the request as civic or moral obligation -> the witness recognizes the danger of formal testimony but also the cost of total silence -> the witness refuses the official frame while opening a channel of indirect communication -> each oblique hint carries enough specificity to be actionable without crossing into testimony -> the scene closes with the investigator holding new leads whose source cannot be traced to a formal witness statement",
   "support_strength": "high"
 }

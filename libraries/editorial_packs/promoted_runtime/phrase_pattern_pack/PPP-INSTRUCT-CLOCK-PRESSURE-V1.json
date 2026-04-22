@@ -26,7 +26,7 @@
     "the instruction must travel through a channel that is actively hostile to its content and any deviation from conversational norms will expose the operation",
     "The surveillance context can shift from electronic intercept to in-person observation to digital messaging as long as the dual-register communication mechanic persists."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
   "summary": "routine check-in establishes the channels normal rhythm -> the handler detects a compromise indicator that requires immediate extraction -> the coded instruction must be embedded in conversational language that the monitor cannot distinguish from normal traffic -> the agent must decode and comply without confirming receipt in any way that reveals the codes existence -> the exchange closes with the agents next visible action serving as the only confirmation",
   "support_strength": "high"
 }

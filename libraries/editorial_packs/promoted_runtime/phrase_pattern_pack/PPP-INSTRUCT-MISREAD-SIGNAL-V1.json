@@ -26,7 +26,7 @@
     "the officer must deliver allocation rules that are technically defensible but socially corrosive to a community that will hold the messenger responsible for the systems choices",
     "The resource can range from food and water to medical supplies to housing to fuel depending on the crisis context and the communitys specific vulnerabilities."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
   "summary": "resource shortage reaches the threshold where rationing must be formalized -> the officer must deliver allocation criteria to a mixed audience with competing claims -> each criterion announced visibly benefits one faction and harms another -> objections arise faster than the officer can address them -> the scene closes with the rationing in effect but community cohesion damaged in ways that will outlast the shortage",
   "support_strength": "high"
 }

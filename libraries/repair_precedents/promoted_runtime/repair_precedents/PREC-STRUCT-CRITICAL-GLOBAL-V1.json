@@ -27,7 +27,7 @@
     "Confirm Blueprint spine, planning packets, and manuscript order now agree on the role and placement of key beats.",
     "Check that no governing artifact still encodes the broken structural slotting baseline."
   ],
-  "source_record_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\structure_beat_mismatch\\PREC-STRUCT-CRITICAL-GLOBAL-V1.json",
   "summary": "Beat slotting: Frames the defect as project-wide spine-map reconciliation across beat jobs and major turn order.",
   "support_strength": "high"
 }

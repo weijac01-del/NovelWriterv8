@@ -37,7 +37,7 @@
     "rights": "cc_by_4_0",
     "source_layer": "entities_manifest",
     "source_manifest_id": "litbank_entities_manifest_100works",
-    "source_path": "Source Material/Working/raw/litbank_entities_manifest_100works.json",
+    "source_path": "Source Material\\Working\\raw\\litbank_entities_manifest_100works.json",
     "source_refs": []
   },
   "record_type": "manifest_row",

@@ -27,7 +27,7 @@
     "Pressure comes from gatekeeping legitimacy: each public disclosure triggers a certification decision that changes what the returning actor is permitted to do, not merely how they are viewed.",
     "Shift domain context, but keep at least two explicit reentry gates with different certifiers."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\repair_and_reentry\\PPP-REPAIR-PUBLIC-REVEAL-V1.json",
   "summary": "A returning actor seeks reentry under public scrutiny, and each reveal event functions as a certification checkpoint that either opens, narrows, or revokes access rights.",
   "support_strength": "high"
 }

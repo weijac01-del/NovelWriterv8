@@ -1,23 +1,23 @@
 {
   "bundles": [
     {
-      "path": "content/40_runtime/surface_bundles/blueprint/bundle.json",
+      "path": "content\\40_runtime\\surface_bundles\\blueprint\\bundle.json",
       "surface": "blueprint"
     },
     {
-      "path": "content/40_runtime/surface_bundles/guided_workflow/bundle.json",
+      "path": "content\\40_runtime\\surface_bundles\\guided_workflow\\bundle.json",
       "surface": "guided_workflow"
     },
     {
-      "path": "content/40_runtime/surface_bundles/planning_studio/bundle.json",
+      "path": "content\\40_runtime\\surface_bundles\\planning_studio\\bundle.json",
       "surface": "planning_studio"
     },
     {
-      "path": "content/40_runtime/surface_bundles/writing_studio/bundle.json",
+      "path": "content\\40_runtime\\surface_bundles\\writing_studio\\bundle.json",
       "surface": "writing_studio"
     },
     {
-      "path": "content/40_runtime/surface_bundles/reference_panels/bundle.json",
+      "path": "content\\40_runtime\\surface_bundles\\reference_panels\\bundle.json",
       "surface": "reference_panels"
     }
   ],

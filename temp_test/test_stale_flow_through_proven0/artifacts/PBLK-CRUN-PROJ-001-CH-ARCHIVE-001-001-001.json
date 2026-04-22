@@ -1,0 +1,22 @@
+{
+  "document_type": "manuscript_provenance_block",
+  "block_id": "PBLK-CRUN-PROJ-001-CH-ARCHIVE-001-001-001",
+  "version_id": "CDV-CHPK-ARCHIVE-001-001",
+  "chapter_id": "CH-ARCHIVE-001",
+  "project_id": "PROJ-001",
+  "authorship_type": "ai_generated",
+  "granularity": "chapter",
+  "operation_receipt_id": "OREC-CRUN-PROJ-001-CH-ARCHIVE-001-001",
+  "composition_run_id": "CRUN-PROJ-001-CH-ARCHIVE-001-001",
+  "composition_snapshot_id": "CSNAP-PROJ-001-CH-ARCHIVE-001-001",
+  "pack_references": {
+    "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+    "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+    "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+    "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+    "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+    "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+  },
+  "created_at": "2026-04-22T04:12:53.248516+00:00",
+  "commit_state": "committed"
+}

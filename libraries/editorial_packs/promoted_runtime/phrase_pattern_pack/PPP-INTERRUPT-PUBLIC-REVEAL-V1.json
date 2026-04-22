@@ -27,7 +27,7 @@
     "Pressure arises from procedural control shock: whoever times the interruption-reveal can suspend the prior agenda and force immediate adjudication of who may speak, in what order, and on which question.",
     "Adapt venue, but require a clear floor-seizure trigger (cutoff point, procedural breach, or timed evidence drop)."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\interruption_seizure\\PPP-INTERRUPT-PUBLIC-REVEAL-V1.json",
   "summary": "During an active exchange, an interrupter seizes speaking rights by releasing a reveal artifact at a timing fault, forcing an immediate agenda rewrite under contested floor control.",
   "support_strength": "high"
 }

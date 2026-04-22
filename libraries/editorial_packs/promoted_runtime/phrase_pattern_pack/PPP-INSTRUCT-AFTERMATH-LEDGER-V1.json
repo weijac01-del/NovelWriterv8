@@ -26,7 +26,7 @@
     "two legitimate authorities issue irreconcilable instructions simultaneously and the operative must choose before the contradiction can be resolved through the chain of command",
     "The parallel authorities can be military branches, government agencies, familial obligations, or institutional hierarchies as long as both carry genuine legitimacy."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-AFTERMATH-LEDGER-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-AFTERMATH-LEDGER-V1.json",
   "summary": "two separate authority channels issue directives that cannot both be followed -> the operative recognizes the contradiction before either authority does -> the time window for action closes faster than the communication channel can resolve the conflict -> the operative must select one directive and fabricate compliance with the other or find a third path that partially satisfies both -> the choice itself becomes the operatives political position going forward",
   "support_strength": "high"
 }

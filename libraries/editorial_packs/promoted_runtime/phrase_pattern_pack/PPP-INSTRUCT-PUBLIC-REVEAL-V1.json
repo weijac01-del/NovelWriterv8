@@ -26,7 +26,7 @@
     "the bystander represents a legitimate emotional claim that the instructor cannot honor without compromising the survival calculus for everyone present",
     "The mass casualty context can range from natural disaster to industrial accident to combat zone as long as the triage logic remains the governing constraint."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\instruction_under_urgency\\PPP-INSTRUCT-PUBLIC-REVEAL-V1.json",
   "summary": "arriving chaos forces immediate assessment -> bystander intercepts with personal urgency that conflicts with triage protocol -> the instructor must deliver classification without emotional negotiation -> each subsequent patient forces the instructor to re-assert the protocol against mounting resistance -> the scene closes when the bystander either assists or is physically removed from the decision perimeter",
   "support_strength": "high"
 }

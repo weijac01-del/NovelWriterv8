@@ -349,20 +349,17 @@ class AIExecutor:
     ) -> tuple[str, str]:
         """Resolve and render a prompt from the registry.
 
-        If the prompt is not registered, builds a minimal inline prompt
-        from the stage name so the executor never fails on missing prompts.
+        Raises RuntimeError if the prompt is not registered, regardless of mode.
+        The executor must not fabricate prompts, as this creates split-brain
+        behavior where mock/offline modes silently produce different prompts
+        than real mode would use.
         """
         try:
             return self._prompts.render(prompt_id, variables)
-        except KeyError:
-            if self._config.mode == AIMode.real:
-                raise RuntimeError(
-                    f"Prompt '{prompt_id}' is not registered for stage '{stage_name}'."
-                ) from None
-            logger.debug("Prompt '%s' not found in registry; using inline fallback.", prompt_id)
-            system = f"You are an expert novel-writing assistant. Current stage: {stage_name}."
-            user = "\n".join(f"{k}: {v}" for k, v in variables.items())
-            return system, user
+        except KeyError as exc:
+            raise RuntimeError(
+                f"Prompt '{prompt_id}' is not registered for stage '{stage_name}'."
+            ) from exc
 
     def _call_provider(
         self,
@@ -466,7 +463,13 @@ class AIExecutor:
         return round(input_cost + output_cost, 8)
 
     def _maybe_persist(self, record: InferenceRecord) -> None:
-        """Write a record to disk if persistence is enabled."""
+        """Write a record to disk if persistence is enabled.
+
+        Raises RuntimeError when persistence is enabled but the write fails,
+        ensuring callers are not misled into thinking the record was persisted.
+        Audit flags are set before raising so the failure is captured in the
+        record itself for forensic analysis.
+        """
         if not self._config.persist_records:
             return
         try:
@@ -480,4 +483,7 @@ class AIExecutor:
         except Exception as exc:
             record.audit_persisted = False
             record.audit_persistence_error = str(exc)
-            logger.warning("Failed to persist record %s: %s", record.record_id, exc)
+            logger.error("Failed to persist record %s: %s", record.record_id, exc)
+            raise RuntimeError(
+                f"Inference record persistence failed for {record.record_id}: {exc}"
+            ) from exc

@@ -26,7 +26,7 @@
     "a strategically selected partial truth satisfies the immediate demand for disclosure while redirecting attention away from the information the respondent most needs to protect",
     "The protected information can be personal, professional, criminal, or relational as long as the partial truth is genuinely significant in its own right."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-PUBLIC-REVEAL-V1.json",
   "summary": "a demand for disclosure creates pressure to reveal something -> the respondent offers a partial truth that is technically accurate and significant enough to appear responsive -> the partial truth redirects attention away from the protected information -> the questioner must decide whether the disclosure is complete or whether to push further -> the exchange closes with the partial truth either accepted as sufficient or identified as strategic misdirection",
   "support_strength": "high"
 }

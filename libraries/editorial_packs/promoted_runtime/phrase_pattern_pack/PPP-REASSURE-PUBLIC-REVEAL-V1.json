@@ -26,7 +26,7 @@
     "direct reassurance is blocked by relational constraints, so comfort must travel through a proxy, and the indirectness either protects both parties or adds a new layer of distance to the fracture",
     "The proxy can be a person, an object with shared significance, a practical arrangement, or a message through a third party."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-PUBLIC-REVEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\reassurance_under_fracture\\PPP-REASSURE-PUBLIC-REVEAL-V1.json",
   "summary": "the distressed party needs reassurance that the comforter cannot deliver directly -> the comforter arranges for the comfort to arrive indirectly through a proxy person, object, or situation -> the distressed party receives the comfort but may not recognize its source -> the indirectness either protects both parties or creates a new form of distance -> the exchange closes with the proxy comfort either recognized and deepening the relationship, or unrecognized and preserving the distance that necessitated the proxy",
   "support_strength": "high"
 }

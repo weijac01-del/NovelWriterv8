@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Gate 2 master patch: added 'draft' to PLACEHOLDER_TOKENS set in scripts/check_doc_impact.py for consistency with existing work-in-progress tokens ('wip', 'in progress', 'coming soon', 'not yet implemented', 'under construction'). This is a CI validation script change only and does not affect product behavior or writer-facing terminology."
-related_code_paths: ["docs/status/DOC_IMPACT.yaml", "scripts/check_doc_impact.py", "tests/test_check_doc_impact.py"]
-verification_summary: ["python scripts/check_doc_impact.py"]
+justification: "Fixed multiple bugs in src/novelwriter/web/app.py: added missing BATCH_REFRESH_RUN_DOCUMENT_TYPE import, implemented missing _find_packet_by_chapter_id and _persist_document functions, added timezone to datetime imports (later removed in favor of UTC), implemented missing _refresh_chapter_core function, fixed B904 exception handling issues, fixed UP017 datetime.now(timezone.utc) to datetime.now(UTC), fixed UP035 Callable import from collections.abc, fixed unused variables, and fixed syntax error. All fixes are code-only and do not change documentation."
+related_code_paths: ["docs/status/DOC_IMPACT.yaml", "src/novelwriter/web/app.py", "src/novelwriter/composition/contracts.py"]
+verification_summary: ["python -m ruff check src/novelwriter/web/app.py (All checks passed)", "python -c 'from novelwriter.web.app import app' (Import successful)"]

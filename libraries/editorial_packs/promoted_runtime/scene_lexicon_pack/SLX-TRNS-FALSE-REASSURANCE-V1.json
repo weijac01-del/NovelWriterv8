@@ -28,7 +28,7 @@
     "Stage the first move at a threshold (closing doors, final boarding call, transfer countdown), not in static conversation space.",
     "Leverage belongs to whoever controls movement access: tickets, gates, door timing, or route knowledge."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-FALSE-REASSURANCE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\transport_transit\\SLX-TRNS-FALSE-REASSURANCE-V1.json",
   "summary": "Transport-transit false reassurance is a movement trap: a comfort claim is timed to a route window so people keep moving past the last easy verification point.",
   "support_strength": "medium"
 }

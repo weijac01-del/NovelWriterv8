@@ -23,7 +23,7 @@
         "diagnostics",
         "validation"
       ],
-      "source_asset_path": "content/20_canonical_assets/heuristics/writing/emotion_rendering.json",
+      "source_asset_path": "content\\20_canonical_assets\\heuristics\\writing\\emotion_rendering.json",
       "subfamily": "writing",
       "summary": "The emotional reaction appears on the page, but the underlying want, fear, or wound is not clear enough to make it land.",
       "visibility": "hidden_runtime_support"
@@ -44,7 +44,7 @@
         "diagnostics",
         "validation"
       ],
-      "source_asset_path": "content/20_canonical_assets/heuristics/writing/scene_health.json",
+      "source_asset_path": "content\\20_canonical_assets\\heuristics\\writing\\scene_health.json",
       "subfamily": "writing",
       "summary": "The scene never makes clear what the viewpoint character is trying to achieve right now.",
       "visibility": "hidden_runtime_support"
@@ -65,7 +65,7 @@
         "diagnostics",
         "validation"
       ],
-      "source_asset_path": "content/20_canonical_assets/heuristics/writing/show_dont_tell.json",
+      "source_asset_path": "content\\20_canonical_assets\\heuristics\\writing\\show_dont_tell.json",
       "subfamily": "writing",
       "summary": "The prose names the emotion directly where the scene could let action, voice, or image carry it.",
       "visibility": "hidden_runtime_support"
@@ -86,7 +86,7 @@
         "diagnostics",
         "validation"
       ],
-      "source_asset_path": "content/20_canonical_assets/heuristics/writing/style_revision.json",
+      "source_asset_path": "content\\20_canonical_assets\\heuristics\\writing\\style_revision.json",
       "subfamily": "writing",
       "summary": "The draft relies on broad nouns and weak verbs where the scene needs sharper wording.",
       "visibility": "hidden_runtime_support"

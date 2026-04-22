@@ -28,7 +28,7 @@
     "Test the repaired section for reader-visible distinctiveness: the speaker should now be identifiable without a name tag.",
     "Check that public-facing dialogue and interiority agree on the same signature rather than competing voices."
   ],
-  "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\voice_collapse\\PREC-VOICE-HIGH-PUBLIC-V1.json",
   "summary": "Idiolect trace: Treats the defect as public speaker-grain restoration rather than as invisible style cleanup.",
   "support_strength": "high"
 }

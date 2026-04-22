@@ -1,0 +1,29 @@
+{
+  "export_id": "EXPORT-9A8746",
+  "project_title": "Untitled Novel",
+  "exported_at": "2026-04-22T05:25:14.008009+00:00",
+  "spec_id": "SPEC-45D811",
+  "chapter_count": 12,
+  "total_word_count": 2323,
+  "qa_passed": false,
+  "revision_applied": false,
+  "child_documents_included": [
+    "market_positioning",
+    "story_structure",
+    "character_document",
+    "world_setting",
+    "chapter_outline_document"
+  ],
+  "files": [
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\manuscript.md",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\spec.json",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\child_documents\\market_positioning.json",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\child_documents\\story_structure.json",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\child_documents\\character_document.json",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\child_documents\\world_setting.json",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\child_documents\\chapter_outline_document.json",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\qa_report.md",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\planning.md",
+    "C:\\NovelWriterv8\\pytest-temp\\test_golden_path_surfaces_anal0\\continuity.json"
+  ]
+}

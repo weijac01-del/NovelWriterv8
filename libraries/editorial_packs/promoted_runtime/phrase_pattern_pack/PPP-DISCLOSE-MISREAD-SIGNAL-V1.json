@@ -26,7 +26,7 @@
     "social norms around protected personal categories create a barrier that the questioner cannot cross without appearing insensitive, and the respondent exploits or genuinely invokes this barrier to resist disclosure",
     "The protected category can be health, trauma, grief, sexuality, or other socially shielded experience as long as the norms barrier is structurally real."
   ],
-  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-MISREAD-SIGNAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\phrase_pattern_pack\\disclosure_resistance\\PPP-DISCLOSE-MISREAD-SIGNAL-V1.json",
   "summary": "a disclosure demand is made -> the respondent signals that the topic touches personal health, trauma, or protected experience -> social norms around these topics create a barrier the questioner must choose to cross or respect -> pressing further risks appearing insensitive or violating implicit social contracts -> the exchange closes with the questioner either respecting the boundary and losing access to the information or pressing through at social cost",
   "support_strength": "high"
 }

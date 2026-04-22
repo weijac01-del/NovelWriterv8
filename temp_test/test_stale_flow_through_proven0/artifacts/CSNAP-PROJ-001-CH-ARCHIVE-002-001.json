@@ -1,0 +1,37 @@
+{
+  "document_type": "composition_snapshot",
+  "snapshot_id": "CSNAP-PROJ-001-CH-ARCHIVE-002-001",
+  "project_id": "PROJ-001",
+  "chapter_id": "CH-ARCHIVE-002",
+  "created_at": "2026-04-22T04:12:53.351574+00:00",
+  "initiated_by": "planning-studio",
+  "blueprint_revision_id": "SPEC-000001",
+  "planning_packet_revision_id": "CHPK-ARCHIVE-002",
+  "workflow_mode": "hybrid",
+  "pack_references": {
+    "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+    "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+    "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+    "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+    "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+    "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+  },
+  "upstream_versions": {
+    "blueprint_revision_id": "SPEC-000001",
+    "governing_spec_revision_id": "SPEC-000001",
+    "predraft:structure_model": "STRUCT-000001",
+    "predraft:scene_plan": "SCENES-000001",
+    "predraft:character_map": "CHARMAP-000001",
+    "predraft:relationship_map": "RELMAP-000001",
+    "predraft:world_rules": "WORLD-000001",
+    "predraft:planning_notes": "NOTES-000001",
+    "pack:voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+    "pack:diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+    "pack:scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+    "pack:phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+    "pack:editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
+    "pack:narrative_graph_id": "NG-INTERACTION-MOTIFS-V1"
+  },
+  "description": "Snapshot for chapter_composition on chapter CH-ARCHIVE-002 in project PROJ-001.",
+  "load_health": "loaded"
+}

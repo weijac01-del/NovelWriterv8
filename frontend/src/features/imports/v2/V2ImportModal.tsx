@@ -9,7 +9,6 @@ import { type ChangeEvent, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { PlanningDocumentKind } from '../../../planning/authority';
 import type {
-  ClassificationState,
   ReviewArtifact,
   V2ImportError,
 } from './types';
@@ -40,7 +39,6 @@ export interface V2ImportModalProps {
 export function V2ImportModal({
   open,
   onOpenChange,
-  documentKind,
   documentLabel,
   onUpload,
   onCommit,

@@ -572,7 +572,7 @@
     "rights": "cc_by_4_0",
     "source_layer": "pilot_entity_sample",
     "source_manifest_id": "litbank_entities_manifest_100works",
-    "source_path": "Source Material/Working/raw/litbank_pilot_entity_mentions_1023_bleak_house_sample.json",
+    "source_path": "Source Material\\Working\\raw\\litbank_pilot_entity_mentions_1023_bleak_house_sample.json",
     "source_refs": []
   },
   "record_type": "pilot_entity_mentions",

@@ -28,7 +28,7 @@
     "First move: assign caretaker roles and physically separate spaces (quiet room, medication station, witness room).",
     "Leverage belongs to whoever controls caregiving routines and trusted contact lists."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-AFTERSHOCK-TRIAGE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\domestic_private\\SLX-DOMP-AFTERSHOCK-TRIAGE-V1.json",
   "summary": "Domestic aftershock triage is about allocating care, secrecy, and household function after a crisis when caretaking roles conflict.",
   "support_strength": "medium"
 }
