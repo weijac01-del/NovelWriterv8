@@ -10,7 +10,6 @@ def _reset_governance_globals() -> None:
     governance_api._engines.clear()
     governance_api._graphs.clear()
     governance_api._adapters.clear()
-    governance_api._load_statuses.clear()
 
 
 def test_governance_load_status_propagates_corrupt_state(tmp_path) -> None:

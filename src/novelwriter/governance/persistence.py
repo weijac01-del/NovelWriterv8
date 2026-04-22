@@ -54,6 +54,10 @@ class GovernancePersistenceAdapter:
     def last_load_status(self) -> GovernanceLoadStatus:
         return self._last_load_status
 
+    def _set_last_load_status(self, status: "GovernanceLoadStatus") -> "GovernanceLoadStatus":
+        self._last_load_status = status
+        return status
+
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
@@ -66,16 +70,18 @@ class GovernancePersistenceAdapter:
         full governance context survives process restarts.
         """
         if not self._state_file.exists():
-            return GovernanceLoadStatus(state="missing")
+            return self._set_last_load_status(GovernanceLoadStatus(state="missing"))
         try:
             raw = json.loads(self._state_file.read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001 — corrupt file; start fresh
-            return GovernanceLoadStatus(
-                state="corrupt",
-                warnings=[
-                    "Governance state file exists but is unreadable; persisted state was not loaded."
-                ],
-                error_message=str(exc),
+            return self._set_last_load_status(
+                GovernanceLoadStatus(
+                    state="corrupt",
+                    warnings=[
+                        "Governance state file exists but is unreadable; persisted state was not loaded."
+                    ],
+                    error_message=str(exc),
+                )
             )
 
         # --- 1. Restore dependency graph edges ---
@@ -110,13 +116,15 @@ class GovernancePersistenceAdapter:
                 warning_count += 1
 
         if warning_count > 0:
-            return GovernanceLoadStatus(
-                state="loaded_with_warnings",
-                warnings=[
-                    f"Governance state loaded with {warning_count} skipped/corrupt records."
-                ],
+            return self._set_last_load_status(
+                GovernanceLoadStatus(
+                    state="loaded_with_warnings",
+                    warnings=[
+                        f"Governance state loaded with {warning_count} skipped/corrupt records."
+                    ],
+                )
             )
-        return GovernanceLoadStatus(state="loaded")
+        return self._set_last_load_status(GovernanceLoadStatus(state="loaded"))
 
     def save_from(self, engine: ImpactPropagationEngine) -> None:
         """Persist current *engine* state (graph edges + engine records) to disk."""
@@ -136,6 +144,7 @@ class GovernancePersistenceAdapter:
         }
 
         self._state_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        self._set_last_load_status(GovernanceLoadStatus(state="loaded"))
 
 
 class GovernanceLoadStatus(BaseModel):

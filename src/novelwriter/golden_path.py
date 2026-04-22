@@ -2345,6 +2345,7 @@ class GoldenPathRunner:
             spec=spec,
             spec_valid=is_valid,
             spec_issues=issues,
+            project_id=prepared.project_id,
         )
 
     # ------------------------------------------------------------------

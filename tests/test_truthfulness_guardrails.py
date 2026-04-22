@@ -7,6 +7,7 @@ from novelwriter.ai.executor import AIExecutor
 from novelwriter.ai.models import AILayerConfig, AIMode, InferenceStatus, StageConfig
 from novelwriter.ai.providers.registry import AIProviderRegistry
 from novelwriter.governance.dependency_graph import DependencyGraph
+from novelwriter.governance import api as governance_api
 from novelwriter.governance.persistence import GovernancePersistenceAdapter
 from novelwriter.governance.propagation_engine import ImpactPropagationEngine
 from novelwriter.orchestrator import AgentRole, ExecutionEngine, StepDefinition
@@ -41,8 +42,9 @@ def test_orchestrator_surfaces_preferred_provider_downgrade(tmp_path: Path) -> N
     record = engine._execute_step(step, {})
 
     assert record.status.value == "completed"
-    assert record.error_message is not None
-    assert "Preferred provider" in record.error_message
+    assert record.error_message is None
+    assert record.warnings
+    assert "Preferred provider" in record.warnings[0]
 
 
 def test_pipeline_analytics_load_health_and_parse_warnings(tmp_path: Path) -> None:
@@ -70,7 +72,7 @@ def test_governance_load_status_distinguishes_absent_corrupt_partial(tmp_path: P
     adapter = GovernancePersistenceAdapter(pid, data_dir=tmp_path)
     engine = ImpactPropagationEngine(DependencyGraph(pid))
 
-    assert adapter.load_into(engine).state == "absent"
+    assert adapter.load_into(engine).state == "missing"
 
     state_file = tmp_path / pid / "governance_state.json"
     state_file.parent.mkdir(parents=True, exist_ok=True)
@@ -82,8 +84,25 @@ def test_governance_load_status_distinguishes_absent_corrupt_partial(tmp_path: P
         encoding="utf-8",
     )
     partial = adapter.load_into(engine)
-    assert partial.state == "partial"
+    assert partial.state == "loaded_with_warnings"
     assert partial.warnings
+
+
+def test_governance_api_load_status_recovers_after_successful_save(tmp_path: Path) -> None:
+    project_id = "P2"
+    governance_api._engines.clear()
+    governance_api._graphs.clear()
+    governance_api._adapters.clear()
+
+    state_file = tmp_path / project_id / "governance_state.json"
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    state_file.write_text("{broken", encoding="utf-8")
+
+    governance_api._get_or_create_engine(project_id, data_dir=tmp_path)
+    assert governance_api._get_load_status(project_id).state == "corrupt"
+
+    governance_api._save_engine(project_id)
+    assert governance_api._get_load_status(project_id).state == "loaded"
 
 
 def test_ai_real_mode_no_implicit_mock_fallback_and_prompt_failure() -> None:

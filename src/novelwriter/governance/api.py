@@ -66,7 +66,6 @@ class ReopenRequest(BaseModel):
 _engines: dict[str, ImpactPropagationEngine] = {}
 _graphs: dict[str, DependencyGraph] = {}
 _adapters: dict[str, GovernancePersistenceAdapter] = {}
-_load_statuses: dict[str, GovernanceLoadStatus] = {}
 
 
 def _get_or_create_engine(
@@ -79,16 +78,18 @@ def _get_or_create_engine(
         engine = ImpactPropagationEngine(_graphs[project_id])
         adapter = GovernancePersistenceAdapter(project_id, data_dir=data_dir)
         # load_into now restores both graph edges and engine state.
-        load_status = adapter.load_into(engine)
+        adapter.load_into(engine)
         _engines[project_id] = engine
         _adapters[project_id] = adapter
-        _load_statuses[project_id] = load_status
     return _engines[project_id]
 
 
 def _get_load_status(project_id: str) -> GovernanceLoadStatus:
     _get_or_create_engine(project_id)
-    return _load_statuses.get(project_id, GovernanceLoadStatus(state="missing"))
+    adapter = _adapters.get(project_id)
+    if adapter is None:
+        return GovernanceLoadStatus(state="missing")
+    return adapter.last_load_status
 
 
 def _save_engine(project_id: str) -> None:
