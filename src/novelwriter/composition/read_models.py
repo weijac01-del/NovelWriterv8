@@ -257,9 +257,11 @@ def batch_refresh_run_response(
     *,
     batch_run: dict[str, Any],
     targets: list[dict[str, Any]],
+    snapshot: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     return {
         **batch_run,
+        "snapshot": snapshot,
         "targets": targets,
     }
 
