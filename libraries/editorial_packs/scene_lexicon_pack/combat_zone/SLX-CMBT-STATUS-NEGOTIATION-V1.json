@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-STATUS-NEGOTIATION-V1",
+  "definition": "Combat status negotiation is the contest over command authority, tactical control, and operational decision-making in military contexts where rank, expertise, situation, and alliance structure create competing claims to legitimate control.",
+  "scene_family": "combat_zone",
+  "subtype": "status_negotiation",
+  "environment_type": "Command posts, forward positions, and the flashpoints where tactical decisions must be made but authority is contested; the space is defined by the urgency of operational need and the complexity of military hierarchy.",
+  "narrative_function": "Use when the story requires the collision between different sources of legitimate military authority. Irreversible change occurs when status is asserted, challenged, renegotiated, or subverted under operational pressure.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a tactical situation requiring decision but competing claims to decision-making authority—rank versus expertise, service versus service, national contingent versus coalition authority.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the status dispute affects tactical outcomes—delays, conflicting orders, resource allocation disputes.",
+      "The scene escalates when the status negotiation intersects with operational crisis—enemy contact, casualty event, equipment failure—forcing immediate resolution.",
+      "Escalation comes when alliance or coalition politics make status disputes visible beyond the tactical level."
+    ],
+    "release_valves": [
+      "Relief emerges when operational success validates one party's approach, resolving the status dispute through outcome.",
+      "A release valve appears when higher authority intervenes with clear directive that transcends the dispute."
+    ]
+  },
+  "sensory_channels": [
+    "The map tables and communication equipment that materialize command authority and situational awareness",
+    "The physical positioning that signals rank and tactical proximity—who stands at the center, who observes from the edge",
+    "The auditory cues of operational activity continuing while status is negotiated—radio traffic, equipment movement, distant engagement"
+  ],
+  "action_affordances": [
+    "Open with the tactical situation and the competing claims to authority, establishing the stakes of the status negotiation.",
+    "First failure is status assertion that ignores operational reality or operational expertise that challenges without legitimacy.",
+    "Close with the status resolution—hierarchy affirmed, expertise validated, or coalition compromise—and its consequences for the operation and relationships."
+  ],
+  "interaction_affordances": [
+    "Established command holds rank and institutional authority but may lack tactical expertise or situational awareness; their power is legitimate but contestable.",
+    "Subject matter experts possess operational knowledge but lack command authority; their power is substantive but risky to assert.",
+    "Coalition or alliance structures create additional complexity—national authority, caveats, liaison relationships that constrain and enable action."
+  ],
+  "continuity_risks": [
+    "Status negotiations create precedents for future command relationships and expectations.",
+    "Parties to the dispute carry the experience into future interactions and operational planning.",
+    "Operational outcomes are shaped by how status disputes were resolved, for better or worse."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where rank always prevails or expertise always triumphs, erasing the genuine complexity of military authority.",
+    "Use the family swap test: if the status negotiation works the same in any hierarchical organization, the combat specificity is lost.",
+    "Do not drift toward simple personality conflict that ignores the institutional and operational stakes."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat status negotiation often involves hostile compliance patterns where subordinates challenge superiors; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Combat status negotiation requires military terminology—command relationships, operational authority, service prerogatives—that distinguishes military hierarchy."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-COMMANDING-V1",
+      "relation": "voice_support",
+      "rationale": "Combat status is often asserted and contested through commanding voice archetypes that carry authority and resist challenge."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat status negotiation is portrayed without operational stakes or without showing the legitimate authority on multiple sides.",
+    "failure_if_ignored": "Subsequent command relationships and operational effectiveness read unearned because the scene established status without its natural complexity.",
+    "repair_guidance": "Insert the operational stakes, the legitimate authority claims on multiple sides, and the consequences for resolution or continued dispute."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between legitimate authority claims and operational urgency, not just the conflict or the hierarchy."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that status negotiations have appropriate consequences—future command relationships, operational outcomes, personal relationships."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether status was dramatized as contested authority or merely stated as rank."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on command authority contestation in military operations."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "literary_realism",
+    "political_drama"
+  ],
+  "time_of_day_bias": "status negotiations often cluster around operational planning periods and crisis moments",
+  "weather_bias": "weather may affect operational constraints that drive status disputes—mobility, visibility, equipment limitations",
+  "crowding_profile": "command spaces: operations centers, forward command posts; the proximity of competing authorities with situational awareness",
+  "class_or_institutional_signal": "rank insignia, service affiliation, coalition position, operational experience, specialist qualifications",
+  "threat_profile": "operational failure from authority paralysis, command relationship breakdown, coalition fracture, mission failure",
+  "dialogue_effect": "Keep dialogue operationally precise but carry the subtext of authority contest; questions should function as challenges and assertions as defenses.",
+  "pacing_effect": "Pacing should accelerate toward status assertion, compress around resolution or escalation; the rhythm mirrors the urgency of operational need."
+}

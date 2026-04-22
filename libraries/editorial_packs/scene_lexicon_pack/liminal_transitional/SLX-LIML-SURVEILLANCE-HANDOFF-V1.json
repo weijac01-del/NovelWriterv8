@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Liminal surveillance handoff is the transfer of monitoring responsibility for persons in transit across jurisdictions, shifts, or institutional boundaries, where the exchange of watch information becomes vulnerable to gaps, and where the liminal status of the watched person complicates accountability.",
+  "scene_family": "liminal_transitional",
+  "subtype": "surveillance_handoff",
+  "environment_type": "Border crossings, custody transfers, and the jurisdictional interfaces where responsibility for monitoring persons passes between authorities; the space is defined by its legal ambiguity and the potential for gaps in continuity.",
+  "narrative_function": "Use when the story requires the vulnerability inherent in transferring responsibility for persons in legal suspension. Irreversible change occurs when the handoff fails, when information is lost, or when the liminal status of the person enables escape or harm.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with the approaching transfer of surveillance responsibility—shift change, jurisdiction change, custody transfer—and the accumulated information that must be transmitted about the person being monitored.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the handoff is interrupted by the person's action—escape attempt, self-harm, medical crisis—or by external event.",
+      "The scene escalates when incoming authorities lack jurisdiction, resources, or commitment to maintain surveillance established by outgoing authorities.",
+      "Escalation comes when the handoff reveals that outgoing surveillance missed critical information—escape planning, medical deterioration, identity deception."
+    ],
+    "release_valves": [
+      "Relief emerges when both parties confirm complete transfer and shared understanding before separation.",
+      "A release valve appears when the person being surveilled demonstrates compliance or stability that reduces the stakes of handoff."
+    ]
+  },
+  "sensory_channels": [
+    "The institutional environment of transfer spaces—border checkpoints, custody suites, transport vehicles—that materialize jurisdictional boundaries",
+    "The documentation being exchanged—files, electronic records, verbal briefings—that carry the weight of transferred responsibility",
+    "The physical positioning as outgoing and incoming authorities exchange custody of the person being monitored"
+  ],
+  "action_affordances": [
+    "Open with the preparation for handoff, establishing the surveillance history and the constraints on its transmission.",
+    "First failure is incomplete, interrupted, or misunderstood handoff that creates dangerous gaps in monitoring.",
+    "Close with the handoff completed, failed, or exploited, and its consequences for surveillance continuity and person safety."
+  ],
+  "interaction_affordances": [
+    "Outgoing authorities possess surveillance history and established procedures but are losing jurisdiction; they may transmit comprehensively, selectively, or incompletely.",
+    "Incoming authorities hold future responsibility but lack current context; they must absorb, question, or accept what is transmitted.",
+    "Persons being monitored occupy a position of heightened vulnerability during handoff; they may exploit gaps, resist transfer, or depend on continuity for safety."
+  ],
+  "continuity_risks": [
+    "Information lost in handoff becomes the basis for subsequent failures to detect, prevent, or respond.",
+    "The experience of handoff shapes the person's trust in authorities and their assessment of vulnerability.",
+    "Institutional patterns of handoff quality shape overall surveillance effectiveness and accountability."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where handoffs always go smoothly or always fail catastrophically, without the genuine complexity of partial success.",
+    "Use the family swap test: if the surveillance handoff works the same in any custody context, the liminal specificity is lost.",
+    "Do not drift toward the escaping person who always succeeds or the incompetent authorities who always fail."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REPAIR-REENTRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal surveillance handoffs often require repair and reentry when information is missing or incorrect; this pattern guides authentic recovery dynamics."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "When liminal handoff failures are portrayed without consequences for surveillance continuity or person welfare, this precedent guides repair."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal surveillance handoffs are portrayed as purely procedural without stakes or without showing the gaps and their consequences.",
+    "failure_if_ignored": "Subsequent surveillance outcomes and person welfare read unearned because the scene established handoff without its natural vulnerability.",
+    "repair_guidance": "Insert the information that matters, the vulnerability of transfer, and the consequences of gaps or errors."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the vulnerability of the handoff moment in liminal space and the stakes for surveillance continuity and person welfare."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that handoffs have appropriate consequences—surveillance gaps, person welfare impacts, accountability disputes."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether handoff was dramatized as a moment of risk or merely reported as procedure."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on the vulnerability of surveillance transfer across jurisdictional boundaries."
+  },
+  "genre_overlays": [
+    "thriller",
+    "crime",
+    "literary_realism",
+    "spy_fiction"
+  ],
+  "time_of_day_bias": "handoffs cluster around shift changes and operational transitions that follow institutional schedules",
+  "weather_bias": "weather may affect transport logistics and the physical circumstances of handoff",
+  "crowding_profile": "controlled transfer spaces with limited personnel; the isolation of the person being monitored during the vulnerable transition",
+  "class_or_institutional_signal": "jurisdictional boundaries, transfer protocols, custody documentation, communication systems",
+  "threat_profile": "escape, self-harm, harm to others, loss of surveillance trail, jurisdictional disputes",
+  "dialogue_effect": "Keep dialogue procedurally precise but carry the subtext of transferred responsibility; handoff communication should reveal what is and is not known about the person being monitored.",
+  "pacing_effect": "Pacing should be deliberate during handoff with tension underneath; the rhythm mirrors the careful transfer of responsibility for vulnerable persons."
+}

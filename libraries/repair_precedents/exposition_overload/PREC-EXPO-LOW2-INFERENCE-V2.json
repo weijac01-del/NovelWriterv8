@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Inference scaffolding removal can leave readers unable to bridge necessary conceptual gaps.",
+    "Minimal-exposition repairs may assume too much reader domain knowledge."
+  ],
+  "defect_category": "exposition_overload",
+  "definition": "Inference economy: This LOW2-INFERENCE variant addresses subtle exposition overload where readers are given too much interpretive guidance—when inference scaffolding, explicit emotional labeling, or comprehension aids prevent readers from performing their own meaningful interpretive work.",
+  "detection_signals": [
+    "Inference economy: The text explains connections, emotions, or significance that attentive readers could infer independently.",
+    "Characters explicitly state what their behavior already demonstrates, creating redundancy.",
+    "Interpretive guidance is well-intentioned but undermines reader engagement through over-explaining."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Inference economy: Identify passages where explicit explanation duplicates what attentive readers could infer from context.",
+      "use_case": "scaffolding_audit"
+    },
+    {
+      "guidance": "Remove or reduce inference scaffolding while preserving necessary comprehension support for domain complexity.",
+      "use_case": "economy_repair"
+    },
+    {
+      "guidance": "Validate that readers can still successfully navigate conceptual bridges after scaffolding reduction.",
+      "use_case": "comprehension_check"
+    }
+  ],
+  "escalation_rule": "Inference economy: Escalate to MEDIUM-HOLDING when scaffolding removal affects multiple adjacent comprehension chains or when domain complexity requires coordinated explanation adjustment.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Literary fiction often benefits from increased reader inference demands.",
+    "Genre fiction with complex worldbuilding may require more careful scaffolding calibration."
+  ],
+  "human_review_trigger": null,
+  "likely_cause": "author anxiety about reader comprehension leading to over-explanation and redundant interpretive guidance",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that inference-scaffold removal maintains reader engagement without creating comprehension gaps.",
+      "record_id": "SLX-LUXS-SUBTEXT-READ-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Supports identifying and removing redundant explicit-emotion and explicit-significance markers.",
+      "record_id": "PPP-SHOW-DONT-TELL-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Inference economy variant: Adds coverage for subtle exposition overload through over-explanation at low severity, addressing reader engagement through appropriate inference demands.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-EXPO-LOW2-INFERENCE-V2",
+  "repair_implication": {
+    "downstream_use": "Inference economy: Enables targeted reduction of interpretive scaffolding while preserving reader comprehension.",
+    "failure_if_ignored": "Reader engagement will suffer from over-guided interpretation that prevents meaningful reader work.",
+    "repair_guidance": "Inference economy: Remove explicit explanation that duplicates demonstrable content while preserving necessary domain support."
+  },
+  "repair_steps": [
+    "Identify passages with explicit emotional or significance labeling.",
+    "Determine whether context already supports independent reader inference.",
+    "Remove or reduce redundant scaffolding while monitoring comprehension needs.",
+    "Ensure domain complexity remains navigable without excessive guidance.",
+    "Validate that readers can still perform necessary interpretive work."
+  ],
+  "repair_strategy": "compress_exposition",
+  "scene_specific_notes": [
+    "Emotional scenes often over-explain what character behavior already demonstrates.",
+    "Subtext should do more work than explicit statement."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "reader engagement reduction through over-explanation with category emphasis on inference scaffolding, interpretive guidance calibration, and reader engagement preservation.",
+  "severity": "low",
+  "support_strength": "medium",
+  "validation_checks": [
+    "Verify that removed scaffolding was genuinely redundant rather than necessary support.",
+    "Check that domain complexity remains comprehensible without explicit explanation.",
+    "Confirm that readers can perform meaningful interpretive work in repaired passages."
+  ],
+  "voice_specific_notes": [
+    "Some narrative voices legitimately use more explicit guidance; repair should respect established voice patterns."
+  ],
+  "when_regeneration_is_required": "Inference economy: Regeneration is rarely required for this variant; surgical fixes are usually sufficient.",
+  "when_surgical_fix_is_enough": "Inference economy: Surgical fix is sufficient when individual passages of over-explanation can be reduced without affecting broader comprehension architecture."
+}

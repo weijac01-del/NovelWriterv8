@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-PREVIOLENCE-HUSH-V1",
+  "definition": "Medical previolence hush is the professional silence that precedes medical error becoming public, the institutional containment of dangerous information, or the individual clinician's withholding of warning when harm to patients is imminent but disclosure threatens careers or institutions.",
+  "scene_family": "medical_clinical",
+  "subtype": "previoence_hush",
+  "environment_type": "Chart rooms, incident review meetings, corridor consultations between colleagues, and the spaces where dangerous information is contained before it reaches patients or public; the space is defined by the tension between professional duty and institutional protection.",
+  "narrative_function": "Use when the story requires the collision between patient safety and institutional preservation. Irreversible change occurs when the decision to hush or disclose determines whether harm is prevented or allowed to proceed.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with knowledge of impending danger—an error discovered, a pattern of harm identified, a colleague's impairment observed; the pressure comes from the weight of that knowledge and the consequences of disclosure.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the decision to disclose or remain silent becomes explicit and documented.",
+      "The scene escalates when a patient is about to receive the dangerous treatment, undergo the risky procedure, or be exposed to the harmful practitioner.",
+      "Escalation comes when the would-be whistleblower faces retaliation threats, career consequences, or legal exposure for disclosure."
+    ],
+    "release_valves": [
+      "Relief emerges when institutional channels for anonymous reporting actually function.",
+      "A release valve appears when a colleague with less exposure agrees to carry the disclosure, protecting the primary witness."
+    ]
+  },
+  "sensory_channels": [
+    "The hush of the corridor conversation where dangerous information is first shared",
+    "The visual clutter of the chart room where errors are documented in coded language",
+    "The sound of the hospital continuing its operations while dangerous knowledge is contained"
+  ],
+  "action_affordances": [
+    "Open with the discovery or recognition of danger, establishing the stakes of the hush.",
+    "First failure is the decision to contain rather than disclose, justified by institutional loyalty or self-protection.",
+    "Close with the consequence—harm that might have been prevented, or disclosure that came too late or at too high a cost."
+  ],
+  "interaction_affordances": [
+    "Whistleblowers possess dangerous knowledge but lack institutional power; their disclosure carries personal and professional risk.",
+    "Institutional authorities control channels of disclosure, retaliation, and protection; they may suppress or facilitate transparency.",
+    "Patients occupy the position of uninformed vulnerability; their safety depends on information they cannot access."
+  ],
+  "continuity_risks": [
+    "The hush decision creates a secret that must be maintained or exposed in subsequent scenes.",
+    "Harm that occurs because of the hush becomes the basis for guilt, retribution, or moral reckoning.",
+    "The institutional culture of silence shapes future behavior and character choices."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the whistleblower is always heroic and the institution always corrupt, erasing the genuine ethical complexity.",
+    "Use the family swap test: if the hush works the same in any institutional setting, the medical specificity is lost.",
+    "Do not drift toward simple moral clarity where the right choice is always obvious and costless."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Medical hush often involves patterns of disclosure resistance where institutional actors prevent information flow; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When institutional hush is portrayed without consequences for patient safety or professional ethics, this precedent guides repair toward authentic institutional impact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when dangerous knowledge is contained without showing the ethical struggle, institutional pressure, or patient consequences.",
+    "failure_if_ignored": "Subsequent institutional conflict reads unearned because the scene established hush without its natural costs and complexities.",
+    "repair_guidance": "Insert the ethical struggle, the institutional pressure, and at least one consequence that persists—guilt, harm, exposure, or complicity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between duty and self-interest, not just the danger itself."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that hush decisions have appropriate consequences—secrets maintained, guilt carried, harm that occurs or is prevented."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether the hush was dramatized as a decision or merely reported as background."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on institutional silence and professional ethics in medical settings."
+  },
+  "genre_overlays": [
+    "medical_drama",
+    "thriller",
+    "literary_realism",
+    "institutional_satire"
+  ],
+  "time_of_day_bias": "often late night when errors are discovered and containment decisions are made",
+  "weather_bias": "irrelevant to the controlled institutional environment",
+  "crowding_profile": "semi-private spaces: chart rooms, meeting rooms, corridors; the proximity of colleagues who may overhear",
+  "class_or_institutional_signal": "peer review processes, quality assurance structures, whistleblower protections, legal counsel availability",
+  "threat_profile": "professional retaliation, legal exposure, patient harm, institutional collapse, moral injury",
+  "dialogue_effect": "Keep dialogue professionally coded; dangerous information should be referenced obliquely, through euphemism, or in the spaces between what is said.",
+  "pacing_effect": "Pacing should accelerate toward the containment decision, then slow for the weight of its consequences; the rhythm mirrors the urgency of danger and the gravity of silence."
+}

@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-THERAPEUTIC-CLINICAL-SESSION-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "therapeutic",
+  "subdomain": "clinical_assessment_and_intervention",
+  "register_scope": "balanced contained register for symptom assessment, pattern exploration, and therapeutic boundary management",
+  "reader_facing_goal": "Keep therapeutic language specific to symptom inquiry, pattern recognition, and boundary containment without collapsing into generic self-help or psychiatric jargon.",
+  "definition": "Therapeutic-clinical diction for scenes where practitioners assess symptoms, explore patterns, and manage therapeutic boundaries rather than through generic counseling platitudes or clinical diagnosis-speak.",
+  "core_terms": [
+    "presenting",
+    "pattern",
+    "trigger",
+    "boundary",
+    "contain",
+    "reframe"
+  ],
+  "support_terms": [
+    "affect",
+    "insight",
+    "resistance",
+    "transference",
+    "safety plan",
+    "grounding"
+  ],
+  "confusable_terms": [
+    "generic self-help advice vs clinical intervention",
+    "diagnostic labeling vs pattern exploration"
+  ],
+  "terms_to_translate_for_reader": [
+    "transference",
+    "affect regulation"
+  ],
+  "terms_to_avoid_or_limit": [
+    "vague 'find yourself' rhetoric",
+    "clinical jargon without therapeutic purpose"
+  ],
+  "insider_usage_pattern": [
+    "Insiders communicate in symptom and pattern language that explores rather than labels.",
+    "Authority shows through boundary maintenance and the capacity to contain affect rather than through directive advice.",
+    "Urgency appears as safety risk and affect dysregulation requiring containment rather than dramatic revelation."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the therapeutic space visible through the rhythm of inquiry, the pause, and the incremental pattern recognition.",
+    "Show clinical shorthand through the symptom in behavioral terms and the intervention in relational consequence.",
+    "Keep emphasis on the exploratory and the containing rather than the diagnostic or the advisory."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should move through symptom inquiry, pattern exploration, and boundary-aware intervention.",
+    "Questions target present experience, historical pattern, and coping-resource assessment rather than problem-solving.",
+    "Intervention sounds like reflection, reframe, and containment offer rather than directive advice."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "therapeutic scenes rely on generic self-help advice while never showing symptom inquiry and pattern exploration",
+    "clinical dialogue sounds like diagnostic label application or counseling platitudes rather than therapeutic process"
+  ],
+  "authenticity_rules": [
+    "Tie each therapeutic intervention to a specific symptom observation, pattern reflection, or boundary action.",
+    "Mark urgency through safety and containment needs rather than generic emotional intensity."
+  ],
+  "collocations": [
+    "help me understand",
+    "what do you notice",
+    "can we stay with that"
+  ],
+  "status_markers": [
+    "insight emerging",
+    "boundary tested"
+  ],
+  "tone_variants": [
+    "exploratory-contained",
+    "urgently-grounding"
+  ],
+  "genre_bias": [
+    "psychological_drama",
+    "character_study"
+  ],
+  "historical_or_period_notes": [
+    "Modern therapeutic diction built around clinical assessment and relational intervention; distinct from self-help advice or psychiatric diagnosis monologue."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-SPR-CONFESSOR-V1",
+      "relation": "tone_alignment",
+      "rationale": "Spiritually-restrained confessor voice supports the careful, containing cadence that marks therapeutic boundary maintenance."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+      "relation": "repair_route",
+      "rationale": "Medium-holding diction repair fits therapeutic scenes that lose their clinical specificity but remain structurally intact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover symptom-inquiry language, pattern-exploration, and therapeutic boundary maintenance in clinical scenes.",
+    "failure_if_ignored": "Therapeutic scenes collapse into self-help advice or psychiatric diagnosis spectacle, losing the specific clinical process that distinguishes therapy.",
+    "repair_guidance": "Begin with symptom inquiry, pattern recognition, and containing intervention before introducing dramatic revelation."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt therapeutic scenes through presenting symptom, pattern exploration, and boundary management so process stays clinically specific."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'therapeutic' passages that could pass as self-help advice or diagnostic labeling because they lack clinical process language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If therapeutic language loses clinical specificity, reinsert symptom inquiry, pattern recognition, and containing intervention."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_therapeutic_clinical",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling therapeutic clinical gap with real symptom-assessment and pattern-exploration language distinct from self-help advice or diagnostic spectacle."
+  }
+}

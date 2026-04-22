@@ -1,0 +1,117 @@
+{
+  "archetype_label": "Charismatic performer — movement evangelist",
+  "cadence_profile": {
+    "interruption_style": "testimony invitations interruptions under pressure",
+    "pause_style": "collective possibility prompts pauses when recalibrating",
+    "sentence_shape": "before/after contrasts with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Charismatic performer — movement evangelist is a reusable voice-control record for converting skeptics through lived-transformation narrative with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "before/after contrasts",
+    "collective possibility prompts",
+    "testimony invitations"
+  ],
+  "directness_profile": "Evangelist charisma voice: personal transformation as collective mandate.",
+  "downstream_uses": [
+    {
+      "guidance": "The generation pass should sound like converting skeptics through lived-transformation narrative, not a generic archetype. Keep before/after contrasts in the spine, preserve collective possibility prompts, and use testimony invitations as the pressure tell rather than borrowing political campaign refrains from the paired record.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Check for three misses at once: loss of before/after contrasts, loss of the pressure turn 'Stress intensifies testimony solicitations and converts doubt into shared confession', and substitution of political campaign refrains or celebrity spotlight maneuvers. If those appear, the record has been overwritten by family boilerplate.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Use the repair pass to put before/after contrasts back on the page, then recover 'Establishes intimacy by recognizing individual conversion moments as collective proof' and 'Stress intensifies testimony solicitations and converts doubt into shared confession'. Do not polish wording until the record stops resembling political campaign refrains/celebrity spotlight maneuvers.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "financial gain transparency",
+    "cynical manipulation visible to audience"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "drama",
+    "religious"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Humor here comes out as self-deprecating conversion-moment stories that lower skeptic defenses. It works only when the speaker can keep control of converting skeptics through lived-transformation narrative; once pressure rises into 'Stress intensifies testimony solicitations and converts doubt into shared confession', the humor tightens or vanishes.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "high",
+    "verbosity": "high"
+  },
+  "interiority_markers": [
+    "conversion-rate scanning",
+    "doubt-detection radar",
+    "narrative-momentum maintenance"
+  ],
+  "interruption_behavior": "testimony invitations interruptions under pressure",
+  "intimacy_behavior": "Establishes intimacy by recognizing individual conversion moments as collective proof.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never",
+      "impossible"
+    ],
+    "preferred_terms": [
+      "witness",
+      "transformed",
+      "once",
+      "now",
+      "together"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "DP-RELIGIOUS-DEVOTIONAL-V1 supports the voice because its register can hold witness, transformed, and once/now contrasts while the speaker manages converting skeptics through lived-transformation narrative; looser diction would blur this record into its pair.",
+      "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "PREC-VOICE-HIGH-PUBLIC-V1 is the repair route because when this voice breaks, the failure shows up as stress intensifies testimony solicitations and converts doubt into shared confession; that precedent already models how to diagnose the resulting drift in converting skeptics through lived-transformation narrative scenes.",
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "DP-BUREAUCRATIC-CASEWORK-V1 provides supporting terminology for collective action and neighbor-recognition language that helps this evangelist voice maintain grassroots authenticity.",
+      "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "relation": "supports_register"
+    }
+  ],
+  "metaphor_tendency": "high",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for charismatic_performer family. Added to expand downstream usability for religious and community-organizing scenes requiring lived-transformation narrative distinct from political or entertainment contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-CHR-EVANGELIST-V1",
+  "repair_implication": {
+    "downstream_use": "Use VP-CHR-EVANGELIST-V1 when a persuasion scene keeps the conversion objective but loses lived-transformation choreography: it restores before/after contrasts, testimony solicitations under stress, and ritual recognition of individual moments that signals authentic transformation.",
+    "failure_if_ignored": "Ignoring the record leaves the scene with plot coverage but no credible speaker identity. Converting skeptics through lived-transformation narrative gets flattened, before/after contrasts loses force, and the family pair starts sounding interchangeable because political campaign refrains can replace testimony invitations without resistance.",
+    "repair_guidance": "First put the record back in its job context of converting skeptics through lived-transformation narrative. That means restoring before/after contrasts, keeping collective possibility prompts active, and making sure testimony invitations appears before any cosmetic line edits."
+  },
+  "role_context": "converting skeptics through lived-transformation narrative",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "This voice goes quiet in order to create space for skeptical audience members to voice their doubts before the conversion moment. The silence should sharpen the next move around testimony invitations and maintain the record's own intimacy rule: 'Establishes intimacy by recognizing individual conversion moments as collective proof'.",
+  "status_behavior": "Projects status as transformation witness rather than authority figure.",
+  "stress_shift": "Stress intensifies testimony solicitations and converts doubt into shared confession.",
+  "support_strength": "high"
+}

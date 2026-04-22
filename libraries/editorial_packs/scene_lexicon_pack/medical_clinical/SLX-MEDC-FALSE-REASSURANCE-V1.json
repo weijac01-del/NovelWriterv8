@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-FALSE-REASSURANCE-V1",
+  "definition": "Medical false reassurance is the clinical performance of confidence and calm when the prognosis is uncertain or poor, when institutional interests favor optimism over accuracy, or when caregivers mistake their own need for hope as therapeutic for patients.",
+  "scene_family": "medical_clinical",
+  "subtype": "false_reassurance",
+  "environment_type": "Patient rooms, consultation spaces, and the corridor conversations where clinicians rehearse optimism before entering; the space is defined by the gap between what is known and what is said, and the performative labor of therapeutic optimism.",
+  "narrative_function": "Use when the story requires the tension between clinical honesty and emotional protection. Irreversible change occurs when false reassurance is believed, acted upon, or exposed, transforming trust into betrayal or hope into grief.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a clinician who knows more than they are saying, or who believes optimism itself is therapeutic; the pressure comes from maintaining the performance while managing the knowledge of its falseness.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the patient or family acts on the reassurance in ways that foreclose other options—stopping further testing, declining treatment, making irreversible plans.",
+      "The scene escalates when another clinician contradicts the reassurance, or when the patient's experience directly contradicts the optimistic framing.",
+      "Escalation comes when the clinician who gave false reassurance must decide whether to maintain the fiction or confess the uncertainty."
+    ],
+    "release_valves": [
+      "Relief emerges when someone asks the direct question that forces honest disclosure.",
+      "A release valve appears when the patient reveals they knew the reassurance was false all along, shifting the dynamic from deception to mutual pretense."
+    ]
+  },
+  "sensory_channels": [
+    "The too-bright lighting of the patient room where clinicians deliver rehearsed optimism",
+    "The touch that is meant to be reassuring but carries the tension of withheld information",
+    "The sound of monitors continuing their rhythms regardless of what is being said or believed"
+  ],
+  "action_affordances": [
+    "Open with the clinical team discussing what to tell the patient, establishing the gap between knowledge and disclosure.",
+    "First failure is reassurance that serves the clinician's discomfort more than the patient's need.",
+    "Close with the moment of exposure or the lingering cost of maintained falsehood."
+  ],
+  "interaction_affordances": [
+    "Clinicians control the frame of information and the emotional tone of disclosure; their power is constrained by patient autonomy and professional ethics.",
+    "Patients and families may accept or challenge reassurance based on their own experience, knowledge, or relationship to hope.",
+    "Institutional pressures—malpractice avoidance, patient satisfaction metrics, resource allocation—may favor optimism over accuracy."
+  ],
+  "continuity_risks": [
+    "Decisions made based on false reassurance create downstream consequences that must be honored.",
+    "The clinician who gave false reassurance carries that deception and its potential exposure.",
+    "The patient's experience of betrayal or validation shapes their relationship to medical authority going forward."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the clinician's false reassurance is always motivated by pure compassion and never by convenience, ego, or institutional pressure.",
+    "Use the family swap test: if the false reassurance works the same in any setting, the medical specificity is lost.",
+    "Do not drift toward the patient who is simply grateful for lies without any cost or complexity."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "False reassurance often functions as false alignment that will eventually rupture; this pattern captures the dynamics of maintained optimism before exposure."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When false reassurance destroys trust without consequences, this precedent guides repair toward authentic relational impact and recovery work."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when false reassurance is portrayed as always harmless or when its exposure has no lasting consequences.",
+    "failure_if_ignored": "Subsequent trust dynamics read unearned because the scene established deception without its natural consequences.",
+    "repair_guidance": "Insert the costs of false reassurance—decisions made on bad information, trust fractured, the labor of maintaining falsehood."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the gap between what is known and what is said, not just the reassurance itself."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that false reassurance has appropriate consequences—trust erosion, decision consequences, relationship changes."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether false reassurance was dramatized or merely stated; dramatization requires showing the performance and its costs."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the performative and ethical complexity of medical reassurance."
+  },
+  "genre_overlays": [
+    "medical_drama",
+    "literary_realism",
+    "family_saga",
+    "tragedy"
+  ],
+  "time_of_day_bias": "often during morning rounds when optimism is rehearsed or evening when families visit",
+  "weather_bias": "irrelevant to the controlled clinical environment",
+  "crowding_profile": "intimate spaces: patient rooms, consultation rooms; the closeness of caregiver and cared-for",
+  "class_or_institutional_signal": "patient advocacy services, second opinion pathways, palliative care consultation availability",
+  "threat_profile": "malpractice exposure for misleading information, professional discipline for dishonesty, patient harm from misplaced trust",
+  "dialogue_effect": "Keep dialogue clinically framed but humanly complex; reassurance should carry the subtext of what is not being said.",
+  "pacing_effect": "Pacing should alternate between the bright pace of clinical efficiency and the slow weight of maintained deception; the rhythm mirrors the labor of false optimism."
+}

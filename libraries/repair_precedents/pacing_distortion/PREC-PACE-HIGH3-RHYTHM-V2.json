@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Rhythm-focused pacing repair can disrupt narrative momentum if beat weight is miscalibrated.",
+    "Temporal restructuring may create unnatural pause patterns that break reader immersion."
+  ],
+  "defect_category": "pacing_distortion",
+  "definition": "Rhythmic integrity: This HIGH3-RHYTHM variant addresses pacing distortion at the level of micro-temporal organization—when the rhythmic alternation of action, reflection, and transition creates either monotonous regularity or jarring irregularity that contradicts narrative demands.",
+  "detection_signals": [
+    "Rhythmic integrity: Action sequences fall into predictable beat patterns that flatten dramatic tension.",
+    "Reflection passages cluster in ways that interrupt rather than modulate narrative flow.",
+    "The temporal texture feels mechanical or arbitrary rather than responsive to narrative needs."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Rhythmic integrity: Map the micro-temporal organization of beat types to identify rhythmic monotony or disruptive clustering.",
+      "use_case": "rhythm_pattern_audit"
+    },
+    {
+      "guidance": "Restructure beat sequences to achieve responsive rhythmic variation that serves dramatic purposes.",
+      "use_case": "rhythm_rebuild"
+    },
+    {
+      "guidance": "Validate that repaired pacing maintains reader engagement across the rhythm-adjusted sequence.",
+      "use_case": "engagement_validation"
+    }
+  ],
+  "escalation_rule": "Rhythmic integrity: Escalate to CRITICAL-GLOBAL when rhythmic restructuring requires re-architecting entire sequence logic or when narrative momentum depends on fundamentally miscalibrated beat patterns.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Action and thriller genres depend on carefully calibrated rhythmic variation for suspense.",
+    "Literary fiction often uses rhythm for thematic and emotional modulation."
+  ],
+  "human_review_trigger": "Human review is required when rhythmic restructuring affects major plot hinges or when established narrative voice patterns are disrupted.",
+  "likely_cause": "beat-level planning focused on content delivery without attention to rhythmic alternation and temporal texture",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that repaired rhythmic patterns create appropriate dramatic pressure without monotony or disruption.",
+      "record_id": "SLX-WILD-TEMPO-VARIATION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Supports rhythmic restructuring through templates for action-reflection-transitions sequences.",
+      "record_id": "PPP-TEMPO-MODULATION-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Rhythmic integrity variant: Adds coverage for micro-temporal pacing distortion at high severity, addressing beat-level rhythmic organization and temporal texture.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-PACE-HIGH3-RHYTHM-V2",
+  "repair_implication": {
+    "downstream_use": "Rhythmic integrity: Enables targeted repair of beat-level rhythmic organization while preserving sequence logic.",
+    "failure_if_ignored": "Narrative will suffer from either monotonous predictability or disruptive arrhythmia that contradicts dramatic requirements.",
+    "repair_guidance": "Rhythmic integrity: Map micro-temporal patterns, restructure for responsive variation, and validate engagement preservation."
+  },
+  "repair_steps": [
+    "Catalog beat types and their temporal distribution in affected sequences.",
+    "Identify rhythmic monotony patterns and disruptive clustering.",
+    "Determine optimal rhythmic patterns for narrative demands.",
+    "Restructure beat sequences to achieve responsive rhythmic variation.",
+    "Validate that repaired rhythm serves rather than contradicts dramatic purposes."
+  ],
+  "repair_strategy": "retime_beats",
+  "scene_specific_notes": [
+    "Action sequences require careful attention to avoid both monotony and chaotic arrhythmia.",
+    "Rhythmic variation should feel organic rather than mechanically applied."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "beat-level rhythmic organization affecting narrative momentum and reader engagement with category emphasis on action-reflection alternation, temporal texture, and micro-pacing calibration.",
+  "severity": "high",
+  "support_strength": "high",
+  "validation_checks": [
+    "Verify that repaired sequences exhibit responsive rhythmic variation.",
+    "Check that action and reflection beats are distributed to serve dramatic purposes.",
+    "Confirm that narrative momentum is preserved or enhanced through rhythmic repair."
+  ],
+  "voice_specific_notes": [
+    "Some narrative voices employ distinctive rhythmic signatures that should be preserved."
+  ],
+  "when_regeneration_is_required": "Rhythmic integrity: Regeneration is required when rhythmic restructuring forces re-architecting sequence logic or when momentum depends on fundamentally recalibrated patterns.",
+  "when_surgical_fix_is_enough": "Rhythmic integrity: Surgical fix is sufficient when individual beat sequences can be restructured without affecting broader sequence architecture."
+}

@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Promise repair focused on fulfillment can expose insufficient setup credibility.",
+    "Structural promise correction may create payoff-heavy scenes that feel unearned."
+  ],
+  "defect_category": "structure_beat_mismatch",
+  "definition": "Promise integrity: This MEDIUM2-PROMISE variant addresses structural beat mismatch in the setup-promise-payoff chain—when narrative promises are made but their fulfillment timing, weight, or nature creates structural imbalance or reader dissatisfaction.",
+  "detection_signals": [
+    "Promise integrity: Payoffs arrive at structurally inappropriate moments—too early, too late, or with incorrect dramatic weight.",
+    "Promises are fulfilled in ways that contradict their setup implications or reader expectations.",
+    "The promise-payoff ratio feels imbalanced—either over-delivering on minor promises or under-delivering on major ones."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Promise integrity: Map all narrative promises against their fulfillment timing, weight, and nature.",
+      "use_case": "promise_audit"
+    },
+    {
+      "guidance": "Adjust payoff timing, weight, or nature to achieve structural balance and reader satisfaction.",
+      "use_case": "payoff_calibration"
+    },
+    {
+      "guidance": "Validate that repaired promise-payoff chains create satisfying structural rhythm.",
+      "use_case": "satisfaction_validation"
+    }
+  ],
+  "escalation_rule": "Promise integrity: Escalate to HIGH tiers when promise repair requires major structural reorganization or when core plot logic depends on promise patterns that need revision.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Mystery and puzzle genres depend heavily on precise promise-payoff calibration.",
+    "Epic and long-form narratives require careful management of multi-threaded promise chains."
+  ],
+  "human_review_trigger": "Human review is warranted when promise repair affects major plot revelations or when genre-specific promise conventions must be maintained.",
+  "likely_cause": "scene-level focus without attention to promise-payoff balance across the narrative arc",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that repaired promise-payoff timing creates appropriate dramatic effect.",
+      "record_id": "SLX-CERM-PROMISE-FULFILL-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Supports promise management through templates for setup signaling and payoff preparation.",
+      "record_id": "PPP-PROMISE-SETUP-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Promise integrity variant: Adds coverage for structural beat mismatch in promise-payoff chains at medium severity, addressing timing, weight, and fulfillment balance.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-STRUCT-MEDIUM2-PROMISE-V2",
+  "repair_implication": {
+    "downstream_use": "Promise integrity: Enables targeted repair of promise-payoff imbalances while preserving narrative function.",
+    "failure_if_ignored": "Readers will experience structural dissatisfaction from unfulfilled, mistimed, or miscalibrated payoffs.",
+    "repair_guidance": "Promise integrity: Audit promise-payoff chains, calibrate timing and weight, and validate satisfaction."
+  },
+  "repair_steps": [
+    "Inventory all explicit and implicit narrative promises.",
+    "Map each promise to its fulfillment timing, weight, and nature.",
+    "Identify imbalances: mistiming, weight miscalibration, or fulfillment mismatches.",
+    "Adjust payoff delivery to achieve structural balance.",
+    "Validate that repaired promise-payoff chains satisfy reader expectations."
+  ],
+  "repair_strategy": "adjust_structure",
+  "scene_specific_notes": [
+    "Promise setup should create appropriate expectations without overcommitting.",
+    "Payoff delivery should feel earned by preceding narrative."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "structural satisfaction affecting reader fulfillment experience with category emphasis on promise-payoff balance, timing calibration, and expectation management.",
+  "severity": "medium",
+  "support_strength": "high",
+  "validation_checks": [
+    "Verify that promise-payoff timing creates appropriate dramatic rhythm.",
+    "Check that payoff weight matches promise significance.",
+    "Confirm that fulfillment nature respects setup implications."
+  ],
+  "voice_specific_notes": [
+    "Different narrative voices may employ different promise-payoff rhythms; repair should respect voice patterns."
+  ],
+  "when_regeneration_is_required": "Promise integrity: Regeneration is required when promise repair forces major structural reorganization or when core plot logic depends on fundamentally revised promise patterns.",
+  "when_surgical_fix_is_enough": "Promise integrity: Surgical fix is sufficient when individual promise-payoff chains can be adjusted without affecting major structural architecture."
+}

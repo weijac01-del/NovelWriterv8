@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Thread-level continuity repair can leave sibling threads inconsistent if cross-reference checks are skipped.",
+    "Local thread fixes may ignore timeline compression that affects dependent emotional beats."
+  ],
+  "defect_category": "continuity_drift",
+  "definition": "Thread coherence: Use this MEDIUM2-THREAD variant when continuity drift manifests as cross-thread inconsistency rather than simple chronology error—when multiple narrative threads disagree about shared events, character states, or elapsed time without any single thread being internally broken.",
+  "detection_signals": [
+    "Thread coherence: Two or more parallel threads describe the same event window with incompatible durations, participant lists, or environmental conditions.",
+    "Each individual thread reads coherently internally, but cross-thread comparison reveals state mismatches.",
+    "The divergence is contained enough that no thread has fully collapsed, but the weave is already strained."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Thread coherence: Map the cross-thread collision points where shared events or states diverge between parallel narrative lines.",
+      "use_case": "thread_convergence_map"
+    },
+    {
+      "guidance": "Select one thread as the continuity anchor and adjust sibling threads to match its event ordering and state snapshots.",
+      "use_case": "anchor_thread_selection"
+    },
+    {
+      "guidance": "Validate that emotional beats in adjusted threads still land with appropriate weight after timeline reconciliation.",
+      "use_case": "affect_preservation_check"
+    }
+  ],
+  "escalation_rule": "Thread coherence: Escalate to CRITICAL-GLOBAL when reconciling threads requires breaking internal coherence of the anchor thread or when more than three threads require simultaneous adjustment.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Multi-POV novels and parallel-plot thrillers are especially vulnerable to thread-level drift.",
+    "Historical fiction with multiple viewpoint characters across the same events requires rigorous thread anchoring."
+  ],
+  "human_review_trigger": "Human review is warranted when thread reconciliation affects emotional climaxes or when viewpoint characters have incompatible knowledge states that must be preserved.",
+  "likely_cause": "parallel threads developed without synchronized event reference points or cross-thread state validation",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that repaired thread convergence points maintain dramatic integrity under converging narrative pressure.",
+      "record_id": "SLX-CERM-CONVERGENCE-POINT-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Supports threading signals that help readers track which narrative line they are following.",
+      "record_id": "PPP-THREAD-ANCHOR-PHRASE-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Thread coherence variant: Adds coverage for cross-thread continuity drift at medium severity with emphasis on parallel narrative line reconciliation.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-CONT-MEDIUM2-THREAD-V2",
+  "repair_implication": {
+    "downstream_use": "Thread coherence: Enables surgical thread reconciliation without requiring full chronology regeneration.",
+    "failure_if_ignored": "Readers will experience disorientation at thread convergence points where shared events are described inconsistently.",
+    "repair_guidance": "Thread coherence: Establish anchor thread authority first, then propagate corrections to sibling threads with emotional-beat preservation."
+  },
+  "repair_steps": [
+    "Inventory all active narrative threads and identify their shared event touchpoints.",
+    "Compare state descriptions at each touchpoint to identify divergence patterns.",
+    "Designate the most internally coherent thread as the continuity anchor.",
+    "Adjust sibling threads to match anchor states while preserving emotional pacing.",
+    "Validate cross-thread consistency at convergence scenes."
+  ],
+  "repair_strategy": "adjust_continuity",
+  "scene_specific_notes": [
+    "Convergence scenes where threads meet require special attention to ensure seamless transition.",
+    "Time markers should be consistent across threads even when viewpoint knowledge differs."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "cross-thread inconsistency affecting reader immersion at convergence points with category emphasis on parallel narrative coherence, shared event synchronization, and viewpoint state alignment.",
+  "severity": "medium",
+  "support_strength": "high",
+  "validation_checks": [
+    "Verify that all shared events present consistent facts across thread descriptions.",
+    "Check that environmental conditions and character states align at thread touchpoints.",
+    "Confirm that timeline compression or expansion is consistently applied across affected threads."
+  ],
+  "voice_specific_notes": [
+    "Each thread's narrative voice should remain distinct even as factual content is aligned."
+  ],
+  "when_regeneration_is_required": "Thread coherence: Regeneration is required when anchor thread selection forces breaking its internal coherence or when thread interdependencies create circular continuity conflicts.",
+  "when_surgical_fix_is_enough": "Thread coherence: Surgical fix is sufficient when one thread can serve as authoritative anchor and sibling threads can be adjusted without breaking their internal logic or emotional arcs."
+}

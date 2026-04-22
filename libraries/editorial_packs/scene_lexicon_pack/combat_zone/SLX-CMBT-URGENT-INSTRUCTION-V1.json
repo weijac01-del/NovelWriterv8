@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-URGENT-INSTRUCTION-V1",
+  "definition": "Combat urgent instruction is the transmission of critical tactical direction under fire, where communication clarity, chain of command, and the capacity of receivers to execute amid chaos become matters of immediate survival and mission success.",
+  "scene_family": "combat_zone",
+  "subtype": "urgent_instruction",
+  "environment_type": "Firefights, ambushes, casualty events, and tactical crisis moments where compressed time and hostile environment create extreme pressure on military communication; the space is defined by the collision of tactical need with communication friction.",
+  "narrative_function": "Use when the story requires the collision between command intent and tactical execution under maximum pressure. Irreversible change occurs when instruction is understood, misunderstood, followed, resisted, or failed in execution with immediate consequences.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a tactical crisis requiring immediate action and a communication channel that is degraded by noise, distance, equipment failure, or enemy interference.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the instruction is ambiguous, contested, or given by someone whose authority is not immediately recognized by receivers under fire.",
+      "The scene escalates when the receiver of instruction lacks the visibility, resources, or position to execute what is being demanded.",
+      "Escalation comes when multiple authoritative voices—different units, different services, coalition partners—give conflicting instructions, leaving the actor paralyzed between competing demands."
+    ],
+    "release_valves": [
+      "Relief emerges when closed-loop communication confirms understanding and execution despite pressure.",
+      "A release valve appears when initiative at the tactical level resolves the situation without further instruction."
+    ]
+  },
+  "sensory_channels": [
+    "The competing sounds of weapons fire, explosions, engine noise, and radio traffic that degrade auditory communication",
+    "The visual compression of combat—smoke, dust, muzzle flash, movement—that limits visibility and comprehension",
+    "The physical sensations of combat—concussion, vibration, impact—that affect cognitive processing and communication capacity"
+  ],
+  "action_affordances": [
+    "Open with the tactical crisis and the formulation of instruction, establishing what must be communicated under degraded conditions.",
+    "First failure is unclear, conflicting, or unexecutable instruction that delays critical response or worsens the situation.",
+    "Close with execution or failure of the instruction and its immediate consequences for tactical outcome and personnel safety."
+  ],
+  "interaction_affordances": [
+    "Instruction givers hold tactical knowledge and command authority but are constrained by communication degradation and the receiver's capacity under fire.",
+    "Instruction receivers hold the power of execution but may be under fire, disoriented, or lacking resources to act.",
+    "The enemy creates the conditions that degrade communication and complicate execution; they are an active participant in the instruction dynamic."
+  ],
+  "continuity_risks": [
+    "Instructions given and followed or failed become the basis for subsequent outcome attribution—success credited, failure blamed, initiative praised or punished.",
+    "Unit cohesion is shaped by how urgent instruction was given, received, and executed under fire.",
+    "Casualty outcomes depend on the execution chain; consequences persist in memory and record."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where clear instruction is always given and always followed perfectly despite chaos, erasing the genuine friction of combat communication.",
+    "Use the family swap test: if the urgent instruction works the same in any emergency, the combat specificity is lost.",
+    "Do not drift toward the heroic commander who saves the day through force of will rather than through effective communication."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat urgent instruction exemplifies instruction under extreme time pressure; this record provides military instantiation of the abstract pattern."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Combat urgent instruction requires precise military terminology and communication protocols—fire commands, maneuver instructions, casualty evacuation—to distinguish authentic military operations."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-COMMANDING-V1",
+      "relation": "voice_support",
+      "rationale": "Urgent combat instruction is often delivered through commanding voice archetypes that carry authority and clarity under extreme pressure."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when urgent combat instruction is portrayed as always clear and effective without showing the degradation of communication and cognition under fire.",
+    "failure_if_ignored": "Subsequent unit dynamics and tactical outcomes read unearned because the scene established perfect communication without its natural challenges.",
+    "repair_guidance": "Insert the challenges of clarity, the risk of misunderstanding, the cognitive load of combat, and the consequences of communication friction."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the friction of communication under fire, not just the content of the instruction or the heroism of execution."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that urgent instruction has appropriate consequences—outcome attribution, unit trust, casualty outcomes."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether instruction was dramatized as communication under extreme pressure or merely reported as tactical action."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the communication dynamics of urgent tactical direction under fire."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "thriller",
+    "action",
+    "literary_realism"
+  ],
+  "time_of_day_bias": "urgent instruction occurs when contact happens, without regard to time",
+  "weather_bias": "weather affects visibility, communication reliability, and equipment function during instruction",
+  "crowding_profile": "compressed, chaotic spaces: positions under fire, vehicles, command posts; the proximity of multiple actors under extreme pressure",
+  "class_or_institutional_signal": "command hierarchy, radio protocols, standard operating procedures, rules of engagement, weapons systems expertise",
+  "threat_profile": "friendly fire, mission failure, unnecessary casualties, unit fragmentation, command breakdown",
+  "dialogue_effect": "Keep dialogue compressed, military-technical, and urgent; combat instruction should sound like actual tactical communication with its compressed grammar, call signs, and repeated confirmation demands.",
+  "pacing_effect": "Pacing should accelerate into the crisis, compress around instruction transmission, and then expand or contract based on execution; the rhythm mirrors the acceleration of contact and the weight of outcome."
+}

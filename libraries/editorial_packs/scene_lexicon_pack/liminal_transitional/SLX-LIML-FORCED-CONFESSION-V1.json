@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-FORCED-CONFESSION-V1",
+  "definition": "Liminal forced confession is the extraction of admission—of intent, of identity, of past action—in transitional spaces where persons are suspended between jurisdictions, where the normal protections of home legal systems do not apply, and where the power imbalance of transit creates conditions for coercive inquiry.",
+  "scene_family": "liminal_transitional",
+  "subtype": "forced_confession",
+  "environment_type": "Border interrogation rooms, secondary inspection areas, and the extra-territorial zones where persons are physically present but legally suspended; the space is defined by its jurisdictional ambiguity and the power asymmetry of the inspection relationship.",
+  "narrative_function": "Use when the story requires the collision between admission-seeking authority and the vulnerability of persons in legal suspension. Irreversible change occurs when confession is extracted, refused, or proves false, with consequences for the person's transition trajectory.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a person in secondary inspection, physically present but legally unprotected, facing authority figures who have power to permit or deny transition and who seek admission of intent, identity, or past action.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when transition permission is made contingent on confession or when extended detention creates conditions for coerced disclosure.",
+      "The scene escalates when the authority discovers or claims to discover contradictions in the person's statements, creating pressure for revised or expanded confession.",
+      "Escalation comes when third parties—legal representatives, family members, consular officials—are excluded or denied access to the inspection space."
+    ],
+    "release_valves": [
+      "Relief emerges when legal protections are invoked or extended into the liminal space—lawyer access, judicial review, institutional oversight.",
+      "A release valve appears when the authority accepts alternative evidence or withdraws the demand for confession."
+    ]
+  },
+  "sensory_channels": [
+    "The stripped institutional environment of secondary inspection—bare walls, minimal furniture, one-way glass—that materializes power and isolation",
+    "The temporal disorientation of liminal detention—no clocks, no windows, uncertain duration—that undermines resistance",
+    "The physical positioning of interrogation furniture that enforces the asymmetry between inspector and inspected"
+  ],
+  "action_affordances": [
+    "Open with the inspection and the demand for admission, establishing the power asymmetry and the stakes of confession.",
+    "First failure is coercive inquiry that extracts unreliable confession through exhaustion, threat, or false promise.",
+    "Close with the confession extracted, refused, or revealed as unreliable, and its consequences for transition and legal status."
+  ],
+  "interaction_affordances": [
+    "Inspection authorities hold the power to permit or deny transition and the control of the liminal space; their inquiry may be legitimate security screening or improper coercion.",
+    "Persons in secondary inspection occupy a position of extreme legal vulnerability; they may confess, resist, deceive, or appeal to non-present protections.",
+    "Absent protectors—lawyers, consular officials, family—hold theoretical protections that may not extend into the liminal space."
+  ],
+  "continuity_risks": [
+    "Confessions extracted in liminal spaces may be used in subsequent legal proceedings, creating exposure for the person.",
+    "The experience of coercive inspection shapes the person's relationship to authority and documentation going forward.",
+    "Authorities who extract confession carry the ethical and legal exposure of their methods."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where inspection authorities are always legitimate security screeners or always abusive interrogators, erasing the genuine ambiguity of liminal power.",
+    "Use the family swap test: if the forced confession works the same in any detention context, the liminal specificity is lost.",
+    "Do not drift toward the person who either immediately confesses or heroically resists without strategic complexity."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-CONFESS-DERAIL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal forced confession often involves confession derailment patterns where persons resist or strategically respond to demands; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When coercive liminal confession is portrayed without consequences for trust, legal status, or authority legitimacy, this precedent guides repair."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal forced confession is portrayed without showing the jurisdictional ambiguity, the power asymmetry, and the consequences for extracted admission.",
+    "failure_if_ignored": "Subsequent legal and relational consequences read unearned because the scene established coercive inquiry without its natural complexity.",
+    "repair_guidance": "Insert the jurisdictional ambiguity, the power asymmetry of liminal space, the methods of extraction, and the consequences for admission and denier."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the jurisdictional ambiguity and power asymmetry of liminal space, not just the confession or the inspection."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that liminal confession has appropriate consequences—legal exposure, trust erosion, subsequent authority encounters."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether confession was dramatized as coercive extraction or merely reported as admission."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on coercive admission in extra-territorial inspection contexts."
+  },
+  "genre_overlays": [
+    "thriller",
+    "literary_realism",
+    "immigration_drama",
+    "spy_fiction"
+  ],
+  "time_of_day_bias": "secondary inspection may extend across time periods without regard to external schedule; temporal disorientation is a feature",
+  "weather_bias": "irrelevant to the controlled inspection environment",
+  "crowding_profile": "isolated, controlled spaces: interrogation rooms, detention cells; the isolation of the inspected person from support and oversight",
+  "class_or_institutional_signal": "inspection authority insignia, legal aid availability, consular access protocols, detention conditions standards",
+  "threat_profile": "deportation to dangerous circumstances, legal exclusion, prolonged detention, family separation, coerced self-incrimination",
+  "dialogue_effect": "Keep dialogue marked by the asymmetry of inspection—questions that demand admission, answers that must navigate between truth and safety, the language of authority without accountability.",
+  "pacing_effect": "Pacing should stretch and compress unpredictably to reflect the temporal disorientation of liminal detention; the rhythm mirrors the experience of suspended time under pressure."
+}

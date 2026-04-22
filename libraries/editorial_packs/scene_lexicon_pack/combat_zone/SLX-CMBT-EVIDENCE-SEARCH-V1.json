@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-EVIDENCE-SEARCH-V1",
+  "definition": "Combat evidence search is the pursuit of intelligence, proof of enemy activity, or confirmation of friendly status in contested environments, where the search itself may trigger engagement, reveal positions, or expose searchers to danger.",
+  "scene_family": "combat_zone",
+  "subtype": "evidence_search",
+  "environment_type": "Contested terrain, urban ruins, suspected enemy positions, and the spaces between friendly positions where evidence must be sought; the space is defined by its danger and the tactical exposure of those who search.",
+  "narrative_function": "Use when the story requires the collision between the need for information and the risk of seeking it. Irreversible change occurs when the search reveals what was hidden, triggers engagement, or costs those who undertake it.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a requirement for evidence—intel confirmation, proof of activity, verification of status—that requires physical exposure in contested space.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the search triggers detection, engagement, or ambush.",
+      "The scene escalates when evidence is found that contradicts prior assumptions—friendly fire, civilian presence, enemy capabilities beyond intelligence estimates.",
+      "Escalation comes when the search party must choose between completing the search and extracting under fire."
+    ],
+    "release_valves": [
+      "Relief emerges when the search confirms prior intelligence, allowing confident action without surprise.",
+      "A release valve appears when supporting elements—air, artillery, reinforcements—arrive to cover extraction."
+    ]
+  },
+  "sensory_channels": [
+    "The heightened awareness of sounds that may indicate threat—movement, metallic clicks, engine noise—amid the ambient noise of conflict",
+    "The visual scanning of terrain that may conceal threat or evidence—shadows, debris patterns, disturbed earth",
+    "The physical sensation of exposure and vulnerability in contested space"
+  ],
+  "action_affordances": [
+    "Open with the intelligence requirement and the decision to commit personnel to physical search.",
+    "First failure is inadequate reconnaissance or overexposure that triggers preventable engagement.",
+    "Close with the discovery, the extraction, or the engagement triggered by the search."
+  ],
+  "interaction_affordances": [
+    "Searchers possess initiative and proximity to evidence but are exposed and vulnerable; they may find what others cannot but at cost.",
+    "Supporting elements provide cover, extraction, and remote observation; their support is limited by distance, visibility, and rules of engagement.",
+    "Command holds the requirement for evidence but is distant from the risk; their decisions may not account for ground truth."
+  ],
+  "continuity_risks": [
+    "Evidence found becomes the basis for subsequent tactical, strategic, or political decisions.",
+    "Casualties taken in the search create personnel and morale consequences.",
+    "Discovery of unexpected evidence—friendly error, civilian harm, enemy capability—transforms understanding of the conflict."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the search always succeeds cleanly or fails completely without cost, erasing the genuine risk and partial success.",
+    "Use the family swap test: if the evidence search works the same in any investigation, the combat specificity is lost.",
+    "Do not drift toward the searcher who is either superhumanly capable or incompetently reckless."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-QUESTION-TRAP-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat evidence search often involves questioning terrain and circumstances that may trap the searcher; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Combat evidence search requires military terminology—reconnaissance, intelligence disciplines, tactical reporting—that distinguishes military operations."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat evidence search is portrayed without risk, without discovery consequence, or without the tension between searchers and command.",
+    "failure_if_ignored": "Subsequent tactical decisions read unearned because the scene established evidence without its natural acquisition costs.",
+    "repair_guidance": "Insert the risk of search, the partial or ambiguous nature of findings, and the consequences for those who undertake and those who use the evidence."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between information need and tactical risk, not just the search or the discovery."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that evidence has appropriate consequences—tactical decisions, casualties, revelation of unexpected conditions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether search was dramatized as risky exposure or merely reported as reconnaissance."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the risk and consequence of physical search in contested environments."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "thriller",
+    "action",
+    "literary_realism",
+    "spy_fiction"
+  ],
+  "time_of_day_bias": "evidence searches often occur during low-visibility periods—dawn, dusk, night—to reduce detection risk",
+  "weather_bias": "weather affects visibility, mobility, and the detectability of searchers; it shapes search planning and risk",
+  "crowding_profile": "dispersed, exposed positions: open terrain, urban streets, buildings under scrutiny; the isolation of searchers in contested space",
+  "class_or_institutional_signal": "intelligence disciplines, reconnaissance specialties, rules of engagement, command hierarchies, national caveats",
+  "threat_profile": "detection, ambush, engagement, exposure, capture, friendly fire",
+  "dialogue_effect": "Keep dialogue compressed, military-technical, and location-aware; communication should carry the subtext of exposure and the urgency of extraction.",
+  "pacing_effect": "Pacing should be slow and tense during approach, accelerate toward discovery or engagement, and compress during extraction; the rhythm mirrors the risk curve of reconnaissance."
+}

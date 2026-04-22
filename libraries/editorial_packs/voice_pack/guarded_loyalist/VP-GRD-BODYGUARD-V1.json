@@ -1,0 +1,117 @@
+{
+  "archetype_label": "Guarded loyalist — protective agent",
+  "cadence_profile": {
+    "interruption_style": "threat-pattern alerts interruptions under pressure",
+    "pause_style": "proximity-position checks pauses when recalibrating",
+    "sentence_shape": "environmental scans with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Guarded loyalist — protective agent is a reusable voice-control record for managing principal's risk exposure during active threat with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "environmental scans",
+    "proximity-position checks",
+    "threat-pattern alerts"
+  ],
+  "directness_profile": "Bodyguard guarded voice: protective vigilance and risk containment.",
+  "downstream_uses": [
+    {
+      "guidance": "Anchor controlled generation in environmental scans and proximity-position checks, then let threat-pattern alerts surface as the scene tightens. That mix keeps VP-GRD-BODYGUARD-V1 specific to managing principal's risk exposure during active threat instead of collapsing into the paired record's historical-detail or discipline-maintenance reflex.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "The review pass should fail lines that skip threat-pattern alerts, ignore the status behavior 'Uses presence as protective buffer, maintaining professional distance', or swap this record's pressure behavior for the sibling's historical-detail or discipline-maintenance-driven version.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Fix drift by replanting proximity-position checks and threat-pattern alerts, then check whether the speaker still behaves according to 'Uses presence as protective buffer, maintaining professional distance'. If not, keep revising before touching plot exposition.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "personal attachment breaching professional distance",
+    "abandoning principal for self-preservation"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "thriller",
+    "crime"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Humor here comes out as dry situational observation that relieves tension without lowering vigilance. It works only when the speaker can keep control of managing principal's risk exposure during active threat; once pressure rises into 'Stress collapses to movement commands, perimeter checks, and extraction readiness', the humor tightens or vanishes.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "threat-vector scanning",
+    "route-escape calculus",
+    "failure-scenario rehearsal"
+  ],
+  "interruption_behavior": "threat-pattern alerts interruptions under pressure",
+  "intimacy_behavior": "Shows loyalty through constant vigilance rather than emotional disclosure.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never",
+      "safe"
+    ],
+    "preferred_terms": [
+      "perimeter",
+      "contact",
+      "clear",
+      "hold",
+      "move"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "DP-MILITARY-COMMAND-BRIEF-V1 is the right register anchor because scenes in managing principal's risk exposure during active threat call for a lexicon that can carry terms like perimeter, contact, and clear without sounding imported from another family.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "PREC-VOICE-HIGH-PUBLIC-V1 is the repair route because when this voice breaks, the failure shows up as stress collapses to movement commands, perimeter checks, and extraction readiness; that precedent already models how to diagnose the resulting drift in managing principal's risk exposure during active threat scenes.",
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "DP-CRIMINAL-STREET-DEAL-V1 provides supporting terminology for contact and movement language that helps this bodyguard voice maintain street-level threat awareness.",
+      "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
+      "relation": "supports_register"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for guarded_loyalist family. Added to expand downstream usability for protection and security scenarios requiring close-protection discipline distinct from military or subordinate contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-GRD-BODYGUARD-V1",
+  "repair_implication": {
+    "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under managing principal's risk exposure during active threat; it is most useful once generic family language has started erasing environmental scans and proximity-position checks.",
+    "failure_if_ignored": "If this record is ignored, scenes set in managing principal's risk exposure during active threat stop feeling governed by the right speaker logic; environmental scans and proximity-position checks fall away, the pressure move 'Stress collapses to movement commands, perimeter checks, and extraction readiness' thins out, and the line can be mistaken for the sibling variant built on historical-detail or discipline-maintenance.",
+    "repair_guidance": "Rebuild the passage around how this speaker handles pressure: threat-pattern alerts should narrow the line, 'Uses presence as protective buffer, maintaining professional distance' should shape authority, and 'Shows loyalty through constant vigilance rather than emotional disclosure' should keep closeness from turning generic."
+  },
+  "role_context": "managing principal's risk exposure during active threat",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence in this record works as a way to scan for threat indicators without alarming the principal. The pause should prepare environmental scans or proximity-position checks, and under stress it needs to turn toward 'Stress collapses to movement commands, perimeter checks, and extraction readiness' rather than the sibling's historical-detail or discipline-maintenance pattern.",
+  "status_behavior": "Uses presence as protective buffer, maintaining professional distance.",
+  "stress_shift": "Stress collapses to movement commands, perimeter checks, and extraction readiness.",
+  "support_strength": "high"
+}

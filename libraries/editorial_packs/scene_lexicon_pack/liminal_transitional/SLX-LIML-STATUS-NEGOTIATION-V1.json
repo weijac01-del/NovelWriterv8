@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-STATUS-NEGOTIATION-V1",
+  "definition": "Liminal status negotiation is the contest over authority, priority, and entitlement in transitional spaces where normal status markers may not apply, where multiple jurisdictions or institutional systems create competing claims to precedence, and where the negotiation itself determines transition outcomes.",
+  "scene_family": "liminal_transitional",
+  "subtype": "status_negotiation",
+  "environment_type": "Priority queues, diplomatic channels, VIP lounges, and the interfaces between transit systems where status claims must be established and recognized; the space is defined by the suspension of ordinary status hierarchies and the need to renegotiate precedence.",
+  "narrative_function": "Use when the story requires the collision between competing claims to priority in transitional contexts. Irreversible change occurs when status is asserted, challenged, recognized, or denied, with consequences for transition trajectory.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with multiple parties claiming priority—diplomatic immunity, medical emergency, pre-paid privilege, urgent need—and limited capacity to accommodate all claims; the pressure comes from the competition for recognition.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when status claims are found to be false, outdated, or mutually exclusive—two diplomats with equal claim, medical emergency that is fabricated, privilege that has expired.",
+      "The scene escalates when the status negotiation delays transition for others, creating cascading pressure and potential violence.",
+      "Escalation comes when authorities must choose among competing claims with no clear protocol for resolution."
+    ],
+    "release_valves": [
+      "Relief emerges when a higher authority intervenes with clear determination of precedence.",
+      "A release valve appears when parties negotiate mutual recognition or find creative solutions that accommodate multiple claims."
+    ]
+  },
+  "sensory_channels": [
+    "The physical markers of status in transit spaces—separate queues, lounge access, priority boarding—that materialize hierarchy",
+    "The sounds of negotiation—raised voices, appeals to authority, phone consultations with distant decision-makers",
+    "The visible frustration or satisfaction of others in the queue observing the status negotiation"
+  ],
+  "action_affordances": [
+    "Open with the convergence of multiple parties claiming priority and the limited resource or capacity that forces selection, establishing the stakes of negotiation.",
+    "First failure is arbitrary or discriminatory selection that violates established protocol or fairness norms.",
+    "Close with the status determination—who is recognized, who is deferred—and its consequences for the parties and those observing."
+  ],
+  "interaction_affordances": [
+    "Claimants possess various status markers—documentation, appearance, demeanor, connections—that may or may not be recognized by transit authorities.",
+    "Transit authorities hold the power to recognize or reject status claims; their decisions are constrained by protocol, capacity, and the legitimacy of claims.",
+    "Waiting others occupy a position of dependent delay; they may support, contest, or ignore the status negotiation affecting their own transit."
+  ],
+  "continuity_risks": [
+    "Status determinations create precedents for subsequent encounters and may be referenced in claims to consistency.",
+    "The experience of status negotiation—recognized or denied—shapes how parties approach future transit and institutional encounters.",
+    "Relationships between parties to the negotiation are established or damaged by the interaction and its outcome."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where status always correlates with moral desert or where entitled claimants are always villains, erasing the genuine complexity of priority competition.",
+    "Use the family swap test: if the status negotiation works the same in any queue or priority context, the liminal specificity is lost.",
+    "Do not drift toward simple class conflict that ignores the institutional protocols and genuine competing needs."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal status negotiation often involves status asymmetry patterns where competing claims create hostile compliance or resistance; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-BUREAUCRATIC-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Liminal status negotiation requires bureaucratic terminology—protocol references, credential categories, exception procedures—that distinguishes institutional priority systems."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal status negotiation is portrayed without showing the competing legitimacy of multiple claims and the institutional constraints on resolution.",
+    "failure_if_ignored": "Subsequent institutional relationships and priority systems read unearned because the scene established negotiation without its natural complexity.",
+    "repair_guidance": "Insert the competing legitimacy of claims, the institutional constraints, and the consequences of recognition or denial."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between competing legitimate claims and institutional constraints, not just the conflict or the priority."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that status negotiation has appropriate consequences—precedents set, relationships formed, future encounters affected."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether status was dramatized as contested negotiation or merely stated as priority assignment."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on priority and precedence contestation in transit contexts."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "satire",
+    "thriller",
+    "comedy_of_manners"
+  ],
+  "time_of_day_bias": "status negotiations often occur during peak periods when capacity constraints force priority decisions",
+  "weather_bias": "weather disruptions may intensify competition for limited alternative capacity",
+  "crowding_profile": "queue spaces with visible status differentiation; the proximity of competing claimants and waiting observers",
+  "class_or_institutional_signal": "priority categories, documentation requirements, diplomatic protocols, commercial privilege tiers",
+  "threat_profile": "conflict escalation, institutional reputation damage, delay cascade, violence from frustrated claimants",
+  "dialogue_effect": "Keep dialogue marked by the language of entitlement and appeal; claimants should invoke credentials, authorities, and precedents while authorities reference protocol and capacity.",
+  "pacing_effect": "Pacing should compress around the negotiation moment while surrounding waiting stretches; the rhythm mirrors the focused intensity of status contestation amid suspended time."
+}

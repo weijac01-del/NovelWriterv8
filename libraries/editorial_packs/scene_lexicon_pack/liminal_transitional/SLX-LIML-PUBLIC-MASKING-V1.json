@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-PUBLIC-MASKING-V1",
+  "definition": "Liminal public masking is the projection of efficiency, security, and normalcy in transit facilities that are experiencing disruption, overload, or systemic stress, where the performance of seamless operation masks conditions that would alarm travelers if visible.",
+  "scene_family": "liminal_transitional",
+  "subtype": "public_masking",
+  "environment_type": "Transit facility public areas—departure halls, baggage claim, security checkpoints—where travelers pass through and institutional performance is most visible; the space is defined by its public accessibility and the institutional need to maintain traveler confidence.",
+  "narrative_function": "Use when the story requires the collision between institutional performance and operational reality in transit spaces. Irreversible change occurs when the mask slips, when conditions breach the visible surface, or when travelers see through the performance.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with institutional efforts to maintain the appearance of normal operation—clean surfaces, timely announcements, composed staff—while behind the scenes conditions are stressed, disrupted, or dangerous.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when operational problems breach the public-facing surface—visible delays, staff distress, equipment failure, security incidents.",
+      "The scene escalates when travelers who see behind the mask begin to communicate their observations to others, undermining institutional control of information.",
+      "Escalation comes when the gap between performance and reality constrains institutional options—cannot close facility, cannot admit problems, must maintain the show."
+    ],
+    "release_valves": [
+      "Relief emerges when operational conditions improve, validating the maintained appearance.",
+      "A release valve appears when leadership chooses managed disclosure over continued masking, relieving the performance burden."
+    ]
+  },
+  "sensory_channels": [
+    "The polished surfaces and controlled lighting of public-facing areas that materialize institutional competence",
+    "The sounds of operational performance—announcements, equipment functioning normally—that reassure or distract",
+    "The visible stress markers of staff maintaining performance—forced smiles, quickened movements, glances to backstage areas"
+  ],
+  "action_affordances": [
+    "Open with the operational stress and the institutional decision to maintain public performance, establishing the gap between reality and appearance.",
+    "First failure is masking that prevents necessary traveler response or that collapses suddenly without managed transition.",
+    "Close with the maintenance, breach, or abandonment of the mask and its consequences for institutional credibility and traveler safety."
+  ],
+  "interaction_affordances": [
+    "Institutional representatives hold the power to shape traveler perception through controlled information and physical environment; their performance labor maintains the mask.",
+    "Travelers occupy a position of dependent trust; they may accept the performance, detect discrepancies, or actively seek information.",
+    "Media and communication technology enable travelers to bypass institutional information control, exposing the gap between mask and reality."
+  ],
+  "continuity_risks": [
+    "Performance commitments create expectations that constrain future institutional communication and operations.",
+    "Exposure of the gap between performance and reality erodes trust that may not be recoverable.",
+    "The labor of maintaining the mask creates costs for staff that may manifest in subsequent burnout, errors, or departure."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the mask is always justified by preventing panic or always villainous institutional deception, erasing the genuine complexity.",
+    "Use the family swap test: if the public masking works the same in any service context, the liminal specificity is lost.",
+    "Do not drift toward the simple revelation that makes everything better without cost or complexity."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal public masking often functions as false alignment between institutional performance and operational reality; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-MANIPULATIVE-SOFT-CONTROL-V1",
+      "relation": "voice_support",
+      "rationale": "Liminal public masking often employs manipulative soft-control voices that soothe traveler anxiety while maintaining institutional control."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal public masking is portrayed without showing the operational reality, the performance labor, and the consequences for travelers and staff.",
+    "failure_if_ignored": "Subsequent institutional credibility and traveler safety read unearned because the scene established masking without its natural complexity.",
+    "repair_guidance": "Insert the operational reality, the performance labor, the gap between mask and conditions, and the consequences for travelers and staff."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the gap between operational reality and public performance, not just the transit or the stress."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that public masking has appropriate consequences—trust effects, staff costs, exposure impact."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether masking was dramatized as performance labor or merely stated as service delivery."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on institutional impression management in transit facilities."
+  },
+  "genre_overlays": [
+    "satire",
+    "thriller",
+    "literary_realism",
+    "disaster_fiction"
+  ],
+  "time_of_day_bias": "public masking is most intense during peak travel periods when traveler volume is highest and operational stress most acute",
+  "weather_bias": "weather disruptions may stress the systems being masked while requiring more intensive performance of normalcy",
+  "crowding_profile": "public spaces with high traveler volume; the visibility of the mask to multiple simultaneous audiences",
+  "class_or_institutional_signal": "customer service standards, brand management, satisfaction metrics, crisis communication protocols",
+  "threat_profile": "credibility collapse, traveler panic, staff burnout, operational failure under the strain of maintained performance",
+  "dialogue_effect": "Keep dialogue institutionally reassuring but carry the subtext of backstage stress; announcements and staff interaction should reveal the labor of maintained performance.",
+  "pacing_effect": "Pacing should alternate between the calm rhythm of public-facing performance and the urgent tempo of backstage stress; the rhythm mirrors the effort of impression management."
+}

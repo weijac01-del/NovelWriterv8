@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-AFTERSHOCK-TRIAGE-V1",
+  "definition": "Combat aftershock triage is the allocation of scarce medical resources on the battlefield or in conflict zones, where military necessity, medical ethics, and the tactical situation create impossible choices about who receives care, who is stabilized for transport, and who is left.",
+  "scene_family": "combat_zone",
+  "subtype": "aftershock_triage",
+  "environment_type": "Battlefield aid stations, casualty collection points, and improvised treatment areas under threat; the space is defined by the sounds and dangers of ongoing combat, the scarcity of resources, and the military context that frames medical decisions.",
+  "narrative_function": "Use when the story requires the collision between medical ethics and military necessity. Irreversible change occurs when triage decisions are made under fire, when resource scarcity determines survival, and when the military context transforms medical judgment.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with mass casualties arriving or discovered in an environment where treatment capacity is overwhelmed and the tactical situation may require evacuation or abandonment.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the tactical situation requires choosing between treating the most wounded and treating those who can return to combat.",
+      "The scene escalates when incoming fire or enemy approach forces triage decisions about who can be evacuated and who must be left.",
+      "Escalation comes when a high-value casualty—officer, specialist, ally—presents with survivable wounds while multiple others have equal or greater medical need."
+    ],
+    "release_valves": [
+      "Relief emerges when medevac arrives with capacity to transport casualties beyond local treatment ability.",
+      "A release valve appears when the tactical situation stabilizes, allowing more deliberate medical decision-making."
+    ]
+  },
+  "sensory_channels": [
+    "The sound of outgoing and incoming fire that creates the acoustic environment of decision-making",
+    "The smell of blood, propellant, and burned material that distinguishes combat medicine from civilian",
+    "The visual chaos of casualties, equipment, and the landscape transformed by conflict"
+  ],
+  "action_affordances": [
+    "Open with the arrival of casualties or the discovery of a mass casualty situation under tactical pressure.",
+    "First failure is triage criteria that serve military rather than medical needs, or conversely, medical decisions that ignore tactical reality.",
+    "Close with the triage decision and its immediate execution—treatment, evacuation, or expectation management."
+  ],
+  "interaction_affordances": [
+    "Medical personnel hold expertise but are subordinate to tactical authority; they must negotiate or defy command to follow medical ethics.",
+    "Military commanders hold tactical authority but may lack medical understanding; their decisions about resources, evacuation, and priorities constrain medical options.",
+    "Casualties occupy a position of extreme vulnerability; their survival depends on decisions made by others under fire."
+  ],
+  "continuity_risks": [
+    "Triage decisions made under fire become the basis for subsequent command decisions, medical review, or survivor guilt.",
+    "Casualties who are left or prioritized carry those experiences into subsequent recovery, rehabilitation, or return to duty.",
+    "Medical personnel who made impossible choices carry those decisions into their own trauma and professional futures."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the heroic medic saves everyone through superhuman effort, erasing the genuine scarcity and impossible choices.",
+    "Use the family swap test: if the combat triage works the same in any disaster scenario, the military specificity is lost.",
+    "Do not drift toward the medic who makes purely ethical decisions without tactical consequence or purely tactical decisions without ethical cost."
+  ],
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Combat triage requires military terminology—casualty categories, medevac procedures, tactical considerations—that distinguishes battlefield medicine."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-COMMANDING-V1",
+      "relation": "voice_support",
+      "rationale": "Combat triage often involves commanding voices asserting authority under fire to direct resources and personnel."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When combat triage decisions are portrayed without consequences for unit cohesion, survivor experience, or command relationships, this precedent guides repair."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat triage is portrayed as purely medical without tactical context or purely tactical without ethical cost.",
+    "failure_if_ignored": "Subsequent military and medical relationships read unearned because the scene established triage without its natural complexity.",
+    "repair_guidance": "Insert the collision between medical ethics and military necessity, and the consequences that persist for casualties, medics, and command."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between medical ethics and tactical necessity, not just the casualties or the heroism."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that triage decisions have appropriate consequences—unit relationships, casualty experience, medical personnel trauma."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether triage was dramatized as an impossible choice or merely reported as action."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the collision of medical ethics and military necessity in battlefield triage."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "thriller",
+    "action",
+    "literary_realism",
+    "historical_fiction"
+  ],
+  "time_of_day_bias": "combat casualties cluster around tactical operations, often dawn or dusk, but may occur at any time",
+  "weather_bias": "weather affects visibility, medevac availability, and field conditions; it is a tactical factor in triage decisions",
+  "crowding_profile": "compressed, chaotic spaces: aid stations, casualty collection points; the proximity of wounded and the pressure of ongoing operations",
+  "class_or_institutional_signal": "rank insignia, unit affiliation, specialist qualifications, alliance status, civilian versus military",
+  "threat_profile": "ongoing enemy action, secondary devices targeting medical personnel, resource exhaustion, mass casualty overwhelm",
+  "dialogue_effect": "Keep dialogue compressed, military-technical, and urgent; communication should carry the subtext of tactical pressure and medical scarcity.",
+  "pacing_effect": "Pacing should accelerate toward and during triage decisions, with compressed time sense; the rhythm mirrors the urgency of combat medicine."
+}

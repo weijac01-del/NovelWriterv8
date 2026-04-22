@@ -1,0 +1,117 @@
+{
+  "archetype_label": "Volatile dominance seeker — startup founder",
+  "cadence_profile": {
+    "interruption_style": "valuation-challenge dismissals interruptions under pressure",
+    "pause_style": "pivot-declaration pauses when recalibrating",
+    "sentence_shape": "growth-metric declarations with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Volatile dominance seeker — startup founder is a reusable voice-control record for controlling cap table and narrative during fundraising crisis with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "growth-metric declarations",
+    "pivot-declaration",
+    "valuation-challenge dismissals"
+  ],
+  "directness_profile": "Founder volatile voice: narrative control and equity dominance.",
+  "downstream_uses": [
+    {
+      "guidance": "Anchor controlled generation in growth-metric declarations and pivot-declaration, then let valuation-challenge dismissals surface as the scene tightens. That mix keeps VP-VOL-STARTUP-V1 specific to controlling cap table and narrative during fundraising crisis instead of collapsing into the paired record's gang-enforcement or warlord-territory reflex.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "The review pass should fail lines that skip valuation-challenge dismissals, ignore the status behavior 'Seizes status through ownership percentage and growth narrative control', or swap this record's pressure behavior for the sibling's gang-enforcement or warlord-territory-driven version.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Fix drift by replanting pivot-declaration and valuation-challenge dismissals, then check whether the speaker still behaves according to 'Seizes status through ownership percentage and growth narrative control'. If not, keep revising before touching plot exposition.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "technical competence acknowledged publicly",
+    "emotional stability visible to investors"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "drama",
+    "thriller"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Humor here comes out as aggressive industry irony that intimidates competitors. It works only when the speaker can keep control of controlling cap table and narrative during fundraising crisis; once pressure rises into 'Stress collapses to ownership-threat displays and narrative-revision tantrums', the humor tightens or vanishes.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "low",
+    "hedging_rate": "low",
+    "metaphor_tendency": "high",
+    "verbosity": "high"
+  },
+  "interiority_markers": [
+    "runway-anxiety calculation",
+    "competitor-particle tracking",
+    "investor-manipulation rehearsal"
+  ],
+  "interruption_behavior": "valuation-challenge dismissals interruptions under pressure",
+  "intimacy_behavior": "Demands intimacy as proof of loyalty while offering none in return.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never",
+      "uncertain"
+    ],
+    "preferred_terms": [
+      "disrupt",
+      "scale",
+      "runway",
+      "burn",
+      "exit"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "DP-SPECULATIVE-TECHNICAL-V1 is the right register anchor because scenes in controlling cap table and narrative during fundraising crisis call for a lexicon that can carry terms like disrupt, scale, and runway without sounding imported from another family.",
+      "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "PREC-VOICE-CRITICAL-GLOBAL-V1 is the repair route because when this voice breaks, the failure shows up as stress collapses to ownership-threat displays and narrative-revision tantrums; that precedent already models how to diagnose the resulting drift in controlling cap table and narrative during fundraising crisis scenes.",
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "relation": "repair_route"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "DP-BUREAUCRATIC-CASEWORK-V1 provides supporting terminology for equity-structure and ownership documentation language that helps this founder voice maintain financial legitimacy.",
+      "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "relation": "supports_register"
+    }
+  ],
+  "metaphor_tendency": "high",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for volatile_dominance_seeker family. Added to expand downstream usability for startup and business scenarios requiring equity-narrative control distinct from gang or warlord contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-VOL-STARTUP-V1",
+  "repair_implication": {
+    "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under controlling cap table and narrative during fundraising crisis; it is most useful once generic family language has started erasing growth-metric declarations and pivot-declaration.",
+    "failure_if_ignored": "If this record is ignored, scenes set in controlling cap table and narrative during fundraising crisis stop feeling governed by the right speaker logic; growth-metric declarations and pivot-declaration fall away, the pressure move 'Stress collapses to ownership-threat displays and narrative-revision tantrums' thins out, and the line can be mistaken for the sibling variant built on gang-enforcement or warlord-territory.",
+    "repair_guidance": "Rebuild the passage around how this speaker handles pressure: valuation-challenge dismissals should narrow the line, 'Seizes status through ownership percentage and growth narrative control' should shape authority, and 'Demands intimacy as proof of loyalty while offering none in return' should keep the relationship dynamic clear."
+  },
+  "role_context": "controlling cap table and narrative during fundraising crisis",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence in this record works as a way to intimidate through calculated non-response. The pause should prepare growth-metric declarations or pivot-declaration, and under stress it needs to turn toward 'Stress collapses to ownership-threat displays and narrative-revision tantrums' rather than the sibling's gang-enforcement or warlord-territory pattern.",
+  "status_behavior": "Seizes status through ownership percentage and growth narrative control.",
+  "stress_shift": "Stress collapses to ownership-threat displays and narrative-revision tantrums.",
+  "support_strength": "high"
+}
