@@ -1,0 +1,166 @@
+{
+  "additionalProperties": false,
+  "description": "Immutable record of one AI operation that produced or modified manuscript text.\n\nEvery provenance block with an AI authorship type references exactly one\noperation receipt.  Receipts are retained at minimum for the lifetime of any\nchapter draft version that references them.",
+  "properties": {
+    "chapter_id": {
+      "description": "Target chapter.",
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "ISO 8601 completion timestamp (null until the receipt is terminal).",
+      "title": "Completed At"
+    },
+    "document_type": {
+      "const": "ai_operation_receipt",
+      "default": "ai_operation_receipt",
+      "title": "Document Type",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Error detail if operation failed.",
+      "title": "Error"
+    },
+    "initiated_at": {
+      "description": "ISO 8601 initiation timestamp.",
+      "title": "Initiated At",
+      "type": "string"
+    },
+    "initiating_writer": {
+      "description": "Surface or identity that initiated the operation.",
+      "title": "Initiating Writer",
+      "type": "string"
+    },
+    "model_name": {
+      "description": "AI model name or local engine identifier.",
+      "title": "Model Name",
+      "type": "string"
+    },
+    "model_provider": {
+      "description": "AI model provider identifier.",
+      "title": "Model Provider",
+      "type": "string"
+    },
+    "operation_family": {
+      "description": "AI operation family (ADR 0003).",
+      "enum": [
+        "chapter_composition",
+        "chapter_refresh",
+        "align_and_rewrite",
+        "insert_and_adapt",
+        "audit_and_diagnose",
+        "generate_next_options",
+        "planning_acceleration"
+      ],
+      "title": "Operation Family",
+      "type": "string"
+    },
+    "pack_references": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Pack IDs that contributed to the operation, keyed by pack family.",
+      "title": "Pack References",
+      "type": "object"
+    },
+    "prior_version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Chapter draft version replaced by this operation (populated for chapter_refresh family only).",
+      "title": "Prior Version Id"
+    },
+    "project_id": {
+      "description": "Project this receipt belongs to.",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "prompt_version_id": {
+      "description": "Prompt template version used.",
+      "title": "Prompt Version Id",
+      "type": "string"
+    },
+    "receipt_id": {
+      "description": "Stable receipt identifier.",
+      "title": "Receipt Id",
+      "type": "string"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Parent composition run ID (families 2 and 3 only).",
+      "title": "Run Id"
+    },
+    "status": {
+      "description": "Operation status (running or terminal).",
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "rejected_by_writer"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Resulting chapter draft version ID (populated on success).",
+      "title": "Version Id"
+    }
+  },
+  "required": [
+    "receipt_id",
+    "operation_family",
+    "project_id",
+    "chapter_id",
+    "initiating_writer",
+    "initiated_at",
+    "status",
+    "model_provider",
+    "model_name",
+    "prompt_version_id"
+  ],
+  "title": "ai_operation_receipt",
+  "type": "object",
+  "version": "v1.0"
+}

@@ -1,0 +1,154 @@
+{
+  "additionalProperties": false,
+  "description": "Durable parent record for one multi-chapter Flow Through refresh run.",
+  "properties": {
+    "completed_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "ISO 8601 completion timestamp (null until terminal).",
+      "title": "Completed At"
+    },
+    "document_type": {
+      "const": "batch_refresh_run",
+      "default": "batch_refresh_run",
+      "title": "Document Type",
+      "type": "string"
+    },
+    "failed_count": {
+      "description": "Number of targets that failed.",
+      "title": "Failed Count",
+      "type": "integer"
+    },
+    "failed_targets": {
+      "description": "Chapter IDs for failed targets.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Failed Targets",
+      "type": "array"
+    },
+    "initiated_at": {
+      "description": "ISO 8601 initiation timestamp.",
+      "title": "Initiated At",
+      "type": "string"
+    },
+    "operation_family": {
+      "const": "batch_chapter_refresh",
+      "default": "batch_chapter_refresh",
+      "description": "Parent operation family for multi-chapter refresh runs.",
+      "title": "Operation Family",
+      "type": "string"
+    },
+    "project_id": {
+      "description": "Project this batch run belongs to.",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "requested_chapter_ids": {
+      "description": "Requested target chapters in writer-selected order.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Requested Chapter Ids",
+      "type": "array"
+    },
+    "requested_packet_ids": {
+      "description": "Requested target packets in writer-selected order (when known).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Requested Packet Ids",
+      "type": "array"
+    },
+    "run_id": {
+      "description": "Stable batch refresh run identifier.",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Project-scoped composition snapshot for this batch run.",
+      "title": "Snapshot Id"
+    },
+    "status": {
+      "description": "Parent batch run lifecycle status.",
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "partially_succeeded",
+        "committed_pending_finalization"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "succeeded_count": {
+      "description": "Number of targets that succeeded.",
+      "title": "Succeeded Count",
+      "type": "integer"
+    },
+    "successful_targets": {
+      "description": "Chapter IDs for successful targets.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Successful Targets",
+      "type": "array"
+    },
+    "target_count": {
+      "description": "Total requested targets.",
+      "title": "Target Count",
+      "type": "integer"
+    },
+    "target_ids": {
+      "description": "Durable per-target record IDs in requested order.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Target Ids",
+      "type": "array"
+    },
+    "writing_studio_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Writing Studio entry path for the first successful target, when available.",
+      "title": "Writing Studio Path"
+    }
+  },
+  "required": [
+    "run_id",
+    "project_id",
+    "status",
+    "initiated_at",
+    "target_count",
+    "succeeded_count",
+    "failed_count"
+  ],
+  "title": "batch_refresh_run",
+  "type": "object",
+  "version": "v1.0"
+}

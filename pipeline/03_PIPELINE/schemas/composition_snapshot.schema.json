@@ -1,0 +1,141 @@
+{
+  "additionalProperties": false,
+  "description": "Immutable snapshot of upstream document versions captured at compose initiation.\n\nA snapshot is created automatically when a composition run is initiated from\nPlanning Studio.  It captures the Blueprint revision, planning-packet revision,\nworkflow mode, and pack references that were current at that moment.  Subsequent\nupstream changes do not modify existing snapshots; they make chapter drafts stale.",
+  "properties": {
+    "blueprint_revision_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Blueprint revision captured at snapshot time.",
+      "title": "Blueprint Revision Id"
+    },
+    "chapter_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Target chapter for chapter-scoped snapshots.",
+      "title": "Chapter Id"
+    },
+    "created_at": {
+      "description": "ISO 8601 creation timestamp.",
+      "title": "Created At",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "description": "Optional human-readable description.",
+      "title": "Description",
+      "type": "string"
+    },
+    "document_type": {
+      "const": "composition_snapshot",
+      "default": "composition_snapshot",
+      "title": "Document Type",
+      "type": "string"
+    },
+    "initiated_by": {
+      "description": "Surface that triggered the snapshot.",
+      "title": "Initiated By",
+      "type": "string"
+    },
+    "pack_references": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Pack IDs selected at snapshot time, keyed by pack family.",
+      "title": "Pack References",
+      "type": "object"
+    },
+    "planning_packet_revision_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Chapter packet revision captured at snapshot time.",
+      "title": "Planning Packet Revision Id"
+    },
+    "project_id": {
+      "description": "Project this snapshot belongs to.",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "description": "Stable snapshot identifier.",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "snapshot_scope": {
+      "default": "chapter",
+      "description": "Whether this snapshot captures one chapter or a project-scoped batch.",
+      "enum": [
+        "chapter",
+        "project"
+      ],
+      "title": "Snapshot Scope",
+      "type": "string"
+    },
+    "target_chapter_ids": {
+      "description": "Target chapters for project-scoped batch snapshots.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Target Chapter Ids",
+      "type": "array"
+    },
+    "target_packet_ids": {
+      "description": "Target packets for project-scoped batch snapshots.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Target Packet Ids",
+      "type": "array"
+    },
+    "upstream_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Flattened downstream-driving upstream version map captured at snapshot time. Used for durable stale-state classification.",
+      "title": "Upstream Versions",
+      "type": "object"
+    },
+    "workflow_mode": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Active workflow mode at snapshot time.",
+      "title": "Workflow Mode"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "project_id",
+    "created_at",
+    "initiated_by"
+  ],
+  "title": "composition_snapshot",
+  "type": "object",
+  "version": "v1.0"
+}

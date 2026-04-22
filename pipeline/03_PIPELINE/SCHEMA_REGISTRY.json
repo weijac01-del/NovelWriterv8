@@ -2,59 +2,31 @@
   "created": "2025-01-28",
   "entries": [
     {
-      "description": "seed_packet",
-      "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis.",
-      "name": "seed_packet",
-      "schema_path": "pipeline/03_PIPELINE/schemas/seed_packet.schema.json",
+      "description": "Immutable record of one AI operation that produced or modified manuscript text.\n\nEvery provenance block with an AI authorship type references exactly one\noperation receipt.  Receipts are retained at minimum for the lifetime of any\nchapter draft version that references them.",
+      "forward_compat_notes": "",
+      "name": "ai_operation_receipt",
+      "schema_path": "pipeline/03_PIPELINE/schemas/ai_operation_receipt.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "concept_packet",
-      "forward_compat_notes": "Scoring fields may be appended as the assessment module matures.",
-      "name": "concept_packet",
-      "schema_path": "pipeline/03_PIPELINE/schemas/concept_packet.schema.json",
+      "description": "Durable parent record for one multi-chapter Flow Through refresh run.",
+      "forward_compat_notes": "",
+      "name": "batch_refresh_run",
+      "schema_path": "pipeline/03_PIPELINE/schemas/batch_refresh_run.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "research_packet",
-      "forward_compat_notes": "Topic signal scores can be linked here as sources expand.",
-      "name": "research_packet",
-      "schema_path": "pipeline/03_PIPELINE/schemas/research_packet.schema.json",
+      "description": "Durable per-target truth for one chapter inside a batch refresh parent run.",
+      "forward_compat_notes": "",
+      "name": "batch_refresh_target",
+      "schema_path": "pipeline/03_PIPELINE/schemas/batch_refresh_target.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "feedback_packet",
-      "forward_compat_notes": "Structured sentiment metrics may be added.",
-      "name": "feedback_packet",
-      "schema_path": "pipeline/03_PIPELINE/schemas/feedback_packet.schema.json",
-      "version": "v1.0"
-    },
-    {
-      "description": "Novel Blueprint \u2014 the aggregate-shell governing document.\n\nThe Blueprint is the governing root of the novel project. Substantive content\n(market positioning, story structure, characters, world/setting, chapter\noutline, revision plan) is progressively migrated to first-class child\ndocuments.  This shell retains lightweight ``child_document_summaries``\nreferences and governance/control metadata.\n\nBackward-compatible transition rules:\n- Inline substantive fields (``commercial_positioning``, ``story_architecture``,\n  ``characters``, etc.) are **Optional** \u2014 they remain populated in legacy\n  Blueprints and are set to ``None`` once authority transfers to a child\n  document.\n- ``child_document_summaries`` lists the governed child documents that now\n  hold authoritative content.\n- ``linked_documents`` and ``dependencies`` carry typed edges to child\n  documents with freshness and reconcile state.\n- Current engines may read inline fields when present; new engines should\n  prefer child documents when ``child_document_summaries`` is populated.\n\nExtension seams for future schema / knowledge-bank work:\n- ``runtime_controls`` can later reference knowledge-bank-backed resource packs.\n- ``style_controls`` can later reference knowledge-bank style libraries.\n- ``linked_documents`` can carry new child types as the schema expands.\n- ``dependencies`` can carry new relation types as needed.\n- New optional fields can be added for future resource-bank references\n  without breaking current engines (use ``None`` defaults).",
-      "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
-      "name": "novel_spec",
-      "schema_path": "pipeline/03_PIPELINE/schemas/novel_spec.schema.json",
-      "version": "v1.0"
-    },
-    {
-      "description": "continuity_ledger",
-      "forward_compat_notes": "Entity relationship graphs may be added later.",
-      "name": "continuity_ledger",
-      "schema_path": "pipeline/03_PIPELINE/schemas/continuity_ledger.schema.json",
-      "version": "v1.0"
-    },
-    {
-      "description": "style_palette",
-      "forward_compat_notes": "Palette mappings to genre bands may be added.",
-      "name": "style_palette",
-      "schema_path": "pipeline/03_PIPELINE/schemas/style_palette.schema.json",
-      "version": "v1.0"
-    },
-    {
-      "description": "qa_results",
-      "forward_compat_notes": "Automated metrics can extend check payloads.",
-      "name": "qa_results",
-      "schema_path": "pipeline/03_PIPELINE/schemas/qa_results.schema.json",
+      "description": "Draft manuscript document for a single chapter.",
+      "forward_compat_notes": "",
+      "name": "chapter_draft",
+      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_draft.schema.json",
       "version": "v1.0"
     },
     {
@@ -65,17 +37,52 @@
       "version": "v1.0"
     },
     {
-      "description": "Complete planning document derived from a governing Blueprint.",
-      "forward_compat_notes": "",
-      "name": "planning_artifact",
-      "schema_path": "pipeline/03_PIPELINE/schemas/planning_artifact.schema.json",
+      "description": "Chapter-outline child document extracted from the Blueprint.",
+      "forward_compat_notes": "Per-chapter beat assignments may be added.",
+      "name": "chapter_outline_document",
+      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_outline_document.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "Draft manuscript document for a single chapter.",
+      "description": "Governed chapter-level production artifact for the Archive Siege flagship path.",
       "forward_compat_notes": "",
-      "name": "chapter_draft",
-      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_draft.schema.json",
+      "name": "chapter_packet",
+      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Character child document extracted from the Blueprint.",
+      "forward_compat_notes": "Character-arc tracking fields may be added.",
+      "name": "character_document",
+      "schema_path": "pipeline/03_PIPELINE/schemas/character_document.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Record of one composition run invocation (operation family 2: Chapter Composition).\n\nA composition run is initiated by the writer through the Planning Studio compose\naction.  Every run has a snapshot, an operation receipt, and \u2014 on success \u2014 a\nresulting chapter draft version.  Runs are immutable once terminated.\n\nLifecycle states: queued \u2192 running \u2192 succeeded | failed | cancelled.\nThe serial (first-pass) backbone immediately transitions to a terminal state\n(succeeded or failed) without persisting intermediate queued/running states.",
+      "forward_compat_notes": "",
+      "name": "composition_run",
+      "schema_path": "pipeline/03_PIPELINE/schemas/composition_run.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Immutable snapshot of upstream document versions captured at compose initiation.\n\nA snapshot is created automatically when a composition run is initiated from\nPlanning Studio.  It captures the Blueprint revision, planning-packet revision,\nworkflow mode, and pack references that were current at that moment.  Subsequent\nupstream changes do not modify existing snapshots; they make chapter drafts stale.",
+      "forward_compat_notes": "",
+      "name": "composition_snapshot",
+      "schema_path": "pipeline/03_PIPELINE/schemas/composition_snapshot.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "concept_packet",
+      "forward_compat_notes": "Scoring fields may be appended as the assessment module matures.",
+      "name": "concept_packet",
+      "schema_path": "pipeline/03_PIPELINE/schemas/concept_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "continuity_ledger",
+      "forward_compat_notes": "Entity relationship graphs may be added later.",
+      "name": "continuity_ledger",
+      "schema_path": "pipeline/03_PIPELINE/schemas/continuity_ledger.schema.json",
       "version": "v1.0"
     },
     {
@@ -93,24 +100,17 @@
       "version": "v1.0"
     },
     {
-      "description": "Complete record of a multi-pass revision cycle.",
-      "forward_compat_notes": "May add per-chapter revision granularity.",
-      "name": "revision_log",
-      "schema_path": "pipeline/03_PIPELINE/schemas/revision_log.schema.json",
+      "description": "feedback_packet",
+      "forward_compat_notes": "Structured sentiment metrics may be added.",
+      "name": "feedback_packet",
+      "schema_path": "pipeline/03_PIPELINE/schemas/feedback_packet.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "Governed chapter-level production artifact for the Archive Siege flagship path.",
+      "description": "Immutable record associating a range of manuscript text with authorship and origin.\n\nProvenance blocks are the foundation of manuscript honesty: they allow the system\nto distinguish human-authored prose from AI-generated prose within the same chapter\ndraft, to enable Flow Through stale detection, and to support compare-and-revert.\n\nFirst-pass granularity is chapter-level for full AI composition runs.\nBlock-level and span-level granularity are supported by the data model for future use.",
       "forward_compat_notes": "",
-      "name": "chapter_packet",
-      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_packet.schema.json",
-      "version": "v1.0"
-    },
-    {
-      "description": "Archive Siege-scoped change request required for locked-spec edits.",
-      "forward_compat_notes": "",
-      "name": "spec_change_request",
-      "schema_path": "pipeline/03_PIPELINE/schemas/spec_change_request.schema.json",
+      "name": "manuscript_provenance_block",
+      "schema_path": "pipeline/03_PIPELINE/schemas/manuscript_provenance_block.schema.json",
       "version": "v1.0"
     },
     {
@@ -121,31 +121,45 @@
       "version": "v1.0"
     },
     {
-      "description": "Story-structure child document extracted from the Blueprint.",
-      "forward_compat_notes": "Additional beat-level detail fields may be added.",
-      "name": "story_structure",
-      "schema_path": "pipeline/03_PIPELINE/schemas/story_structure.schema.json",
+      "description": "Novel Blueprint \u2014 the aggregate-shell governing document.\n\nThe Blueprint is the governing root of the novel project. Substantive content\n(market positioning, story structure, characters, world/setting, chapter\noutline, revision plan) is progressively migrated to first-class child\ndocuments.  This shell retains lightweight ``child_document_summaries``\nreferences and governance/control metadata.\n\nBackward-compatible transition rules:\n- Inline substantive fields (``commercial_positioning``, ``story_architecture``,\n  ``characters``, etc.) are **Optional** \u2014 they remain populated in legacy\n  Blueprints and are set to ``None`` once authority transfers to a child\n  document.\n- ``child_document_summaries`` lists the governed child documents that now\n  hold authoritative content.\n- ``linked_documents`` and ``dependencies`` carry typed edges to child\n  documents with freshness and reconcile state.\n- Current engines may read inline fields when present; new engines should\n  prefer child documents when ``child_document_summaries`` is populated.\n\nExtension seams for future schema / knowledge-bank work:\n- ``runtime_controls`` can later reference knowledge-bank-backed resource packs.\n- ``style_controls`` can later reference knowledge-bank style libraries.\n- ``linked_documents`` can carry new child types as the schema expands.\n- ``dependencies`` can carry new relation types as needed.\n- New optional fields can be added for future resource-bank references\n  without breaking current engines (use ``None`` defaults).",
+      "forward_compat_notes": "Additional submodels may be introduced for deeper planning.",
+      "name": "novel_spec",
+      "schema_path": "pipeline/03_PIPELINE/schemas/novel_spec.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "Character child document extracted from the Blueprint.",
-      "forward_compat_notes": "Character-arc tracking fields may be added.",
-      "name": "character_document",
-      "schema_path": "pipeline/03_PIPELINE/schemas/character_document.schema.json",
+      "description": "Complete planning document derived from a governing Blueprint.",
+      "forward_compat_notes": "",
+      "name": "planning_artifact",
+      "schema_path": "pipeline/03_PIPELINE/schemas/planning_artifact.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "World-and-setting child document extracted from the Blueprint.",
-      "forward_compat_notes": "Map and timeline fields may be added.",
-      "name": "world_setting",
-      "schema_path": "pipeline/03_PIPELINE/schemas/world_setting.schema.json",
+      "description": "qa_results",
+      "forward_compat_notes": "Automated metrics can extend check payloads.",
+      "name": "qa_results",
+      "schema_path": "pipeline/03_PIPELINE/schemas/qa_results.schema.json",
       "version": "v1.0"
     },
     {
-      "description": "Chapter-outline child document extracted from the Blueprint.",
-      "forward_compat_notes": "Per-chapter beat assignments may be added.",
-      "name": "chapter_outline_document",
-      "schema_path": "pipeline/03_PIPELINE/schemas/chapter_outline_document.schema.json",
+      "description": "research_packet",
+      "forward_compat_notes": "Topic signal scores can be linked here as sources expand.",
+      "name": "research_packet",
+      "schema_path": "pipeline/03_PIPELINE/schemas/research_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Complete record of a multi-pass revision cycle.",
+      "forward_compat_notes": "May add per-chapter revision granularity.",
+      "name": "revision_log",
+      "schema_path": "pipeline/03_PIPELINE/schemas/revision_log.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Governed revision-pass execution document per ADR_0002 \u00a79.",
+      "forward_compat_notes": "",
+      "name": "revision_pass_brief",
+      "schema_path": "pipeline/03_PIPELINE/schemas/revision_pass_brief.schema.json",
       "version": "v1.0"
     },
     {
@@ -156,16 +170,44 @@
       "version": "v1.0"
     },
     {
-      "description": "Governed revision-pass execution document per ADR_0002 §9.",
+      "description": "seed_packet",
+      "forward_compat_notes": "Additional extraction fields may be added for richer seed analysis.",
+      "name": "seed_packet",
+      "schema_path": "pipeline/03_PIPELINE/schemas/seed_packet.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Archive Siege-scoped change request required for locked-spec edits.",
       "forward_compat_notes": "",
-      "name": "revision_pass_brief",
-      "schema_path": "pipeline/03_PIPELINE/schemas/revision_pass_brief.schema.json",
+      "name": "spec_change_request",
+      "schema_path": "pipeline/03_PIPELINE/schemas/spec_change_request.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "Story-structure child document extracted from the Blueprint.",
+      "forward_compat_notes": "Additional beat-level detail fields may be added.",
+      "name": "story_structure",
+      "schema_path": "pipeline/03_PIPELINE/schemas/story_structure.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "style_palette",
+      "forward_compat_notes": "Palette mappings to genre bands may be added.",
+      "name": "style_palette",
+      "schema_path": "pipeline/03_PIPELINE/schemas/style_palette.schema.json",
+      "version": "v1.0"
+    },
+    {
+      "description": "World-and-setting child document extracted from the Blueprint.",
+      "forward_compat_notes": "Map and timeline fields may be added.",
+      "name": "world_setting",
+      "schema_path": "pipeline/03_PIPELINE/schemas/world_setting.schema.json",
       "version": "v1.0"
     }
   ],
   "id": "REG-SCHEMA",
   "status": "active",
   "type": "schema_registry",
-  "updated": "2026-03-31",
+  "updated": "2026-04-22",
   "version": "v1.0"
 }

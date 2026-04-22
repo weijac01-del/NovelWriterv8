@@ -149,7 +149,7 @@ export function EditorPage() {
 
   const editorProfileQuery = useQuery({
     queryKey: ['artifact-editor-profile', artifactId],
-    queryFn: () => getArtifactEditorProfile(artifactId!),
+    queryFn: async () => (await getArtifactEditorProfile(artifactId!)) ?? null,
     enabled: !!artifactId,
   });
 

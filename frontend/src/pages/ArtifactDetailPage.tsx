@@ -116,7 +116,13 @@ export function ArtifactDetailPage() {
   const shouldRequestEditorProfile = supportsEditorProfileRequest(artifactId, artifactType);
   const editorProfileQuery = useQuery<ArtifactEditorProfile>({
     queryKey: ['artifact-detail-editor-profile', artifactId],
-    queryFn: () => getArtifactEditorProfile(artifactId!),
+    queryFn: async () => {
+      const profile = await getArtifactEditorProfile(artifactId!);
+      if (profile == null) {
+        throw new Error('Editor profile unavailable');
+      }
+      return profile;
+    },
     enabled: !!artifactId && shouldRequestEditorProfile,
   });
 

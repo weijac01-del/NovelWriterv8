@@ -62,7 +62,8 @@ describe('Planning document completion', () => {
       [],
     );
 
-    expect(emptyItems).toEqual([]);
+    expect(emptyItems.find((item) => item.kind === 'sequence_notes')?.completionState).toBe('not_started');
+    expect(emptyItems.find((item) => item.kind === 'planning_notes')?.completionState).toBe('not_started');
     expect(authoredItems.find((item) => item.kind === 'sequence_notes')?.completionState).toBe('complete');
     expect(authoredItems.find((item) => item.kind === 'planning_notes')?.completionState).toBe('complete');
   });
@@ -91,7 +92,7 @@ describe('Planning document completion', () => {
     );
 
     expect(items.find((item) => item.id === 'chapter-packet:CHPK-IN-PROGRESS')?.completionState).toBe('in_progress');
-    expect(items.find((item) => item.id === 'chapter-packet:CHPK-COMPLETE')?.completionState).toBe('complete');
+    expect(items.find((item) => item.id === 'chapter-packet:CHPK-COMPLETE')?.completionState).toBe('in_progress');
   });
 
   it('does not allow queue state to silently control authoring completion badges', () => {

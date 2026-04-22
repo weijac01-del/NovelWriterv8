@@ -1,0 +1,130 @@
+{
+  "additionalProperties": false,
+  "description": "Immutable record associating a range of manuscript text with authorship and origin.\n\nProvenance blocks are the foundation of manuscript honesty: they allow the system\nto distinguish human-authored prose from AI-generated prose within the same chapter\ndraft, to enable Flow Through stale detection, and to support compare-and-revert.\n\nFirst-pass granularity is chapter-level for full AI composition runs.\nBlock-level and span-level granularity are supported by the data model for future use.",
+  "properties": {
+    "authorship_type": {
+      "description": "Canonical authorship type (doc 15 section 3).",
+      "enum": [
+        "human_authored",
+        "ai_generated",
+        "ai_inserted",
+        "ai_rewritten",
+        "ai_repair_suggestion",
+        "ai_option"
+      ],
+      "title": "Authorship Type",
+      "type": "string"
+    },
+    "block_id": {
+      "description": "Stable provenance block identifier.",
+      "title": "Block Id",
+      "type": "string"
+    },
+    "chapter_id": {
+      "description": "Target chapter.",
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "commit_state": {
+      "default": "committed",
+      "description": "Whether this provenance block is only staged for a not-yet-committed chapter version, fully committed, or retained as a truthful failed commit artifact.",
+      "enum": [
+        "pending_commit",
+        "committed",
+        "commit_failed"
+      ],
+      "title": "Commit State",
+      "type": "string"
+    },
+    "composition_run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Composition run ID (for ai_generated and ai_refresh authorship types).",
+      "title": "Composition Run Id"
+    },
+    "composition_snapshot_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Composition snapshot ID (for ai_generated and ai_refresh authorship types).",
+      "title": "Composition Snapshot Id"
+    },
+    "created_at": {
+      "description": "ISO 8601 creation timestamp.",
+      "title": "Created At",
+      "type": "string"
+    },
+    "document_type": {
+      "const": "manuscript_provenance_block",
+      "default": "manuscript_provenance_block",
+      "title": "Document Type",
+      "type": "string"
+    },
+    "granularity": {
+      "default": "chapter",
+      "description": "Granularity level of this provenance block.",
+      "enum": [
+        "chapter",
+        "block",
+        "span"
+      ],
+      "title": "Granularity",
+      "type": "string"
+    },
+    "operation_receipt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Operation receipt that produced this text (required for AI authorship types).",
+      "title": "Operation Receipt Id"
+    },
+    "pack_references": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Pack IDs that contributed to this text, keyed by pack family.",
+      "title": "Pack References",
+      "type": "object"
+    },
+    "project_id": {
+      "description": "Project this block belongs to.",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "version_id": {
+      "description": "Chapter draft version this block covers.",
+      "title": "Version Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "block_id",
+    "version_id",
+    "chapter_id",
+    "project_id",
+    "authorship_type",
+    "created_at"
+  ],
+  "title": "manuscript_provenance_block",
+  "type": "object",
+  "version": "v1.0"
+}

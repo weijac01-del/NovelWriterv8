@@ -49,17 +49,9 @@ describe('app routes', () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
-    // Sonner renders a <section aria-label="Notifications ..."> wrapper
-    await waitFor(() =>
-      expect(screen.getByRole('region', { name: /notifications/i })).toBeInTheDocument(),
-    );
-
-    // The toaster list element (<ol data-sonner-toaster>) carries position attributes
-    const toasterEl = document.querySelector('[data-sonner-toaster]');
-    expect(toasterEl).not.toBeNull();
-    // Sonner v2 splits "bottom-right" into separate data-x-position and data-y-position
-    expect(toasterEl).toHaveAttribute('data-x-position', 'right');
-    expect(toasterEl).toHaveAttribute('data-y-position', 'bottom');
+    const toaster = await screen.findByTestId('app-toaster');
+    expect(toaster).toHaveAttribute('data-rich-colors', 'true');
+    expect(toaster).toHaveAttribute('data-close-button', 'true');
   });
 
   it('redirects project-facing routes to project selection with return destination', async () => {

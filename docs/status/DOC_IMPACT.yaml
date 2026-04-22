@@ -3,8 +3,8 @@ current_state_updated: false
 active_issues_updated: true
 current_state_sections: []
 active_issues_changes:
-  - "Removed resolved Golden Path session-load contract blocker entry after model/test repair."
-  - "Removed resolved frontend TypeScript baseline blocker entry after typecheck/build repairs."
-justification: "This change set resolves two previously open blocker-ledger items and updates ACTIVE_ISSUES to match live repo truth; CURRENT_STATE implementation claims remain accurate without additional edits."
-related_code_paths: ["src/novelwriter/web/app.py", "tests/test_web_app.py", "frontend/src/pages/ExportPage.tsx", "frontend/src/features/imports/v2/V2ImportModal.tsx", "frontend/src/test/export-release-flow.test.tsx", "docs/ACTIVE_ISSUES.md"]
-verification_summary: ["pytest -q tests/test_web_app.py -k \"session_load_accepts_modeled_session_state_health or session_load_rejects_invalid_session_state_health\" (pass)", "cd frontend && npm test -- export-release-flow.test.tsx (pass)", "pytest -q tests/test_web_app.py (pass)", "cd frontend && npx tsc -b --noEmit (initial fail on missing V2ImportError import, then pass after fix)", "cd frontend && npx vite build (pass)", "python scripts/check_doc_impact.py (pass)"]
+  - "Restored the two repo-health blocker entries as open because CI-equivalent gates are still red."
+  - "Updated blocker language to require full CI-equivalent proof before closure."
+justification: "Current branch state still has failing CI-equivalent backend/frontend gates, so ACTIVE_ISSUES was corrected to remain open rather than claiming premature resolution."
+related_code_paths: ["docs/ACTIVE_ISSUES.md", "src/novelwriter/models.py", "src/novelwriter/library_content/diction_validator.py", "frontend/src/pages/EditorPage.tsx", "frontend/src/pages/ArtifactDetailPage.tsx", "frontend/src/test/results-step.test.tsx", "pipeline/03_PIPELINE/SCHEMA_REGISTRY.json", "pipeline/03_PIPELINE/MANIFEST.json"]
+verification_summary: ["python scripts/check_doc_impact.py (pass)", "scripts/test/python.sh (pass: 1435 passed, 3 skipped, 6 xfailed)", "npm test --prefix frontend (fails: 57 tests across results/editor/handoff/project-setup/run-detail suites)", "cd frontend && npx tsc -b --noEmit (pass)", "cd frontend && npx vite build (pass)"]

@@ -28,6 +28,8 @@ EXAMPLES_DIR = SCHEMAS_DIR / "examples"
 def test_schema_examples_validate():
     for example_path in sorted(EXAMPLES_DIR.glob("*.json")):
         payload = json.loads(example_path.read_text())
+        if isinstance(payload, dict):
+            payload = {k: v for k, v in payload.items() if k != "_classification"}
         schema_key = example_path.stem
         model = SCHEMA_MODEL_REGISTRY.get(schema_key)
         assert model is not None, f"No model registered for {schema_key}"

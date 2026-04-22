@@ -1,0 +1,21 @@
+{
+  "document_type": "ai_operation_receipt",
+  "receipt_id": "AIOP-001",
+  "operation_family": "chapter_composition",
+  "run_id": "CRUN-001",
+  "project_id": "PROJ-001",
+  "chapter_id": "CH-001",
+  "version_id": "CDV-001",
+  "initiating_writer": "planning_studio",
+  "initiated_at": "2026-04-22T00:00:00Z",
+  "completed_at": "2026-04-22T00:05:00Z",
+  "status": "succeeded",
+  "model_provider": "openai",
+  "model_name": "gpt-4.1",
+  "prompt_version_id": "PROMPT-001",
+  "pack_references": {
+    "scene_lexicon_pack": "SCNPK-001"
+  },
+  "error": null,
+  "prior_version_id": null
+}

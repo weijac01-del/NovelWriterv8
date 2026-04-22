@@ -285,8 +285,8 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Your guided draft is ready/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/continue in the writer surfaces or export when you/i).length).toBeGreaterThan(0);
+    expect(await screen.findByText(/Guided setup complete/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/continue in the owner surfaces/i).length).toBeGreaterThan(0);
   });
 
   it('shows manuscript presence from export files when no artifact IDs match', async () => {
@@ -804,7 +804,7 @@ describe('results step', () => {
       />,
     );
 
-    expect(await screen.findByText(/Your guided draft is ready/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Guided setup complete/i)).toBeInTheDocument();
     expect(screen.queryByText(/^Chapter Drafts$/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Manuscript Output/i)).toBeInTheDocument();
   });

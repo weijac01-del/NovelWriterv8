@@ -1,0 +1,16 @@
+{
+  "document_type": "batch_refresh_target",
+  "target_id": "BRTGT-001",
+  "run_id": "BRRUN-001",
+  "project_id": "PROJ-001",
+  "requested_order_index": 0,
+  "chapter_id": "CH-001",
+  "packet_id": "CHPK-001",
+  "status": "succeeded",
+  "version_id": "CDV-002",
+  "operation_receipt_id": "AIOP-002",
+  "prior_version_id": "CDV-001",
+  "compare_version_id": "CDV-001",
+  "writing_studio_path": "/workstation?chapter_id=CH-001&compare_to=CDV-001",
+  "error": null
+}

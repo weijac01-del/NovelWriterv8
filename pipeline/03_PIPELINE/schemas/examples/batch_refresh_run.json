@@ -1,0 +1,32 @@
+{
+  "document_type": "batch_refresh_run",
+  "run_id": "BRRUN-001",
+  "snapshot_id": "BGSNAP-001",
+  "project_id": "PROJ-001",
+  "operation_family": "batch_chapter_refresh",
+  "status": "partially_succeeded",
+  "initiated_at": "2026-04-22T00:00:00Z",
+  "completed_at": "2026-04-22T00:10:00Z",
+  "requested_chapter_ids": [
+    "CH-001",
+    "CH-002"
+  ],
+  "requested_packet_ids": [
+    "CHPK-001",
+    "CHPK-002"
+  ],
+  "target_ids": [
+    "BRTGT-001",
+    "BRTGT-002"
+  ],
+  "target_count": 2,
+  "succeeded_count": 1,
+  "failed_count": 1,
+  "successful_targets": [
+    "CH-001"
+  ],
+  "failed_targets": [
+    "CH-002"
+  ],
+  "writing_studio_path": "/workstation?chapter_id=CH-001&batch_refresh_run_id=BRRUN-001"
+}

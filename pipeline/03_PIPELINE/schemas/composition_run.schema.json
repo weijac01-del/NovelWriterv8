@@ -1,0 +1,141 @@
+{
+  "additionalProperties": false,
+  "description": "Record of one composition run invocation (operation family 2: Chapter Composition).\n\nA composition run is initiated by the writer through the Planning Studio compose\naction.  Every run has a snapshot, an operation receipt, and \u2014 on success \u2014 a\nresulting chapter draft version.  Runs are immutable once terminated.\n\nLifecycle states: queued \u2192 running \u2192 succeeded | failed | cancelled.\nThe serial (first-pass) backbone immediately transitions to a terminal state\n(succeeded or failed) without persisting intermediate queued/running states.",
+  "properties": {
+    "chapter_id": {
+      "description": "Target chapter for this run.",
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "ISO 8601 completion timestamp (null until terminal).",
+      "title": "Completed At"
+    },
+    "document_type": {
+      "const": "composition_run",
+      "default": "composition_run",
+      "title": "Document Type",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Error detail if run failed.",
+      "title": "Error"
+    },
+    "initiated_at": {
+      "description": "ISO 8601 initiation timestamp.",
+      "title": "Initiated At",
+      "type": "string"
+    },
+    "operation_family": {
+      "default": "chapter_composition",
+      "description": "AI operation family (ADR 0003 families 2 and 3).",
+      "enum": [
+        "chapter_composition",
+        "chapter_refresh"
+      ],
+      "title": "Operation Family",
+      "type": "string"
+    },
+    "operation_receipt_id": {
+      "description": "Associated operation receipt identifier.",
+      "title": "Operation Receipt Id",
+      "type": "string"
+    },
+    "packet_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Chapter packet identifier (compatibility mirror).",
+      "title": "Packet Id"
+    },
+    "project_id": {
+      "description": "Project this run belongs to.",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "run_id": {
+      "description": "Stable run identifier.",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "description": "Composition snapshot this run was executed against.",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "status": {
+      "description": "Run lifecycle status.",
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Resulting chapter draft version ID (populated on success). This is the canonical stable identifier used by Writing Studio.",
+      "title": "Version Id"
+    },
+    "writing_studio_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Deep-link path into Writing Studio for the composed chapter version. Populated on success.",
+      "title": "Writing Studio Path"
+    }
+  },
+  "required": [
+    "run_id",
+    "snapshot_id",
+    "project_id",
+    "chapter_id",
+    "status",
+    "operation_receipt_id",
+    "initiated_at"
+  ],
+  "title": "composition_run",
+  "type": "object",
+  "version": "v1.0"
+}

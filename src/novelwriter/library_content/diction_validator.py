@@ -315,7 +315,7 @@ def validate_diction_pack(
     guidance_counter: Counter[str] = Counter()
     for record in records:
         for use in record.downstream_uses:
-            guidance_counter[_norm_text(use.guidance, record)] += 1
+            guidance_counter[_norm_text(use.guidance)] += 1
     for guidance, count in guidance_counter.items():
         if len(guidance.split()) >= _DOWNSTREAM_GUIDANCE_MIN_WORDS and count >= _DOWNSTREAM_GUIDANCE_MAX_REUSE:
             failures.append(f"Downstream-use guidance scaffold repeated {count} times: {guidance!r}.")
@@ -324,9 +324,9 @@ def validate_diction_pack(
     repair_signatures = [
         (
             record.record_id,
-            _norm_text(record.repair_implication.downstream_use, record),
-            _norm_text(record.repair_implication.failure_if_ignored, record),
-            _norm_text(record.repair_implication.repair_guidance, record),
+            _norm_text(record.repair_implication.downstream_use),
+            _norm_text(record.repair_implication.failure_if_ignored),
+            _norm_text(record.repair_implication.repair_guidance),
         )
         for record in records
     ]

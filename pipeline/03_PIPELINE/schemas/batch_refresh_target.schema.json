@@ -1,0 +1,152 @@
+{
+  "additionalProperties": false,
+  "description": "Durable per-target truth for one chapter inside a batch refresh parent run.",
+  "properties": {
+    "chapter_id": {
+      "description": "Target chapter identifier.",
+      "title": "Chapter Id",
+      "type": "string"
+    },
+    "compare_version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Version ID to use as compare baseline for review.",
+      "title": "Compare Version Id"
+    },
+    "document_type": {
+      "const": "batch_refresh_target",
+      "default": "batch_refresh_target",
+      "title": "Document Type",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Error detail for failed targets.",
+      "title": "Error"
+    },
+    "operation_receipt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Durable operation receipt ID for successful targets.",
+      "title": "Operation Receipt Id"
+    },
+    "packet_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Target packet identifier.",
+      "title": "Packet Id"
+    },
+    "prior_version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Version ID replaced by refresh, when known.",
+      "title": "Prior Version Id"
+    },
+    "project_id": {
+      "description": "Project this target belongs to.",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "requested_order_index": {
+      "description": "Zero-based position of this target in the requested target order.",
+      "title": "Requested Order Index",
+      "type": "integer"
+    },
+    "run_id": {
+      "description": "Parent batch refresh run identifier.",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "status": {
+      "description": "Per-target run status.",
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "committed_pending_finalization"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "target_id": {
+      "description": "Stable batch-refresh target identifier.",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Committed chapter version ID for successful targets.",
+      "title": "Version Id"
+    },
+    "writing_studio_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Writing Studio deep-link for this target, when available.",
+      "title": "Writing Studio Path"
+    }
+  },
+  "required": [
+    "target_id",
+    "run_id",
+    "project_id",
+    "requested_order_index",
+    "chapter_id",
+    "status"
+  ],
+  "title": "batch_refresh_target",
+  "type": "object",
+  "version": "v1.0"
+}
