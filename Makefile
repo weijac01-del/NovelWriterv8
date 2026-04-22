@@ -2,7 +2,7 @@ PYTHON ?= python
 PIP ?= $(PYTHON) -m pip
 NPM ?= npm
 
-.PHONY: install install-backend install-frontend backend frontend dev test test-frontend smoke lint clean
+.PHONY: install install-backend install-frontend backend frontend dev test test-frontend test-guardrails smoke lint clean
 
 # ---- Windows note ----
 # This Makefile requires a Unix-like shell (bash/zsh/Git Bash).
@@ -36,6 +36,9 @@ test:
 
 test-frontend:
 	cd frontend && $(NPM) test
+
+test-guardrails:
+	pytest tests/guardrails -q
 
 smoke:
 	novelwriter smoke

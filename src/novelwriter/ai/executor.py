@@ -67,7 +67,7 @@ class AIExecutor:
         provider_registry: AIProviderRegistry | None = None,
         prompt_registry: PromptRegistry | None = None,
     ) -> None:
-        self._config = config or AILayerConfig()
+        self._config = config or AILayerConfig(mode=AIMode.mock)
         self._records: list[InferenceRecord] = []
         if provider_registry is not None:
             self._providers = provider_registry

@@ -372,6 +372,7 @@ class PreparedConceptRun(BaseModel):
     concept_candidates: list[ConceptCandidate]
     auto_selected_concept_id: str | None = None
     seed_fidelity_trace: dict[str, Any] = Field(default_factory=dict)
+    project_id: str | None = None
 
 
 class PreparedSpecRun(BaseModel):
@@ -2164,6 +2165,7 @@ class GoldenPathRunner:
         user_input: GoldenPathInput,
         *,
         run_id: str | None = None,
+        project_id: str | None = None,
     ) -> PreparedConceptRun:
         """Run the pipeline through concept evaluation and pause for human choice."""
         run_id = run_id or _make_id("RUN")
@@ -2232,6 +2234,7 @@ class GoldenPathRunner:
             concept_candidates=ranked,
             auto_selected_concept_id=selected.concept.metadata.id,
             seed_fidelity_trace=seed_fidelity_trace,
+            project_id=project_id,
         )
 
     # ------------------------------------------------------------------
@@ -2623,6 +2626,8 @@ class GoldenPathRunner:
         self,
         prepared: PreparedConceptRun,
         selected_concept_id: str,
+        *,
+        project_id: str | None = None,
     ) -> GoldenPathResult:
         """Continue a prepared run after the user greenlights a concept."""
         run_id = prepared.run_id
@@ -2891,8 +2896,9 @@ class GoldenPathRunner:
                 )
 
             # ---- Stage 13: Export ----
-            if self.output_dir is not None:
-                _enforce_export_governance(None)
+            resolved_project_id = project_id or prepared.project_id
+            if self.output_dir is not None and resolved_project_id:
+                _enforce_export_governance(resolved_project_id)
             bundler = ExportBundler()
             export = bundler.export(
                 user_input,

@@ -727,6 +727,16 @@ class TestGoldenPathEndToEnd:
         assert result.draft is not None
         assert result.draft.total_word_count > 500
 
+    def test_full_golden_path_with_output_dir_without_project_id_succeeds(
+        self, demo_input: GoldenPathInput, tmp_path: Path
+    ):
+        """One-shot run with output_dir should export without requiring project identity."""
+        runner = GoldenPathRunner(output_dir=tmp_path)
+        result = runner.run(demo_input)
+        assert result.success, f"Golden Path failed: {result.error}"
+        assert result.export is not None
+        assert result.export.files_written
+
     def test_golden_path_result_is_inspectable(self, demo_input: GoldenPathInput):
         """Verify the result can be serialized and inspected."""
         runner = GoldenPathRunner()
@@ -788,6 +798,32 @@ class TestBuildSpec:
         assert "input_normalization" in stage_names
         assert "concept_generation" in stage_names
         assert "concept_evaluation" in stage_names
+
+    def test_complete_from_greenlight_uses_project_id_when_available(
+        self, demo_input: GoldenPathInput, tmp_path: Path, monkeypatch
+    ):
+        from novelwriter import golden_path as gp
+
+        observed_project_ids: list[str | None] = []
+        original_gate = gp._enforce_export_governance
+
+        def _capture(project_id: str | None) -> None:
+            observed_project_ids.append(project_id)
+            if project_id:
+                return
+            original_gate(project_id)
+
+        monkeypatch.setattr(gp, "_enforce_export_governance", _capture)
+
+        runner = GoldenPathRunner(output_dir=tmp_path)
+        prepared = runner.prepare_concepts(demo_input, project_id="PROJ-GREENLIGHT-001")
+        concept_id = prepared.auto_selected_concept_id
+        assert concept_id is not None
+
+        result = runner.complete_from_greenlight(prepared, concept_id)
+        assert result.success
+        assert observed_project_ids == ["PROJ-GREENLIGHT-001"]
+        stage_names = [s.stage for s in result.stages]
         assert "concept_greenlight" in stage_names
         assert "spec_generation" in stage_names
         assert "spec_validation" in stage_names

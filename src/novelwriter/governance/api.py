@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from .dependency_graph import DependencyGraph
 from .models import DependencyEdge, GovernancePolicy, create_edge_id
-from .persistence import GovernancePersistenceAdapter
+from .persistence import GovernanceLoadStatus, GovernancePersistenceAdapter
 from .propagation_engine import (
     IllegalReconcileTransition,
     ImpactPropagationEngine,
@@ -66,6 +66,7 @@ class ReopenRequest(BaseModel):
 _engines: dict[str, ImpactPropagationEngine] = {}
 _graphs: dict[str, DependencyGraph] = {}
 _adapters: dict[str, GovernancePersistenceAdapter] = {}
+_load_statuses: dict[str, GovernanceLoadStatus] = {}
 
 
 def _get_or_create_engine(
@@ -78,10 +79,16 @@ def _get_or_create_engine(
         engine = ImpactPropagationEngine(_graphs[project_id])
         adapter = GovernancePersistenceAdapter(project_id, data_dir=data_dir)
         # load_into now restores both graph edges and engine state.
-        adapter.load_into(engine)
+        load_status = adapter.load_into(engine)
         _engines[project_id] = engine
         _adapters[project_id] = adapter
+        _load_statuses[project_id] = load_status
     return _engines[project_id]
+
+
+def _get_load_status(project_id: str) -> GovernanceLoadStatus:
+    _get_or_create_engine(project_id)
+    return _load_statuses.get(project_id, GovernanceLoadStatus(state="missing"))
 
 
 def _save_engine(project_id: str) -> None:
@@ -145,6 +152,12 @@ async def list_dependencies(project_id: str):
     """List all dependency edges for a project."""
     graph = _get_or_create_graph(project_id)
     return [e.model_dump() for e in graph.get_all_edges()]
+
+
+@governance_router.get("/{project_id}/load-status")
+async def get_governance_load_status(project_id: str):
+    """Return persistence load status for governance state hydration."""
+    return _get_load_status(project_id).model_dump()
 
 
 @governance_router.get("/{project_id}/dependencies/{document_id}")

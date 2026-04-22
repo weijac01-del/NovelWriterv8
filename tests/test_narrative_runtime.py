@@ -178,6 +178,39 @@ class TestOrchestratorEnhanced:
             # Verify steps were recorded
             assert len(trace.steps) > 0
 
+    def test_preferred_provider_downgrade_records_warning_not_error(self):
+        from novelwriter.orchestrator import AgentRole, GraphDefinition, StepDefinition
+        from novelwriter.providers import MockProvider, ProviderRegistry
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg = ProviderRegistry()
+            mock = MockProvider(provider_id="fallback-provider")
+            reg.register(mock.get_config().provider_id, mock)
+            engine = self._make_engine(tmp)
+            engine._registry = reg
+            graph = GraphDefinition(
+                graph_id="GRAPH-WARN-001",
+                name="Provider warning graph",
+                steps=[
+                    StepDefinition(
+                        step_id="STEP-001",
+                        step_type="concept",
+                        agent_role=AgentRole.concept_strategist,
+                        task_type="concept_generation",
+                        prompt_template="{seed}",
+                        provider_preference="missing-provider",
+                    )
+                ],
+                entry_steps=["STEP-001"],
+                terminal_steps=["STEP-001"],
+            )
+            trace = engine.execute(graph, "PROJ-WARN", {"seed": "x"})
+            assert trace.success
+            record = trace.steps[0]
+            assert record.status.value == "completed"
+            assert record.warnings
+            assert record.error_message is None
+
 
 # ---------------------------------------------------------------------------
 # Program 3 – Hierarchical Narrative Execution

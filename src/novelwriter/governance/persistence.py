@@ -58,7 +58,7 @@ class GovernancePersistenceAdapter:
     # Public API
     # ------------------------------------------------------------------
 
-    def load_into(self, engine: ImpactPropagationEngine) -> GovernanceLoadStatus:
+    def load_into(self, engine: ImpactPropagationEngine) -> "GovernanceLoadStatus":
         """Load persisted state into *engine*, if a state file exists.
 
         Restores both the dependency graph edges and the engine state
@@ -66,24 +66,25 @@ class GovernancePersistenceAdapter:
         full governance context survives process restarts.
         """
         if not self._state_file.exists():
-            self._last_load_status = GovernanceLoadStatus(state="absent")
-            return self._last_load_status
+            return GovernanceLoadStatus(state="missing")
         try:
             raw = json.loads(self._state_file.read_text(encoding="utf-8"))
-        except Exception as exc:  # noqa: BLE001
-            self._last_load_status = GovernanceLoadStatus(
+        except Exception as exc:  # noqa: BLE001 — corrupt file; start fresh
+            return GovernanceLoadStatus(
                 state="corrupt",
-                warnings=[f"Failed to parse governance state JSON: {exc}"],
+                warnings=[
+                    "Governance state file exists but is unreadable; persisted state was not loaded."
+                ],
+                error_message=str(exc),
             )
-            return self._last_load_status
 
         # --- 1. Restore dependency graph edges ---
-        warnings: list[str] = []
-        for index, edata in enumerate(raw.get("dependency_edges", [])):
+        warning_count = 0
+        for edata in raw.get("dependency_edges", []):
             try:
                 engine._graph.add_edge(DependencyEdge.model_validate(edata))
-            except Exception as exc:  # noqa: BLE001
-                warnings.append(f"Invalid dependency edge[{index}] skipped: {exc}")
+            except Exception:  # noqa: BLE001
+                warning_count += 1
 
         # --- 2. Restore engine state ---
         reports = raw.get("impact_reports", {})
@@ -93,25 +94,29 @@ class GovernancePersistenceAdapter:
         for report_id, rdata in reports.items():
             try:
                 engine._impact_reports[report_id] = ImpactReport.model_validate(rdata)
-            except Exception as exc:  # noqa: BLE001
-                warnings.append(f"Invalid impact report '{report_id}' skipped: {exc}")
+            except Exception:  # noqa: BLE001
+                warning_count += 1
 
         for record_id, rdata in records.items():
             try:
                 engine._reconcile_records[record_id] = ReconcileRecord.model_validate(rdata)
-            except Exception as exc:  # noqa: BLE001
-                warnings.append(f"Invalid reconcile record '{record_id}' skipped: {exc}")
+            except Exception:  # noqa: BLE001
+                warning_count += 1
 
         for record_id, meta in record_meta.items():
             if isinstance(meta, list) and len(meta) == 2:  # type: ignore[arg-type]
                 engine._record_meta[record_id] = (meta[0], meta[1])
             else:
-                warnings.append(f"Invalid record_meta '{record_id}' skipped: expected [state, ts].")
-        self._last_load_status = GovernanceLoadStatus(
-            state="partial" if warnings else "loaded",
-            warnings=warnings,
-        )
-        return self._last_load_status
+                warning_count += 1
+
+        if warning_count > 0:
+            return GovernanceLoadStatus(
+                state="loaded_with_warnings",
+                warnings=[
+                    f"Governance state loaded with {warning_count} skipped/corrupt records."
+                ],
+            )
+        return GovernanceLoadStatus(state="loaded")
 
     def save_from(self, engine: ImpactPropagationEngine) -> None:
         """Persist current *engine* state (graph edges + engine records) to disk."""
@@ -134,7 +139,14 @@ class GovernancePersistenceAdapter:
 
 
 class GovernanceLoadStatus(BaseModel):
+    """Result of loading persisted governance state for a project."""
+
     model_config = ConfigDict(extra="forbid")
 
-    state: str
+    state: str = Field(description="missing | loaded | loaded_with_warnings | corrupt")
     warnings: list[str] = Field(default_factory=list)
+    error_message: str | None = None
+
+    @property
+    def is_degraded(self) -> bool:
+        return self.state in {"loaded_with_warnings", "corrupt"}

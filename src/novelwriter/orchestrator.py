@@ -528,7 +528,7 @@ class ExecutionEngine:
             attempts += 1
             t0 = time.monotonic()
             try:
-                provider, routing_warning = self._resolve_provider(step_def)
+                provider, routing_warnings = self._resolve_provider(step_def)
                 prompt = self._render_prompt(step_def.prompt_template, context)
                 response: ProviderResponse = provider.generate(prompt, step_def.task_type)
                 elapsed = time.monotonic() - t0
@@ -546,7 +546,7 @@ class ExecutionEngine:
                     provider_used=response.provider_id,
                     token_count=response.tokens_used,
                     cost_estimate=response.cost_estimate,
-                    error_message=routing_warning,
+                    warnings=routing_warnings,
                 )
             except Exception as exc:  # noqa: BLE001
                 last_error = f"Attempt {attempts}: {exc}"
@@ -569,19 +569,17 @@ class ExecutionEngine:
         Preferred-provider misses are surfaced as routing warnings so
         execution semantics never downgrade silently.
         """
-        warning: str | None = None
+        warnings: list[str] = []
         if step_def.provider_preference:
             try:
-                return self._registry.get(step_def.provider_preference), warning
-            except KeyError as exc:
-                warning = (
+                return self._registry.get(step_def.provider_preference), warnings
+            except KeyError:
+                warnings.append(
                     "Preferred provider "
                     f"'{step_def.provider_preference}' unavailable; "
-                    f"used task routing for '{step_def.task_type}'."
+                    f"used task-routed provider for '{step_def.task_type}'."
                 )
-                last_error = str(exc)
-                warning = f"{warning} Registry detail: {last_error}"
-        return self._registry.get_best_for_task(step_def.task_type), warning
+        return self._registry.get_best_for_task(step_def.task_type), warnings
 
     # -- prompt rendering ---------------------------------------------------
 

@@ -25,7 +25,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from novelwriter.ai.executor import AIExecutor
-from novelwriter.ai.models import AILayerConfig, StageConfig
+from novelwriter.ai.models import AILayerConfig, AIMode, StageConfig
 
 logger = logging.getLogger(__name__)
 
@@ -557,7 +557,9 @@ class EditorialIntelligenceEngine:
         decision_log: EditorialDecisionLog | None = None,
         policy: GatekeeperPolicy | None = None,
     ) -> None:
-        self._executor = executor or AIExecutor(AILayerConfig())
+        self._executor = executor or AIExecutor(
+            AILayerConfig(mode=AIMode.mock, persist_records=False)
+        )
         self._gatekeeper = gatekeeper or EditorialGatekeeper(policy)
         self._decision_log = decision_log or EditorialDecisionLog()
         self._style_analyzer = StyleConsistencyAnalyzer(self._executor)

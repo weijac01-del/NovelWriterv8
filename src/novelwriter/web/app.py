@@ -12377,9 +12377,15 @@ def create_app() -> FastAPI:
 
         governance_state = "available"
         try:
-            from novelwriter.governance.api import _get_or_create_engine
+            from novelwriter.governance.api import _get_load_status, _get_or_create_engine
 
             engine = _get_or_create_engine(project_id)
+            load_status = _get_load_status(project_id)
+            if load_status.is_degraded:
+                raise RuntimeError(
+                    "Governance persistence loaded in degraded mode: "
+                    + "; ".join(load_status.warnings or [load_status.state])
+                )
             export_ok, export_reasons = engine.check_export_readiness(project_id)
             governance_export_ready = export_ok
             governance_export_blockers = export_reasons
@@ -12943,9 +12949,15 @@ def create_app() -> FastAPI:
         derived_stale_documents = False
         derived_unresolved_governance = False
         try:
-            from novelwriter.governance.api import _get_or_create_engine
+            from novelwriter.governance.api import _get_load_status, _get_or_create_engine
 
             engine = _get_or_create_engine(project_id)
+            load_status = _get_load_status(project_id)
+            if load_status.is_degraded:
+                raise RuntimeError(
+                    "Governance persistence loaded in degraded mode: "
+                    + "; ".join(load_status.warnings or [load_status.state])
+                )
             summary = engine.compute_governance_summary(project_id)
             derived_unresolved_governance = bool(summary.draft_blocked or summary.export_blocked)
             derived_stale_documents = bool(summary.blocking_impacts)
@@ -15578,7 +15590,11 @@ def create_app() -> FastAPI:
         )
         output_dir = CHECKPOINT_DIR / f"golden-path-{run_id}"
         runner = GoldenPathRunner(output_dir=output_dir)
-        prepared = runner.prepare_concepts(user_input, run_id=run_id)
+        prepared = runner.prepare_concepts(
+            user_input,
+            run_id=run_id,
+            project_id=project_id,
+        )
         stamp = datetime.now(tz=UTC).isoformat()
         # Validate structure_model_id against governed registry if provided
         validated_structure_model_id: str | None = None

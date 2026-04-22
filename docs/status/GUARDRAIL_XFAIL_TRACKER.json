@@ -1,0 +1,47 @@
+{
+  "AI_REAL_FALLBACK_SILENT_SUCCESS": {
+    "status": "open",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when real-mode fallback outcomes are always surfaced as degraded (never counted as ordinary success)."
+  },
+  "PROMPT_REAL_MODE_INLINE_FALLBACK": {
+    "status": "open",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when missing prompt definitions in real-mode production paths are surfaced explicitly (error or explicit degraded contract), not silent inline fallback."
+  },
+  "GOVERNANCE_CORRUPTION_MASQUERADE": {
+    "status": "closed",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when corrupt governance state is distinguishable from legitimate empty state via raised error or explicit degraded/corrupt signal. (Satisfied in current branch.)"
+  },
+  "ANALYTICS_CORRUPTION_MASQUERADE": {
+    "status": "open",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when corrupt analytics state is distinguishable from legitimate empty history via raised error or explicit degraded/corrupt signal."
+  },
+  "ORCHESTRATION_PROVIDER_PREFERENCE_DOWNGRADE": {
+    "status": "closed",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when preferred-provider lookup failure is surfaced explicitly (metadata/warning/status), not silently swallowed. (Satisfied in current branch.)"
+  },
+  "GOLDEN_PATH_ANALYTICS_SIDE_CHANNEL": {
+    "status": "open",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when analytics-write failure is surfaced through explicit degradation contract (status/warning/error telemetry), not silently swallowed."
+  },
+  "WEB_PROJECT_RECORD_CORRUPTION_MASQUERADE": {
+    "status": "open",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when corrupt project-record reads are distinguished from legitimately absent project state."
+  },
+  "READINESS_REQUIRED_STATE_LOAD_FAILURE": {
+    "status": "open",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when readiness routes surface required-state load failures explicitly instead of reporting healthy readiness."
+  },
+  "WORKFLOW_STATE_CORRUPTION_MASQUERADE": {
+    "status": "open",
+    "owner": "guardrails-suite",
+    "removal_condition": "Remove xfail when corrupt workflow-state payloads are surfaced as corrupt/degraded (or error) instead of rebuilt-as-healthy fallback state."
+  }
+}

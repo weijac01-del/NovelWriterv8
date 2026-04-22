@@ -363,6 +363,7 @@ class StepRecord(BaseModel):
     provider_used: str | None = None
     token_count: int | None = None
     cost_estimate: float | None = None
+    warnings: list[str] = Field(default_factory=list)
     error_message: str | None = None
     human_approval_required: bool = False
 

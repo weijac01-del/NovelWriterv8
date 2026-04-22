@@ -88,6 +88,11 @@ def strict_policy() -> GatekeeperPolicy:
     )
 
 
+def test_editorial_intelligence_default_constructor_uses_mock_executor() -> None:
+    engine = EditorialIntelligenceEngine()
+    assert engine.executor.config.mode == AIMode.mock
+
+
 # =====================================================================
 # Enum / Model tests
 # =====================================================================
