@@ -39,6 +39,12 @@ PLACEHOLDER_TOKENS = {
     "tbd",
     "todo",
     "update this file only for a justified no_doc_impact result.",
+    "wip",
+    "in progress",
+    "coming soon",
+    "not yet implemented",
+    "under construction",
+    "draft",
 }
 
 

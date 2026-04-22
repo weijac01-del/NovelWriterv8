@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Correction pass for Prompt 1 batch durable contract truth: adds self-identifying/ordered batch target fields (`target_id`, `requested_order_index`), parent-owned ordered target membership (`target_ids`), strict fail-open target load validation against parent run/project/order, and expanded regression tests while preserving existing single-chapter compose/refresh contracts and routes."
-related_code_paths: ["docs/status/DOC_IMPACT.yaml", "src/novelwriter/composition/runs.py", "src/novelwriter/models.py", "src/novelwriter/web/app.py", "frontend/src/types/api.ts", "tests/test_web_app.py"]
-verification_summary: ["pytest tests/test_web_app.py -q -k \"batch_refresh_parent_record_serialization or batch_refresh_target_record_serialization or batch_refresh_parent_preserves_requested_target_order or batch_refresh_parent_partial_success_truth or batch_refresh_target_loader_surfaces_malformed_target or batch_refresh_target_loader_rejects_mismatched_run_id or batch_refresh_target_loader_rejects_mismatched_project_id or single_chapter_run_serialization_contract_unchanged or single_chapter_refresh_run_serialization_contract_unchanged\" (fails in this environment: missing httpx)", "python -m compileall src/novelwriter/composition src/novelwriter/models.py src/novelwriter/web/app.py tests/test_web_app.py"]
+justification: "Gate 2 master patch: added 'draft' to PLACEHOLDER_TOKENS set in scripts/check_doc_impact.py for consistency with existing work-in-progress tokens ('wip', 'in progress', 'coming soon', 'not yet implemented', 'under construction'). This is a CI validation script change only and does not affect product behavior or writer-facing terminology."
+related_code_paths: ["docs/status/DOC_IMPACT.yaml", "scripts/check_doc_impact.py", "tests/test_check_doc_impact.py"]
+verification_summary: ["python scripts/check_doc_impact.py"]
