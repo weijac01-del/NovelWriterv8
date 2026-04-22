@@ -15,6 +15,9 @@ import {
   updateChapterPacketPlanning,
   updatePlanningDocumentNotes,
   updatePlanningRow,
+  getBatchRefreshPreflight,
+  batchRefreshChapters,
+  getProjectBatchRefreshRun,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
@@ -39,6 +42,9 @@ import type {
   ChapterPacketPlanningSnapshot,
   PlanningStaleQueueChapter,
   RefreshPreflightResponse,
+  BatchRefreshPreflightResponse,
+  BatchRefreshLaunchResponse,
+  BatchRefreshRunRecord,
 } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
@@ -107,6 +113,22 @@ type OperationBannerState = {
   severity: 'info' | 'warning' | 'error' | 'success';
 };
 
+type BatchRefreshRunForUi = (BatchRefreshRunRecord | BatchRefreshLaunchResponse) & {
+  targets?: BatchRefreshRunRecord['targets'];
+  writing_studio_path?: string | null;
+  error?: string | null;
+};
+
+type BatchOperationBannerState = {
+  status: string;
+  message: string;
+  severity: 'info' | 'warning' | 'error' | 'success';
+  runId?: string;
+  targets: BatchRefreshRunRecord['targets'];
+};
+
+type StaleQueueChange = PlanningStaleQueueChapter['changes'][number];
+
 const GROUP_ORDER: PlanningGroupKey[] = ['chapter_packet', 'scene_card', 'sequence_notes', 'planning_notes'];
 
 const GROUP_LABELS: Record<PlanningGroupKey, { title: string; hint: string }> = {
@@ -170,6 +192,75 @@ function packetApprovalLabel(value: ChapterPacket['approval_status']): string {
     default:
       return String(value).replaceAll('_', ' ');
   }
+}
+
+function batchRefreshSeverity(status: string): BatchOperationBannerState['severity'] {
+  if (status === 'failed' || status === 'cancelled') return 'error';
+  if (status === 'partially_succeeded' || status === 'committed_pending_finalization') return 'warning';
+  if (status === 'succeeded') return 'success';
+  return 'info';
+}
+
+function isBatchSuccessLikeStatus(status: string): boolean {
+  return status === 'succeeded' || status === 'partially_succeeded' || status === 'committed_pending_finalization';
+}
+
+function batchRefreshStatusMessage(run: BatchRefreshRunForUi): string {
+  const countableRun = run as Partial<BatchRefreshRunRecord> & { requested_count?: number };
+  const targetCount = countableRun.target_count ?? countableRun.requested_count ?? 0;
+  const succeededCount = countableRun.succeeded_count;
+  const failedCount = countableRun.failed_count;
+
+  if (run.status === 'partially_succeeded') {
+    const detail = succeededCount !== undefined && failedCount !== undefined
+      ? ` ${succeededCount} succeeded; ${failedCount} failed.`
+      : '';
+    return `Batch Flow Through partially succeeded.${detail}`;
+  }
+  if (run.status === 'succeeded') {
+    const detail = targetCount ? ` ${targetCount} chapters are ready for Writing Studio review.` : '';
+    return `Batch Flow Through succeeded.${detail}`;
+  }
+  if (run.status === 'failed') {
+    return `Batch Flow Through failed${run.error ? `: ${run.error}` : '.'}`;
+  }
+  if (run.status === 'committed_pending_finalization') {
+    return 'Batch Flow Through committed refreshed drafts; finalization is still in progress.';
+  }
+  if (run.status === 'running') return 'Batch Flow Through is still running.';
+  if (run.status === 'cancelled') return 'Batch Flow Through was cancelled.';
+  return `Batch Flow Through status: ${run.status}.`;
+}
+
+function getBatchWritingStudioPath(run: BatchRefreshRunForUi): string | null {
+  if (run.writing_studio_path) return run.writing_studio_path;
+  return run.targets?.find((target) => isBatchSuccessLikeStatus(target.status) && target.writing_studio_path)?.writing_studio_path ?? null;
+}
+
+function batchTargetStatusLabel(status: string): string {
+  if (status === 'partially_succeeded') return 'partially succeeded';
+  if (status === 'committed_pending_finalization') return 'committed; finalization pending';
+  return status.replaceAll('_', ' ');
+}
+
+function formatStaleQueueChange(change: StaleQueueChange): { key: string; previous: string; current: string; impact: string } {
+  const normalized = change as Partial<{
+    key: string;
+    previous: string;
+    current: string;
+    impact: string;
+    document_type: string;
+    description: string;
+    from_revision_id: string | null;
+    to_revision_id: string | null;
+  }>;
+
+  return {
+    key: normalized.key ?? normalized.document_type ?? normalized.description ?? 'upstream_change',
+    previous: normalized.previous ?? normalized.from_revision_id ?? 'unknown',
+    current: normalized.current ?? normalized.to_revision_id ?? 'unknown',
+    impact: normalized.impact ?? 'changed',
+  };
 }
 
 function getRowContext(item: PlanningDocumentItem): string {
@@ -401,13 +492,16 @@ function ChapterPacketEditorPanel({
                   </strong>
                   <div className="text-xs text-muted">Active source: {staleQueueEntry.active_version_source}</div>
                   <ul style={{ marginTop: 8, paddingLeft: 18 }}>
-                    {staleQueueEntry.changes.map((change) => (
-                      <li key={`${change.key}-${change.current}`}>
-                        {change.key}
-                        {' '}
-                        ({change.impact}): {change.previous} → {change.current}
-                      </li>
-                    ))}
+                    {staleQueueEntry.changes.map((change, index) => {
+                      const formattedChange = formatStaleQueueChange(change);
+                      return (
+                        <li key={`${formattedChange.key}-${formattedChange.current}-${index}`}>
+                          {formattedChange.key}
+                          {' '}
+                          ({formattedChange.impact}): {formattedChange.previous} → {formattedChange.current}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -539,6 +633,10 @@ export function PlanningHubPage() {
   const [selectedManualWarningChapter, setSelectedManualWarningChapter] = useState<string | null>(null);
   const [refreshConfirmationTarget, setRefreshConfirmationTarget] = useState<{ chapterId: string; packetId: string } | null>(null);
   const [operationBanner, setOperationBanner] = useState<OperationBannerState | null>(null);
+  const [selectedBatchChapterIds, setSelectedBatchChapterIds] = useState<string[]>([]);
+  const [batchPreflight, setBatchPreflight] = useState<BatchRefreshPreflightResponse | null>(null);
+  const [batchPreflightError, setBatchPreflightError] = useState<string | null>(null);
+  const [batchOperationBanner, setBatchOperationBanner] = useState<BatchOperationBannerState | null>(null);
 
   const groupedDocuments = useMemo<PlanningDocGroup[]>(() => {
     const grouped = new Map<PlanningGroupKey, PlanningDocumentItem[]>();
@@ -567,15 +665,31 @@ export function PlanningHubPage() {
     : planningDocuments.find((item) => visibleDocumentIds.has(item.identity.uiSelectionId))?.identity.uiSelectionId ?? null;
   const selectedDocument = planningDocuments.find((item) => item.identity.uiSelectionId === activeDocumentId) ?? null;
   const selectedPacketChapterId = selectedDocument?.kind === 'chapter_packet' ? selectedDocument.packet.chapter_id : null;
+  const staleQueueChapters = staleQueueQuery.data?.chapters ?? [];
+  const selectedBatchChapterIdSet = new Set(selectedBatchChapterIds);
+  const orderedSelectedBatchChapterIds = staleQueueChapters
+    .filter((chapter) => selectedBatchChapterIdSet.has(chapter.chapter_id))
+    .map((chapter) => chapter.chapter_id);
   const selectedStaleQueueEntry = useMemo(
     () => (selectedPacketChapterId
-      ? (staleQueueQuery.data?.chapters ?? []).find((chapter) => chapter.chapter_id === selectedPacketChapterId) ?? null
+      ? staleQueueChapters.find((chapter) => chapter.chapter_id === selectedPacketChapterId) ?? null
       : null),
-    [selectedPacketChapterId, staleQueueQuery.data?.chapters],
+    [selectedPacketChapterId, staleQueueChapters],
   );
   const notesOnlyStudio = planningDocuments.length > 0
     && planningDocuments.every((item) => item.kind === 'sequence_notes' || item.kind === 'planning_notes');
   const shouldShowGroupFilters = !notesOnlyStudio && groupedDocuments.length > 1;
+
+  const toggleBatchChapterSelection = (chapterId: string) => {
+    setSelectedBatchChapterIds((current) => (
+      current.includes(chapterId)
+        ? current.filter((candidate) => candidate !== chapterId)
+        : [...current, chapterId]
+    ));
+    setBatchPreflight(null);
+    setBatchPreflightError(null);
+    setBatchOperationBanner(null);
+  };
 
   const bootstrapMutation = useMutation({
     mutationFn: () => bootstrapChapterPackets(currentProjectId ?? ''),
@@ -652,11 +766,115 @@ export function PlanningHubPage() {
     },
   });
 
+  const batchPreflightMutation = useMutation({
+    mutationFn: (chapterIds: string[]) => getBatchRefreshPreflight(currentProjectId ?? '', chapterIds),
+    onSuccess: (response) => {
+      setBatchPreflight(response);
+      setBatchPreflightError(null);
+      setBatchOperationBanner(null);
+      const warningSuffix = response.requires_confirmation ? ' Manual edit confirmation is required.' : '';
+      addToast(`Batch preflight checked ${response.requested_count} chapters.${warningSuffix}`, response.requires_confirmation ? 'warning' : 'success');
+    },
+    onError: (error: Error) => {
+      const message = describeApiError(error, 'Batch Flow Through preflight failed.');
+      setBatchPreflight(null);
+      setBatchPreflightError(message);
+      addToast(message, 'error');
+    },
+  });
+
+  const batchRefreshMutation = useMutation({
+    mutationFn: (chapterIds: string[]) => batchRefreshChapters(currentProjectId ?? '', chapterIds),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['planning-studio-stale-queue', currentProjectId] });
+      queryClient.invalidateQueries({ queryKey: ['planning-studio-packets', currentProjectId] });
+    },
+    onError: () => {
+      addToast('Batch Flow Through initiation did not return a clean result. Recovering durable batch truth…', 'warning');
+    },
+  });
+
   const preflightQuery = useQuery({
     queryKey: ['planning-studio-refresh-preflight', currentProjectId, selectedManualWarningChapter],
     queryFn: () => getRefreshPreflight(selectedManualWarningChapter ?? '', currentProjectId ?? ''),
     enabled: hasProject && Boolean(selectedManualWarningChapter),
   });
+
+  const runBatchPreflight = async () => {
+    if (orderedSelectedBatchChapterIds.length === 0) {
+      setBatchPreflightError('Select at least one stale chapter for batch Flow Through.');
+      return;
+    }
+    await batchPreflightMutation.mutateAsync(orderedSelectedBatchChapterIds);
+  };
+
+  const applyBatchRunTruth = (run: BatchRefreshRunForUi) => {
+    const targets = run.targets ?? [];
+    const message = batchRefreshStatusMessage(run);
+    setBatchOperationBanner({
+      status: run.status,
+      message,
+      severity: batchRefreshSeverity(run.status),
+      runId: run.run_id,
+      targets,
+    });
+
+    const writingStudioPath = getBatchWritingStudioPath(run);
+    if (writingStudioPath && isBatchSuccessLikeStatus(run.status)) {
+      addToast(
+        run.status === 'partially_succeeded'
+          ? 'Batch Flow Through partially succeeded. Opening successful chapters in Writing Studio…'
+          : 'Batch Flow Through truth is durable. Opening Writing Studio…',
+        run.status === 'partially_succeeded' ? 'warning' : 'success',
+      );
+      navigate(buildProjectPath(writingStudioPath, currentProjectId));
+    }
+  };
+
+  const resolveRecoveredBatchRefreshRun = async (): Promise<boolean> => {
+    try {
+      const recovered = await getProjectBatchRefreshRun(currentProjectId ?? '');
+      applyBatchRunTruth(recovered);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const runBatchRefreshWithRecovery = async () => {
+    const chapterIds = orderedSelectedBatchChapterIds;
+    if (chapterIds.length === 0) {
+      const message = 'No chapters are selected for batch Flow Through.';
+      setBatchOperationBanner({
+        status: 'failed',
+        message,
+        severity: 'error',
+        targets: [],
+      });
+      addToast(message, 'error');
+      return;
+    }
+
+    try {
+      const response = await batchRefreshMutation.mutateAsync(chapterIds);
+      const recovered = await resolveRecoveredBatchRefreshRun();
+      if (!recovered) {
+        applyBatchRunTruth(response);
+      }
+    } catch (error) {
+      const recovered = await resolveRecoveredBatchRefreshRun();
+      if (!recovered) {
+        const message = describeApiError(error as Error, 'Batch Flow Through failed and no durable batch run was found.');
+        setBatchOperationBanner({
+          status: 'initiation_error',
+          message,
+          severity: 'error',
+          targets: [],
+        });
+        addToast(message, 'error');
+      }
+    }
+  };
 
   const runRefreshWithPreflight = async (
     chapterId: string,
@@ -873,20 +1091,152 @@ export function PlanningHubPage() {
             </p>
           ) : (
             <div style={{ display: 'grid', gap: 8 }}>
-              {(staleQueueQuery.data?.chapters ?? []).map((chapter) => (
+              <div
+                className="planning-batch-refresh-selection"
+                data-testid="planning-batch-refresh-selection-summary"
+                style={{ border: '1px solid var(--color-border, #e5e7eb)', borderRadius: 8, padding: 12 }}
+              >
+                <div className="flex items-center gap-2 flex-wrap" style={{ justifyContent: 'space-between' }}>
+                  <div>
+                    <strong>Batch Flow Through</strong>
+                    <div className="text-xs text-muted">
+                      {orderedSelectedBatchChapterIds.length}
+                      {' '}
+                      selected
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => {
+                        runBatchPreflight().catch((error: Error) => {
+                          addToast(describeApiError(error, error.message), 'error');
+                        });
+                      }}
+                      disabled={orderedSelectedBatchChapterIds.length === 0 || batchPreflightMutation.isPending || batchRefreshMutation.isPending}
+                    >
+                      {batchPreflightMutation.isPending ? 'Checking…' : 'Check selected'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => {
+                        runBatchRefreshWithRecovery().catch((error: Error) => {
+                          addToast(describeApiError(error, error.message), 'error');
+                        });
+                      }}
+                      disabled={!batchPreflight || batchPreflight.eligible_count === 0 || batchPreflightMutation.isPending || batchRefreshMutation.isPending}
+                    >
+                      {batchRefreshMutation.isPending ? 'Running…' : batchPreflight?.requires_confirmation ? 'Proceed with batch Flow Through' : 'Flow Through selected'}
+                    </button>
+                  </div>
+                </div>
+                {batchPreflightError ? (
+                  <p className="text-xs text-danger" style={{ marginTop: 8 }}>{batchPreflightError}</p>
+                ) : null}
+                {batchPreflight ? (
+                  <div
+                    className="planning-batch-refresh-preflight"
+                    data-testid="planning-batch-refresh-preflight"
+                    style={{ display: 'grid', gap: 8, marginTop: 12 }}
+                  >
+                    <div className="text-xs text-muted">
+                      {batchPreflight.eligible_count}
+                      {' '}
+                      eligible,
+                      {' '}
+                      {batchPreflight.ineligible_count}
+                      {' '}
+                      ineligible.
+                      {' '}
+                      {batchPreflight.requires_confirmation ? 'Manual edit confirmation required.' : 'No manual edit warning required.'}
+                    </div>
+                    {batchPreflight.chapter_preflights.map((preflight) => {
+                      const queueChapter = staleQueueChapters.find((chapter) => chapter.chapter_id === preflight.chapter_id);
+                      return (
+                        <div
+                          key={preflight.chapter_id}
+                          className={`alert ${preflight.eligible ? preflight.requires_manual_edit_loss_warning ? 'alert-warning' : 'alert-info' : 'alert-danger'}`}
+                          data-testid={`planning-batch-refresh-preflight-row-${preflight.chapter_id}`}
+                        >
+                          <strong>
+                            {queueChapter ? `Chapter ${queueChapter.chapter_number}: ${queueChapter.title}` : preflight.chapter_id}
+                          </strong>
+                          {' '}
+                          <span>{preflight.eligible ? 'eligible' : 'ineligible'}</span>
+                          {preflight.reason ? (
+                            <div className="text-xs">{preflight.reason}</div>
+                          ) : null}
+                          {preflight.requires_manual_edit_loss_warning ? (
+                            <div className="text-xs">
+                              Manual edit warning:
+                              {' '}
+                              {preflight.manual_added_words}
+                              {' '}
+                              changed/added words detected.
+                            </div>
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
+                {batchOperationBanner ? (
+                  <div
+                    className={`alert ${batchOperationBanner.severity === 'error' ? 'alert-danger' : batchOperationBanner.severity === 'warning' ? 'alert-warning' : batchOperationBanner.severity === 'success' ? 'alert-success' : 'alert-info'}`}
+                    role="status"
+                    data-testid="planning-operation-banner-batch-refresh"
+                    style={{ marginTop: 12 }}
+                  >
+                    <strong>Batch Flow Through:</strong>
+                    {' '}
+                    {batchOperationBanner.message}
+                    {batchOperationBanner.targets.length > 0 ? (
+                      <ul style={{ marginTop: 8, paddingLeft: 18 }}>
+                        {batchOperationBanner.targets.map((target) => {
+                          const queueChapter = staleQueueChapters.find((chapter) => chapter.chapter_id === target.chapter_id);
+                          return (
+                            <li key={target.target_id}>
+                              {queueChapter ? `Chapter ${queueChapter.chapter_number}: ${queueChapter.title}` : target.chapter_id}
+                              {' '}
+                              — {batchTargetStatusLabel(target.status)}
+                              {target.error ? `: ${target.error}` : ''}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+              {staleQueueChapters.map((chapter) => (
                 <div key={chapter.chapter_id} className="card" data-testid={`stale-queue-item-${chapter.chapter_id}`}>
                   <div className="card-body" style={{ padding: 12 }}>
                     <div className="flex items-center gap-2 flex-wrap">
+                      <label className="flex items-center gap-2 text-xs">
+                        <input
+                          type="checkbox"
+                          checked={selectedBatchChapterIdSet.has(chapter.chapter_id)}
+                          onChange={() => toggleBatchChapterSelection(chapter.chapter_id)}
+                          disabled={batchPreflightMutation.isPending || batchRefreshMutation.isPending}
+                          aria-label={`Select Chapter ${chapter.chapter_number} for batch Flow Through`}
+                        />
+                        Batch
+                      </label>
                       <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
-                      <Badge label={chapter.state} variant={chapter.state === 'conflicting' ? 'danger' : chapter.state === 'stale' ? 'warning' : 'info'} />
+                      <Badge label={chapter.state} variant={chapter.state === 'conflicting' ? 'error' : chapter.state === 'stale' ? 'warning' : 'info'} />
                       <span className="text-xs text-muted">Source: {chapter.active_version_source}</span>
                     </div>
                     <ul style={{ paddingLeft: 18, marginTop: 8 }}>
-                      {chapter.changes.map((change) => (
-                        <li key={`${chapter.chapter_id}-${change.key}`}>
-                          {change.key}: {change.previous} → {change.current} ({change.impact})
-                        </li>
-                      ))}
+                      {chapter.changes.map((change, index) => {
+                        const formattedChange = formatStaleQueueChange(change);
+                        return (
+                          <li key={`${chapter.chapter_id}-${formattedChange.key}-${index}`}>
+                            {formattedChange.key}: {formattedChange.previous} → {formattedChange.current} ({formattedChange.impact})
+                          </li>
+                        );
+                      })}
                     </ul>
                     <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
                       <button
@@ -899,7 +1249,7 @@ export function PlanningHubPage() {
                           if (packetDoc) setSelectedDocumentId(packetDoc.identity.uiSelectionId);
                           setSelectedManualWarningChapter(chapter.chapter_id);
                         }}
-                        disabled={refreshMutation.isPending || composeMutation.isPending}
+                        disabled={refreshMutation.isPending || composeMutation.isPending || batchRefreshMutation.isPending}
                       >
                         Review & Flow Through
                       </button>
