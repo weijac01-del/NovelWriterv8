@@ -1752,6 +1752,46 @@ export interface ChapterRefreshRunLookupResponse extends RefreshRunRecord {
   lookup_mode: 'running' | 'latest_terminal';
 }
 
+export interface BatchRefreshTargetRecord {
+  document_type: 'batch_refresh_target';
+  run_id: string;
+  project_id: string;
+  chapter_id: string;
+  packet_id: string | null;
+  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'committed_pending_finalization';
+  version_id: string | null;
+  operation_receipt_id: string | null;
+  prior_version_id: string | null;
+  compare_version_id: string | null;
+  writing_studio_path: string | null;
+  error: string | null;
+}
+
+export interface BatchRefreshRunRecord {
+  document_type: 'batch_refresh_run';
+  run_id: string;
+  project_id: string;
+  operation_family: 'batch_chapter_refresh';
+  status:
+    | 'queued'
+    | 'running'
+    | 'succeeded'
+    | 'failed'
+    | 'cancelled'
+    | 'partially_succeeded'
+    | 'committed_pending_finalization';
+  initiated_at: string;
+  completed_at: string | null;
+  requested_chapter_ids: string[];
+  requested_packet_ids: string[];
+  target_count: number;
+  succeeded_count: number;
+  failed_count: number;
+  successful_targets: string[];
+  failed_targets: string[];
+  targets: BatchRefreshTargetRecord[];
+}
+
 export interface RefreshPreflightResponse {
   project_id: string;
   chapter_id: string;

@@ -251,3 +251,14 @@ def compose_chapter_response(
         "error": error,
         "writing_studio_path": writing_studio_path,
     }
+
+
+def batch_refresh_run_response(
+    *,
+    batch_run: dict[str, Any],
+    targets: list[dict[str, Any]],
+) -> dict[str, Any]:
+    return {
+        **batch_run,
+        "targets": targets,
+    }

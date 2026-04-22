@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "PR #47 hardens governance persisted-state inspection so valid JSON payloads with non-object roots are classified as corrupt, and adds targeted governance load-status tests for array/scalar roots plus API-path non-throw behavior. This PR does not modify docs/CURRENT_STATE.md or docs/ACTIVE_ISSUES.md."
-related_code_paths: ["docs/status/DOC_IMPACT.yaml", "src/novelwriter/governance/persistence.py", "tests/test_governance_load_status.py"]
-verification_summary: ["pytest tests/test_governance_load_status.py -q", "python scripts/check_doc_impact.py"]
+justification: "Adds additive durable batch Flow Through contract records (parent + per-target), helper persistence/read-model seams, frontend API types, and focused backend serialization tests without changing the documented live single-chapter route behavior or active issue posture."
+related_code_paths: ["docs/status/DOC_IMPACT.yaml", "src/novelwriter/composition/contracts.py", "src/novelwriter/composition/runs.py", "src/novelwriter/composition/read_models.py", "src/novelwriter/models.py", "src/novelwriter/web/app.py", "frontend/src/types/api.ts", "tests/test_web_app.py"]
+verification_summary: ["pytest tests/test_web_app.py -q -k \"batch_refresh_parent_record_serialization or batch_refresh_target_record_serialization or batch_refresh_parent_preserves_requested_target_order or batch_refresh_parent_partial_success_truth or single_chapter_run_serialization_contract_unchanged\" (fails in this environment: missing httpx)", "python -m compileall src/novelwriter/composition src/novelwriter/models.py src/novelwriter/web/app.py tests/test_web_app.py"]

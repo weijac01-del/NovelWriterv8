@@ -6,12 +6,24 @@ COMPOSITION_RUN_DOCUMENT_TYPE = "composition_run"
 COMPOSITION_SNAPSHOT_DOCUMENT_TYPE = "composition_snapshot"
 AI_OPERATION_RECEIPT_DOCUMENT_TYPE = "ai_operation_receipt"
 MANUSCRIPT_PROVENANCE_BLOCK_DOCUMENT_TYPE = "manuscript_provenance_block"
+BATCH_REFRESH_RUN_DOCUMENT_TYPE = "batch_refresh_run"
+BATCH_REFRESH_TARGET_DOCUMENT_TYPE = "batch_refresh_target"
 
 COMPOSITION_OPERATION_FAMILY = "chapter_composition"
 REFRESH_OPERATION_FAMILY = "chapter_refresh"
+BATCH_REFRESH_OPERATION_FAMILY = "batch_chapter_refresh"
 COMPOSITION_INITIATOR = "planning-studio"
 
 CompositionRunStatus = Literal["queued", "running", "succeeded", "failed", "cancelled"]
+BatchRefreshRunStatus = Literal[
+    "queued",
+    "running",
+    "succeeded",
+    "failed",
+    "cancelled",
+    "partially_succeeded",
+    "committed_pending_finalization",
+]
 
 
 def composition_snapshot_id(project_id: str, chapter_id: str, seq: int) -> str:
@@ -24,6 +36,14 @@ def composition_run_id(project_id: str, chapter_id: str, seq: int) -> str:
 
 def refresh_run_id(project_id: str, chapter_id: str, seq: int) -> str:
     return f"RRUN-{project_id}-{chapter_id}-{seq:03d}"
+
+
+def batch_refresh_run_id(project_id: str, seq: int) -> str:
+    return f"BRRUN-{project_id}-{seq:03d}"
+
+
+def batch_refresh_target_id(run_id: str, seq: int) -> str:
+    return f"BRTGT-{run_id}-{seq:03d}"
 
 
 def operation_receipt_id(run_id: str) -> str:

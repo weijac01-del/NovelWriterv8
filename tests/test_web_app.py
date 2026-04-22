@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
+from novelwriter.composition.contracts import BATCH_REFRESH_OPERATION_FAMILY
 from novelwriter.web import app as web_app_module
 from novelwriter.web.archive_siege_seed import ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
@@ -3798,6 +3799,179 @@ def test_refresh_run_lookup_recovery_by_chapter(tmp_path: Path, monkeypatch):
     assert body["lookup_mode"] == "latest_terminal"
     assert body["run_id"] == started["run_id"]
     assert body["operation_family"] == "chapter_refresh"
+
+
+def test_batch_refresh_parent_record_serialization(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    project_id = "PROJ-BATCH-001"
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    record = app_module.build_batch_refresh_run_record(
+        run_id=run_id,
+        project_id=project_id,
+        status="queued",
+        initiated_at="2026-04-22T00:00:00+00:00",
+        requested_chapter_ids=["CH-001", "CH-002", "CH-003"],
+        requested_packet_ids=["CPKT-001", "CPKT-002", "CPKT-003"],
+    )
+    app_module._save_batch_refresh_run(record)
+
+    loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
+    assert loaded["document_type"] == "batch_refresh_run"
+    assert loaded["run_id"].startswith("BRRUN-")
+    assert loaded["operation_family"] == BATCH_REFRESH_OPERATION_FAMILY
+    assert loaded["requested_chapter_ids"] == ["CH-001", "CH-002", "CH-003"]
+    assert loaded["requested_packet_ids"] == ["CPKT-001", "CPKT-002", "CPKT-003"]
+    assert loaded["target_count"] == 3
+    assert loaded["targets"] == []
+
+
+def test_batch_refresh_target_record_serialization(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    project_id = "PROJ-BATCH-002"
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    run_record = app_module.build_batch_refresh_run_record(
+        run_id=run_id,
+        project_id=project_id,
+        status="partially_succeeded",
+        initiated_at="2026-04-22T00:00:00+00:00",
+        completed_at="2026-04-22T00:01:00+00:00",
+        requested_chapter_ids=["CH-010", "CH-011"],
+        successful_targets=["CH-010"],
+        failed_targets=["CH-011"],
+    )
+    app_module._save_batch_refresh_run(run_record)
+
+    first_target = app_module.build_batch_refresh_target_record(
+        run_id=run_id,
+        project_id=project_id,
+        chapter_id="CH-010",
+        packet_id="CPKT-010",
+        status="succeeded",
+        version_id="VER-010",
+        operation_receipt_id="OREC-RRUN-CH-010",
+        prior_version_id="VER-009",
+        compare_version_id="VER-009",
+        writing_studio_path="/workstation?chapter_id=CH-010&refresh_run_id=RRUN-CH-010",
+    )
+    second_target = app_module.build_batch_refresh_target_record(
+        run_id=run_id,
+        project_id=project_id,
+        chapter_id="CH-011",
+        packet_id="CPKT-011",
+        status="failed",
+        prior_version_id="VER-110",
+        compare_version_id="VER-110",
+        error="Upstream gate blocked refresh.",
+    )
+    app_module._save_batch_refresh_target(
+        first_target,
+        target_id=app_module._batch_refresh_target_id(run_id, 1),
+    )
+    app_module._save_batch_refresh_target(
+        second_target,
+        target_id=app_module._batch_refresh_target_id(run_id, 2),
+    )
+
+    loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
+    assert len(loaded["targets"]) == 2
+    assert loaded["targets"][0]["chapter_id"] == "CH-010"
+    assert loaded["targets"][0]["status"] == "succeeded"
+    assert loaded["targets"][0]["version_id"] == "VER-010"
+    assert loaded["targets"][0]["operation_receipt_id"] == "OREC-RRUN-CH-010"
+    assert loaded["targets"][0]["compare_version_id"] == "VER-009"
+    assert loaded["targets"][1]["chapter_id"] == "CH-011"
+    assert loaded["targets"][1]["status"] == "failed"
+    assert loaded["targets"][1]["error"] == "Upstream gate blocked refresh."
+
+
+def test_batch_refresh_parent_preserves_requested_target_order(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    project_id = "PROJ-BATCH-003"
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    requested_chapters = ["CH-100", "CH-090", "CH-110"]
+    requested_packets = ["CPKT-100", "CPKT-090", "CPKT-110"]
+    app_module._save_batch_refresh_run(
+        app_module.build_batch_refresh_run_record(
+            run_id=run_id,
+            project_id=project_id,
+            status="running",
+            initiated_at="2026-04-22T00:00:00+00:00",
+            requested_chapter_ids=requested_chapters,
+            requested_packet_ids=requested_packets,
+        )
+    )
+    loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
+    assert loaded["requested_chapter_ids"] == requested_chapters
+    assert loaded["requested_packet_ids"] == requested_packets
+
+
+def test_batch_refresh_parent_partial_success_truth(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    project_id = "PROJ-BATCH-004"
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    app_module._save_batch_refresh_run(
+        app_module.build_batch_refresh_run_record(
+            run_id=run_id,
+            project_id=project_id,
+            status="partially_succeeded",
+            initiated_at="2026-04-22T00:00:00+00:00",
+            completed_at="2026-04-22T00:03:00+00:00",
+            requested_chapter_ids=["CH-201", "CH-202", "CH-203"],
+            successful_targets=["CH-201", "CH-203"],
+            failed_targets=["CH-202"],
+        )
+    )
+    loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
+    assert loaded["status"] == "partially_succeeded"
+    assert loaded["target_count"] == 3
+    assert loaded["succeeded_count"] == 2
+    assert loaded["failed_count"] == 1
+    assert loaded["successful_targets"] == ["CH-201", "CH-203"]
+    assert loaded["failed_targets"] == ["CH-202"]
+
+
+def test_single_chapter_run_serialization_contract_unchanged(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    composed = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+    run = client.get(
+        f"/api/planning-studio/compose-runs/{composed['run_id']}",
+        params=ws_params,
+    ).json()
+    chapter_lookup = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/compose-run",
+        params=ws_params,
+    ).json()
+
+    assert run["run_id"].startswith("CRUN-")
+    assert run["operation_family"] == "chapter_composition"
+    assert run["initiated_at"] is not None
+    assert run["completed_at"] is not None
+    assert "writing_studio_path" in run
+    assert chapter_lookup["lookup_mode"] in {"running", "latest_terminal"}
 
 
 def test_refresh_preflight_warns_for_manual_content_layered_on_ai(tmp_path: Path, monkeypatch):

@@ -2566,6 +2566,88 @@ class CompositionRunRecord(BaseModel):
     )
 
 
+class BatchRefreshRunRecord(BaseModel):
+    """Durable parent record for one multi-chapter Flow Through refresh run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_type: Literal["batch_refresh_run"] = "batch_refresh_run"
+    run_id: str = Field(description="Stable batch refresh run identifier.")
+    project_id: str = Field(description="Project this batch run belongs to.")
+    operation_family: Literal["batch_chapter_refresh"] = Field(
+        default="batch_chapter_refresh",
+        description="Parent operation family for multi-chapter refresh runs.",
+    )
+    status: Literal[
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "partially_succeeded",
+        "committed_pending_finalization",
+    ] = Field(description="Parent batch run lifecycle status.")
+    initiated_at: str = Field(description="ISO 8601 initiation timestamp.")
+    completed_at: str | None = Field(
+        default=None, description="ISO 8601 completion timestamp (null until terminal)."
+    )
+    requested_chapter_ids: list[str] = Field(
+        default_factory=list,
+        description="Requested target chapters in writer-selected order.",
+    )
+    requested_packet_ids: list[str] = Field(
+        default_factory=list,
+        description="Requested target packets in writer-selected order (when known).",
+    )
+    target_count: int = Field(description="Total requested targets.")
+    succeeded_count: int = Field(description="Number of targets that succeeded.")
+    failed_count: int = Field(description="Number of targets that failed.")
+    successful_targets: list[str] = Field(
+        default_factory=list,
+        description="Chapter IDs for successful targets.",
+    )
+    failed_targets: list[str] = Field(
+        default_factory=list,
+        description="Chapter IDs for failed targets.",
+    )
+
+
+class BatchRefreshTargetRecord(BaseModel):
+    """Durable per-target truth for one chapter inside a batch refresh parent run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_type: Literal["batch_refresh_target"] = "batch_refresh_target"
+    run_id: str = Field(description="Parent batch refresh run identifier.")
+    project_id: str = Field(description="Project this target belongs to.")
+    chapter_id: str = Field(description="Target chapter identifier.")
+    packet_id: str | None = Field(default=None, description="Target packet identifier.")
+    status: Literal[
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "committed_pending_finalization",
+    ] = Field(description="Per-target run status.")
+    version_id: str | None = Field(
+        default=None, description="Committed chapter version ID for successful targets."
+    )
+    operation_receipt_id: str | None = Field(
+        default=None, description="Durable operation receipt ID for successful targets."
+    )
+    prior_version_id: str | None = Field(
+        default=None, description="Version ID replaced by refresh, when known."
+    )
+    compare_version_id: str | None = Field(
+        default=None, description="Version ID to use as compare baseline for review."
+    )
+    writing_studio_path: str | None = Field(
+        default=None, description="Writing Studio deep-link for this target, when available."
+    )
+    error: str | None = Field(default=None, description="Error detail for failed targets.")
+
+
 class AIOperationReceiptRecord(BaseModel):
     """Immutable record of one AI operation that produced or modified manuscript text.
 
@@ -2708,6 +2790,8 @@ SCHEMA_MODEL_REGISTRY = {
     # Composition infrastructure
     "composition_snapshot": CompositionSnapshotRecord,
     "composition_run": CompositionRunRecord,
+    "batch_refresh_run": BatchRefreshRunRecord,
+    "batch_refresh_target": BatchRefreshTargetRecord,
     "ai_operation_receipt": AIOperationReceiptRecord,
     "manuscript_provenance_block": ManuscriptProvenanceBlockRecord,
 }

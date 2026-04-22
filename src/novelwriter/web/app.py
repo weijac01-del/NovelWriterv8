@@ -31,8 +31,11 @@ from novelwriter.content_pipeline.access import (
     load_surface_bundle,
 )
 from novelwriter.composition.contracts import (
+    BATCH_REFRESH_OPERATION_FAMILY,
     COMPOSITION_OPERATION_FAMILY,
     REFRESH_OPERATION_FAMILY,
+    batch_refresh_run_id as _batch_refresh_run_id_value,
+    batch_refresh_target_id as _batch_refresh_target_id_value,
     composition_run_id as _composition_run_id_value,
     composition_snapshot_id as _composition_snapshot_id_value,
     operation_receipt_id as _operation_receipt_id_value,
@@ -45,6 +48,7 @@ from novelwriter.composition.provenance import (
 )
 from novelwriter.composition.read_models import (
     authorship_mix_for_provenance_records,
+    batch_refresh_run_response,
     compose_chapter_response,
     compose_run_lookup_response,
     derive_authorship_mix,
@@ -55,11 +59,16 @@ from novelwriter.composition.read_models import (
     summarized_granularity,
 )
 from novelwriter.composition.runs import (
+    build_batch_refresh_run_record,
+    build_batch_refresh_target_record,
     build_running_run_record,
     build_terminal_run_record,
     chapter_active_or_latest_run,
+    list_batch_refresh_targets_for_run,
     list_runs_for_chapter,
+    load_batch_refresh_run_record,
     load_run_record,
+    next_batch_refresh_seq,
     next_compose_seq,
 )
 from novelwriter.composition.snapshots import build_snapshot_record
@@ -10263,6 +10272,10 @@ def _next_refresh_seq(project_id: str, chapter_id: str) -> int:
     return len(list(ARTIFACT_DIR.glob(f"{prefix}*.json"))) + 1
 
 
+def _next_batch_refresh_seq(project_id: str) -> int:
+    return next_batch_refresh_seq(ARTIFACT_DIR, project_id)
+
+
 def _composition_snapshot_id(project_id: str, chapter_id: str, seq: int) -> str:
     return _composition_snapshot_id_value(project_id, chapter_id, seq)
 
@@ -10273,6 +10286,14 @@ def _composition_run_id(project_id: str, chapter_id: str, seq: int) -> str:
 
 def _refresh_run_id(project_id: str, chapter_id: str, seq: int) -> str:
     return _refresh_run_id_value(project_id, chapter_id, seq)
+
+
+def _batch_refresh_run_id(project_id: str, seq: int) -> str:
+    return _batch_refresh_run_id_value(project_id, seq)
+
+
+def _batch_refresh_target_id(run_id: str, seq: int) -> str:
+    return _batch_refresh_target_id_value(run_id, seq)
 
 
 def _operation_receipt_id(run_id: str) -> str:
@@ -10341,6 +10362,14 @@ def _save_composition_run(run_record: dict[str, Any]) -> None:
     _write_json(_artifact_path(run_record["run_id"]), run_record)
 
 
+def _save_batch_refresh_run(run_record: dict[str, Any]) -> None:
+    _write_json(_artifact_path(run_record["run_id"]), run_record)
+
+
+def _save_batch_refresh_target(target_record: dict[str, Any], *, target_id: str) -> None:
+    _write_json(_artifact_path(target_id), target_record)
+
+
 def _retry_refresh_authoritative_writes(
     *,
     writes: list[tuple[str, Callable[[], None]]],
@@ -10378,6 +10407,25 @@ def _load_composition_run(run_id: str, project_id: str) -> dict[str, Any]:
         load_classified_json=_load_classified_json,
     )
     return _normalize_refresh_run_truth(record)
+
+
+def _load_batch_refresh_run(run_id: str, project_id: str) -> dict[str, Any]:
+    return load_batch_refresh_run_record(
+        run_id=run_id,
+        project_id=project_id,
+        artifact_path=_artifact_path,
+        load_classified_json=_load_classified_json,
+    )
+
+
+def _load_batch_refresh_run_with_targets(run_id: str, project_id: str) -> dict[str, Any]:
+    run = _load_batch_refresh_run(run_id, project_id)
+    targets = list_batch_refresh_targets_for_run(
+        artifact_dir=ARTIFACT_DIR,
+        run_id=run_id,
+        load_classified_json=_load_classified_json,
+    )
+    return batch_refresh_run_response(batch_run=run, targets=targets)
 
 
 def _load_composition_snapshot(snapshot_id: str) -> dict[str, Any] | None:

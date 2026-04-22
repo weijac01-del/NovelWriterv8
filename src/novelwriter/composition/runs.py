@@ -7,6 +7,9 @@ from typing import Any, Callable
 from fastapi import HTTPException
 
 from novelwriter.composition.contracts import (
+    BATCH_REFRESH_OPERATION_FAMILY,
+    BATCH_REFRESH_RUN_DOCUMENT_TYPE,
+    BATCH_REFRESH_TARGET_DOCUMENT_TYPE,
     COMPOSITION_OPERATION_FAMILY,
     COMPOSITION_RUN_DOCUMENT_TYPE,
 )
@@ -136,3 +139,119 @@ def chapter_active_or_latest_run(
     if running:
         return running[-1]
     return runs[-1]
+
+
+def next_batch_refresh_seq(artifact_dir: Path, project_id: str) -> int:
+    prefix = f"BRRUN-{project_id}-"
+    return len(list(artifact_dir.glob(f"{prefix}*.json"))) + 1
+
+
+def build_batch_refresh_run_record(
+    *,
+    run_id: str,
+    project_id: str,
+    status: str,
+    initiated_at: str,
+    requested_chapter_ids: list[str],
+    requested_packet_ids: list[str] | None = None,
+    completed_at: str | None = None,
+    successful_targets: list[str] | None = None,
+    failed_targets: list[str] | None = None,
+) -> dict[str, Any]:
+    successful = list(successful_targets or [])
+    failed = list(failed_targets or [])
+    return {
+        "document_type": BATCH_REFRESH_RUN_DOCUMENT_TYPE,
+        "run_id": run_id,
+        "project_id": project_id,
+        "operation_family": BATCH_REFRESH_OPERATION_FAMILY,
+        "status": status,
+        "initiated_at": initiated_at,
+        "completed_at": completed_at,
+        "requested_chapter_ids": list(requested_chapter_ids),
+        "requested_packet_ids": list(requested_packet_ids or []),
+        "target_count": len(requested_chapter_ids),
+        "succeeded_count": len(successful),
+        "failed_count": len(failed),
+        "successful_targets": successful,
+        "failed_targets": failed,
+    }
+
+
+def build_batch_refresh_target_record(
+    *,
+    run_id: str,
+    project_id: str,
+    chapter_id: str,
+    packet_id: str | None,
+    status: str,
+    prior_version_id: str | None = None,
+    compare_version_id: str | None = None,
+    version_id: str | None = None,
+    operation_receipt_id: str | None = None,
+    writing_studio_path: str | None = None,
+    error: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "document_type": BATCH_REFRESH_TARGET_DOCUMENT_TYPE,
+        "run_id": run_id,
+        "project_id": project_id,
+        "chapter_id": chapter_id,
+        "packet_id": packet_id,
+        "status": status,
+        "version_id": version_id,
+        "operation_receipt_id": operation_receipt_id,
+        "prior_version_id": prior_version_id,
+        "compare_version_id": compare_version_id,
+        "writing_studio_path": writing_studio_path,
+        "error": error,
+    }
+
+
+def load_batch_refresh_run_record(
+    *,
+    run_id: str,
+    project_id: str,
+    artifact_path: Callable[[str], Path],
+    load_classified_json: Callable[..., dict[str, Any]],
+) -> dict[str, Any]:
+    path = artifact_path(run_id)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Batch refresh run not found.")
+    record = load_classified_json(
+        path, allow_non_live=False, context=f"Batch refresh run {run_id}"
+    )
+    if record.get("document_type") != BATCH_REFRESH_RUN_DOCUMENT_TYPE:
+        raise HTTPException(status_code=404, detail="Batch refresh run not found.")
+    if record.get("project_id") != project_id:
+        raise HTTPException(
+            status_code=403, detail="Batch refresh run does not belong to this project."
+        )
+    return record
+
+
+def list_batch_refresh_targets_for_run(
+    *,
+    artifact_dir: Path,
+    run_id: str,
+    load_classified_json: Callable[..., dict[str, Any]],
+) -> list[dict[str, Any]]:
+    prefix = f"BRTGT-{run_id}-"
+    records: list[tuple[int, dict[str, Any]]] = []
+    for path in artifact_dir.glob(f"{prefix}*.json"):
+        target_id = path.stem
+        seq_match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", target_id)
+        if not seq_match:
+            continue
+        try:
+            record = load_classified_json(
+                path,
+                allow_non_live=False,
+                context=f"Batch refresh target {target_id}",
+            )
+        except Exception:
+            continue
+        if record.get("document_type") == BATCH_REFRESH_TARGET_DOCUMENT_TYPE:
+            records.append((int(seq_match.group(1)), record))
+    records.sort(key=lambda item: item[0])
+    return [record for _, record in records]
