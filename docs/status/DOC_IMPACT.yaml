@@ -1,8 +1,0 @@
-result: no_doc_impact
-current_state_updated: false
-active_issues_updated: false
-current_state_sections: []
-active_issues_changes: []
-justification: "PR 59 repair pass is content-lane validation and test hardening only (taxonomy consistency + additive pack-local regression coverage) with no runtime/UI behavior or status-authority change."
-related_code_paths: ["libraries/editorial_packs/scene_lexicon_pack/", "libraries/editorial_packs/diction_pack/", "libraries/editorial_packs/voice_pack/", "libraries/repair_precedents/", "tests/test_library_content_scene_regressions.py", "tests/test_library_content_repair_regressions.py", "tests/test_library_content_voice_regressions.py", "tests/test_library_content_diction_regressions.py", "tests/test_repair_precedent_validator.py", "docs/status/DOC_IMPACT.yaml"]
-verification_summary: ["rg -n 'previoence_hush' libraries tests workstreams", "pytest -q tests/test_library_content_scene_regressions.py tests/test_library_content_repair_regressions.py tests/test_library_content_voice_regressions.py tests/test_library_content_diction_regressions.py tests/test_repair_precedent_validator.py", "python scripts/check_doc_impact.py"]
