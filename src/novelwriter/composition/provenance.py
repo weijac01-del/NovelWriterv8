@@ -3,9 +3,11 @@ from __future__ import annotations
 from typing import Any
 
 from novelwriter.composition.contracts import (
+    BATCH_REFRESH_OPERATION_FAMILY,
     AI_OPERATION_RECEIPT_DOCUMENT_TYPE,
     COMPOSITION_OPERATION_FAMILY,
     MANUSCRIPT_PROVENANCE_BLOCK_DOCUMENT_TYPE,
+    REFRESH_OPERATION_FAMILY,
 )
 
 
@@ -58,7 +60,24 @@ def build_provenance_block_record(
     created_at: str,
     authorship_type: str = "ai_generated",
     commit_state: str = "committed",
+    operation_family: str = COMPOSITION_OPERATION_FAMILY,
+    source_version_id: str | None = None,
+    source_segment_id: str | None = None,
+    target_version_id: str | None = None,
+    target_segment_id: str | None = None,
+    segment: dict[str, Any] | None = None,
+    ancestry: list[dict[str, Any]] | None = None,
+    migration_state: str = "not_applicable",
+    conflict_state: str = "none",
 ) -> dict[str, Any]:
+    if operation_family not in {
+        COMPOSITION_OPERATION_FAMILY,
+        REFRESH_OPERATION_FAMILY,
+        BATCH_REFRESH_OPERATION_FAMILY,
+        "manual_authoring",
+        "unknown",
+    }:
+        operation_family = "unknown"
     return {
         "document_type": MANUSCRIPT_PROVENANCE_BLOCK_DOCUMENT_TYPE,
         "block_id": block_id,
@@ -68,9 +87,18 @@ def build_provenance_block_record(
         "authorship_type": authorship_type,
         "granularity": "chapter",
         "operation_receipt_id": receipt_id,
+        "operation_family": operation_family,
         "composition_run_id": run_id,
         "composition_snapshot_id": snapshot_id,
         "pack_references": pack_references,
         "created_at": created_at,
         "commit_state": commit_state,
+        "source_version_id": source_version_id,
+        "source_segment_id": source_segment_id,
+        "target_version_id": target_version_id or version_id,
+        "target_segment_id": target_segment_id,
+        "segment": segment,
+        "ancestry": list(ancestry or []),
+        "migration_state": migration_state,
+        "conflict_state": conflict_state,
     }

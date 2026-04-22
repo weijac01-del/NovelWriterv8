@@ -2026,6 +2026,39 @@ class ChapterDraftVersionRecord(BaseModel):
     reverted_to_version_id: str | None = None
 
 
+class ManuscriptSegmentReferenceRecord(BaseModel):
+    """Stable segment reference used by segment-aware manuscript provenance."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    segment_id: str = Field(description="Stable segment identifier.")
+    chapter_id: str = Field(description="Chapter this segment belongs to.")
+    version_id: str = Field(description="Version this segment belongs to.")
+    block_index: int = Field(description="Stable segment block ordering index.")
+    start_offset: int = Field(ge=0, description="Inclusive start offset within the segment text.")
+    end_offset: int = Field(ge=0, description="Exclusive end offset within the segment text.")
+
+    @model_validator(mode="after")
+    def _validate_offsets(self) -> ManuscriptSegmentReferenceRecord:
+        if self.end_offset < self.start_offset:
+            raise ValueError("end_offset must be greater than or equal to start_offset.")
+        return self
+
+
+class ManuscriptProvenanceAncestryRecord(BaseModel):
+    """Lineage link from source segment truth to target segment truth."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source_version_id: str
+    source_segment_id: str
+    target_version_id: str
+    target_segment_id: str
+    relation: Literal["copied", "rewritten", "expanded", "compressed", "derived", "unknown"] = (
+        "derived"
+    )
+
+
 class ChapterDraftDocument(BaseModel):
     """Prose manuscript document paired with a governed chapter brief."""
 
@@ -2768,6 +2801,16 @@ class ManuscriptProvenanceBlockRecord(BaseModel):
         default=None,
         description="Operation receipt that produced this text (required for AI authorship types).",
     )
+    operation_family: Literal[
+        "chapter_composition",
+        "chapter_refresh",
+        "batch_chapter_refresh",
+        "manual_authoring",
+        "unknown",
+    ] = Field(
+        default="unknown",
+        description="Operation family associated with this provenance record.",
+    )
     composition_run_id: str | None = Field(
         default=None,
         description="Composition run ID (for ai_generated and ai_refresh authorship types).",
@@ -2788,6 +2831,47 @@ class ManuscriptProvenanceBlockRecord(BaseModel):
             "chapter version, fully committed, or retained as a truthful failed "
             "commit artifact."
         ),
+    )
+    source_version_id: str | None = Field(
+        default=None,
+        description="Source version ID when this block derives from upstream manuscript content.",
+    )
+    source_segment_id: str | None = Field(
+        default=None,
+        description="Source segment ID when this block derives from upstream manuscript content.",
+    )
+    target_version_id: str | None = Field(
+        default=None,
+        description="Target version ID for this persisted provenance result.",
+    )
+    target_segment_id: str | None = Field(
+        default=None,
+        description="Target segment ID for this persisted provenance result.",
+    )
+    segment: ManuscriptSegmentReferenceRecord | None = Field(
+        default=None,
+        description=(
+            "Stable segment reference for block/span granularity records. "
+            "Legacy chapter-level records may omit this field."
+        ),
+    )
+    ancestry: list[ManuscriptProvenanceAncestryRecord] = Field(
+        default_factory=list,
+        description="Explicit ancestry links between source and target segments.",
+    )
+    migration_state: Literal[
+        "not_applicable",
+        "migrated",
+        "blocked",
+        "conflicted",
+        "manual_resolution_required",
+    ] = Field(
+        default="not_applicable",
+        description="Manual-edit migration state for this provenance record.",
+    )
+    conflict_state: Literal["none", "detected", "unresolved", "resolved"] = Field(
+        default="none",
+        description="Conflict state associated with migration/propagation attempts.",
     )
 
 

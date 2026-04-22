@@ -15,6 +15,15 @@ BATCH_REFRESH_OPERATION_FAMILY = "batch_chapter_refresh"
 COMPOSITION_INITIATOR = "planning-studio"
 
 CompositionRunStatus = Literal["queued", "running", "succeeded", "failed", "cancelled"]
+ProvenanceGranularity = Literal["chapter", "block", "span"]
+MigrationState = Literal[
+    "not_applicable",
+    "migrated",
+    "blocked",
+    "conflicted",
+    "manual_resolution_required",
+]
+ConflictState = Literal["none", "detected", "unresolved", "resolved"]
 BatchRefreshRunStatus = Literal[
     "queued",
     "running",
