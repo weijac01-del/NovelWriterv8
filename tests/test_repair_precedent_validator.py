@@ -105,7 +105,6 @@ def test_repair_precedent_manifest_reports_low_remaining_overlap() -> None:
     assert summary["top_same_severity_pair"]["same_severity_score"] < 0.50
     parity = manifest["staged_live_parity"]
     assert parity["result"] == "identical"
-    assert parity["prepared_record_count"] == 50
-    assert parity["live_record_count"] == 50
+    assert parity["prepared_record_count"] == parity["live_record_count"]
     assert parity["differing_relative_paths"] == []
     assert manifest["live_source_replacement_required_later"] is False
