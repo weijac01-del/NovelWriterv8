@@ -11,9 +11,10 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ## Last verified
 
-- Branch: copilot/implement-serial-backbone-infrastructure
-- Verified on: 2026-04-21
+- Branch: work
+- Verified on: 2026-04-22
 - Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/models.py`, `src/novelwriter/web/app.py`, `tests/test_web_app.py`, and active docs.
+- Includes: batch refresh (multi-chapter Flow Through) milestone implementation
 
 ## What is true now
 
@@ -70,6 +71,26 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `GET /api/planning-studio/chapters/{chapter_id}/refresh-preflight?project_id=<PROJECT_ID>` — preflight inspection contract for manual-edit-loss warning detection. Warns when active chapter prose is `manual_authoring` layered on an AI ancestor and the word-level delta (words added or replaced vs the AI base, computed via `SequenceMatcher`) meets a material threshold (≥ 20 added/changed words). Trivial edits to long chapters do not produce false-positive warnings.
   - `GET /api/planning-studio/chapters/{chapter_id}/stale-state?project_id=<PROJECT_ID>` — chapter-scoped stale-state read API. Reconciles and persists chapter/active-version stale annotations durably before returning canonical stale context.
   - `GET /api/planning-studio/stale-queue?project_id=<PROJECT_ID>` — Planning Studio stale queue API for impacted/stale/conflicting AI-composed or AI-refreshed chapters. Returns chapter identity, active version source/id, stale state, and changed upstream references for truthful action/warning rendering.
+
+### Batch Refresh (Multi-chapter Flow Through) implementation truth
+
+- **New batch refresh schema entities** defined in `src/novelwriter/models.py`:
+  - `BatchRefreshRunRecord` — record of one multi-chapter batch refresh run. Lifecycle states: `queued | running | succeeded | failed | cancelled | partially_succeeded | committed_pending_finalization`. Tracks requested chapters, target count, success/failure counts, and per-target outcomes.
+  - `BatchRefreshTargetRecord` — record of a single chapter target within a batch run. Captures per-chapter status, version linkage, and error truth. Enables mixed-outcome handling where some chapters succeed and others fail within the same batch.
+  - Both registered in `SCHEMA_MODEL_REGISTRY`.
+
+- **Backend batch refresh endpoints** (project-scoped multi-chapter Flow Through):
+  - `POST /api/planning-studio/refresh-chapters/preflight?project_id=<PROJECT_ID>` — batch preflight inspection for multi-chapter selection. Reuses single-chapter preflight logic per target, preserves requested order, rejects duplicate requested chapter IDs, aggregates eligibility/manual-edit-loss warnings/confirmation requirements, and returns unknown/fresh/manual-only targets as explicit ineligible rows rather than silently dropping them.
+  - `POST /api/planning-studio/refresh-chapters?project_id=<PROJECT_ID>` — batch refresh launch. Accepts `chapter_ids` array and optional `note`. Creates one project-scoped parent snapshot, one parent `BatchRefreshRunRecord` with `status: "running"`, executes eligible targets in requested order through `_execute_batch_refresh_target` using the same authoritative chapter refresh commit/receipt/provenance lifecycle, records ineligible or failed targets as durable `BatchRefreshTargetRecord` failures, and determines final batch status: `succeeded` (all targets succeeded), `failed` (all targets failed), or `partially_succeeded` (mixed outcomes). Successful targets preserve `prior_version_id` / compare truth, version ID, receipt ID, and Writing Studio entry path; failed targets do not mutate active chapter truth.
+  - `GET /api/planning-studio/batch-refresh-runs/{run_id}?project_id=<PROJECT_ID>` — retrieve batch refresh run by ID with parent snapshot and ordered target details embedded.
+  - `GET /api/planning-studio/batch-refresh-run?project_id=<PROJECT_ID>` — project-scoped recovery endpoint. Returns currently `running` batch run when present; otherwise returns latest terminal batch run (`lookup_mode: running | latest_terminal`). Enables recovery when batch launch response is lost.
+
+- **Frontend batch refresh support** in `frontend/src/api/client.ts`:
+  - `getBatchRefreshPreflight()` — calls batch preflight endpoint.
+  - `launchBatchRefresh()` — initiates batch refresh launch (`batchRefreshChapters()` remains as a compatibility alias).
+  - `getBatchRefreshRun()` — retrieves specific batch run by ID.
+  - `getProjectBatchRefreshRun()` — project-scoped recovery for lost launch responses.
+  - TypeScript interfaces defined in `frontend/src/types/api.ts`: `BatchRefreshPreflightRequest`, `BatchRefreshPreflightItem`, `BatchRefreshPreflightResponse`, `BatchRefreshLaunchRequest`, `BatchRefreshLaunchResponse`, `BatchRefreshRunRecord`, `BatchRefreshTargetRecord`, `ProjectBatchRefreshRunLookupResponse`, `BatchRefreshReviewContext`.
   - Implementation is now split across dedicated backend seam modules under `src/novelwriter/composition/` (`contracts.py`, `runs.py`, `snapshots.py`, `provenance.py`, `versions.py`, `read_models.py`) with route orchestration retained in `src/novelwriter/web/app.py`. `_persist_packet_revision` delegates chapter-draft version persistence/linkage writes through the composition versions seam.
   - Durable stale-state classification is now implemented in `src/novelwriter/composition/stale_state.py` and is wired into packet persistence plus the real predraft/governing sync path (`_sync_chapter_packets_from_predraft`) so upstream version promotions update downstream chapter stale annotations without silently rewriting chapter prose.
 - **Writing Studio provenance/read-model endpoints (backend-only)**:
@@ -84,7 +105,13 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
-- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, and batch refresh execution.
+- **Batch Flow Through (first-pass multi-chapter refresh) is now implemented with explicit batch contracts**:
+  - `POST /api/planning-studio/refresh-chapters/preflight` performs inspection-only eligibility checks and returns mixed eligible/ineligible rows with reasons.
+  - `POST /api/planning-studio/refresh-chapters` hard-rejects unknown/ineligible chapter IDs (no silent filtering), executes launchable targets only, and persists a distinct parent batch run (`BRRUN-*`) plus one target record per launched chapter.
+  - `GET /api/planning-studio/batch-refresh-runs/{run_id}` returns full run-with-targets retrieval shape.
+  - `GET /api/planning-studio/batch-refresh-run` returns project-scoped active/latest lookup with explicit `lookup_mode`.
+  - Parent batch status is truthful (`succeeded`, `failed`, `partially_succeeded`) from per-target outcomes; failed targets do not mutate active chapter truth because target execution delegates to existing no-mutation-on-failure single refresh behavior.
+- **Still deferred as part of this slice**: automatic edit migration, partial-chapter composition, cross-chapter coherence regeneration, and surgical propagation.
 - Deferred capabilities are explicitly surfaced in Planning Studio copy: Flow Through remains full-chapter replace/regenerate and does not imply automatic manual-edit migration; partial-chapter composition is called out as deferred.
 
 
@@ -97,6 +124,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Writing Studio chapter list now renders stale/freshness status from the backend stale-state contract (`GET /api/planning-studio/chapters/{chapter_id}/stale-state`) and shows per-chapter provenance summary chips from `GET /api/writing-studio/chapters/{chapter_id}/provenance-summary`.
 - Writing Studio chapter editor now exposes provenance summary, provenance record inspection, and operation-receipt detail (`provenance-summary`, `provenance-records`, `operation-receipt`) for the active chapter version.
 - Writing Studio now supports truthful refresh-review landing context from refresh deep links (`refresh_run_id`, `compare_to`) using explicit chapter-scoped review state (deep-link params are consumed then cleared). Review context does not leak across chapter navigation, and refresh preflight reads only run for the active review-target chapter.
+- Writing Studio now supports truthful batch refresh review landing from `batch_refresh_run_id`. It fetches the parent batch run from backend truth, derives an ordered review queue from successful targets only, excludes failed targets entirely, preserves each target's prior-version compare context while navigating next/previous, and finishes batch review by clearing local review context only (no aggregate acceptance mutation).
 - Writing Studio refresh review now has explicit lifecycle controls: writers can either revert via the existing chapter version-history revert path (`POST /api/writing-studio/chapters/{chapter_id}/revert`) or keep the refreshed draft via a no-mutation "finish review" action that exits review mode.
 - Writing Studio refresh-review context now surfaces manual-edit-loss warning signals truthfully from backend preflight (`GET /api/planning-studio/chapters/{chapter_id}/refresh-preflight`) when available and preserves explicit warning copy when the replaced version is manual-authored.
 - Writing Studio refresh-review provenance context now fetches and displays both prior-version and refreshed-version provenance/receipt truth through version-scoped contracts (`version_id` query parameter on provenance summary/records/operation-receipt endpoints).
