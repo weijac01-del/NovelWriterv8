@@ -3,13 +3,10 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This slice adds segment-aware provenance schema/model fields and seam-level tests only; it does not change live product-surface behavior or status-ledger truth claims."
+justification: "This repair pass tightens shared provenance substrate integrity (granularity and linkage validation) and seam tests only; no route/UI/product-surface behavior claims changed."
 related_code_paths:
   - "src/novelwriter/models.py"
-  - "src/novelwriter/composition/contracts.py"
   - "src/novelwriter/composition/provenance.py"
-  - "src/novelwriter/composition/read_models.py"
   - "tests/test_composition_seams.py"
 verification_summary:
   - "pytest -q tests/test_composition_seams.py (pass)"
-  - "pytest -q tests/test_web_app.py -k 'writing_studio_provenance_summary_ai_composition_version or writing_studio_provenance_records_ai_composition_no_stored_block_is_truthful' (fails in environment: missing httpx dependency during collection)"

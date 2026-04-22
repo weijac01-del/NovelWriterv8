@@ -88,12 +88,13 @@ def test_composition_record_builders_share_stable_contract_shape() -> None:
     assert response["operation_receipt_id"] == receipt["receipt_id"]
     assert block["operation_receipt_id"] == receipt["receipt_id"]
     assert block["operation_family"] == "chapter_composition"
+    assert block["granularity"] == "chapter"
     assert block["target_version_id"] == "CDV-1"
     assert block["migration_state"] == "not_applicable"
     assert block["conflict_state"] == "none"
 
 
-def test_segment_aware_provenance_record_serialization_roundtrip() -> None:
+def test_segment_aware_provenance_record_serialization_roundtrip_block_granularity() -> None:
     block = build_provenance_block_record(
         block_id="PBLK-SEG-1",
         version_id="CDV-2",
@@ -133,12 +134,40 @@ def test_segment_aware_provenance_record_serialization_roundtrip() -> None:
     serialized = record.model_dump(mode="json")
     roundtripped = ManuscriptProvenanceBlockRecord.model_validate(serialized)
     assert roundtripped.operation_family == "chapter_refresh"
+    assert roundtripped.granularity == "block"
     assert roundtripped.segment is not None
     assert roundtripped.segment.segment_id == "SEG-CH-2-CDV-2-001"
     assert len(roundtripped.ancestry) == 1
     assert roundtripped.ancestry[0].relation == "rewritten"
     assert roundtripped.migration_state == "migrated"
     assert roundtripped.conflict_state == "resolved"
+
+
+def test_segment_aware_builder_can_emit_span_granularity() -> None:
+    block = build_provenance_block_record(
+        block_id="PBLK-SPAN-1",
+        version_id="CDV-3",
+        chapter_id="CH-3",
+        project_id="PROJ-3",
+        receipt_id="OREC-3",
+        run_id="RRUN-3",
+        snapshot_id="CSNAP-3",
+        pack_references={},
+        created_at="2026-04-21T03:00:00+00:00",
+        granularity="span",
+        segment={
+            "segment_id": "SEG-CH-3-CDV-3-001",
+            "chapter_id": "CH-3",
+            "version_id": "CDV-3",
+            "block_index": 0,
+            "start_offset": 5,
+            "end_offset": 35,
+        },
+    )
+    parsed = ManuscriptProvenanceBlockRecord.model_validate(block)
+    assert parsed.granularity == "span"
+    assert parsed.segment is not None
+    assert parsed.target_segment_id == "SEG-CH-3-CDV-3-001"
 
 
 def test_legacy_chapter_level_provenance_stays_valid_without_segment_fields() -> None:
@@ -163,6 +192,8 @@ def test_legacy_chapter_level_provenance_stays_valid_without_segment_fields() ->
     assert legacy.ancestry == []
     assert legacy.source_segment_id is None
     assert legacy.target_segment_id is None
+    assert legacy.migration_state == "not_applicable"
+    assert legacy.conflict_state == "none"
 
 
 def test_segment_reference_validation_rejects_invalid_offsets() -> None:
@@ -208,6 +239,128 @@ def test_migration_and_conflict_fields_are_validated() -> None:
         assert "migration_state" in str(exc)
     else:  # pragma: no cover
         raise AssertionError("Expected invalid migration state to fail validation.")
+
+
+def test_segment_linkage_rejects_mismatched_target_version_or_segment() -> None:
+    mismatched_version = build_provenance_block_record(
+        block_id="PBLK-LINK-1",
+        version_id="CDV-9",
+        chapter_id="CH-9",
+        project_id="PROJ-9",
+        receipt_id="OREC-9",
+        run_id="RRUN-9",
+        snapshot_id="CSNAP-9",
+        pack_references={},
+        created_at="2026-04-21T00:09:00+00:00",
+        target_version_id="CDV-9",
+        target_segment_id="SEG-CH-9-CDV-9-001",
+        segment={
+            "segment_id": "SEG-CH-9-CDV-9-001",
+            "chapter_id": "CH-9",
+            "version_id": "CDV-OTHER",
+            "block_index": 0,
+            "start_offset": 0,
+            "end_offset": 20,
+        },
+    )
+    try:
+        ManuscriptProvenanceBlockRecord.model_validate(mismatched_version)
+    except ValidationError as exc:
+        assert "target_version_id must match segment.version_id" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("Expected mismatched target_version linkage to fail validation.")
+
+    mismatched_segment = build_provenance_block_record(
+        block_id="PBLK-LINK-2",
+        version_id="CDV-10",
+        chapter_id="CH-10",
+        project_id="PROJ-10",
+        receipt_id="OREC-10",
+        run_id="RRUN-10",
+        snapshot_id="CSNAP-10",
+        pack_references={},
+        created_at="2026-04-21T00:10:00+00:00",
+        target_segment_id="SEG-CH-10-CDV-10-XYZ",
+        segment={
+            "segment_id": "SEG-CH-10-CDV-10-001",
+            "chapter_id": "CH-10",
+            "version_id": "CDV-10",
+            "block_index": 0,
+            "start_offset": 0,
+            "end_offset": 20,
+        },
+    )
+    try:
+        ManuscriptProvenanceBlockRecord.model_validate(mismatched_segment)
+    except ValidationError as exc:
+        assert "target_segment_id must match segment.segment_id" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("Expected mismatched target_segment linkage to fail validation.")
+
+
+def test_ancestry_linkage_rejects_mismatched_target_truth() -> None:
+    invalid_ancestry = build_provenance_block_record(
+        block_id="PBLK-ANC-1",
+        version_id="CDV-11",
+        chapter_id="CH-11",
+        project_id="PROJ-11",
+        receipt_id="OREC-11",
+        run_id="RRUN-11",
+        snapshot_id="CSNAP-11",
+        pack_references={},
+        created_at="2026-04-21T00:11:00+00:00",
+        segment={
+            "segment_id": "SEG-CH-11-CDV-11-001",
+            "chapter_id": "CH-11",
+            "version_id": "CDV-11",
+            "block_index": 0,
+            "start_offset": 0,
+            "end_offset": 20,
+        },
+        ancestry=[
+            {
+                "source_version_id": "CDV-10",
+                "source_segment_id": "SEG-CH-11-CDV-10-001",
+                "target_version_id": "CDV-MISMATCH",
+                "target_segment_id": "SEG-CH-11-CDV-11-001",
+                "relation": "rewritten",
+            }
+        ],
+    )
+    try:
+        ManuscriptProvenanceBlockRecord.model_validate(invalid_ancestry)
+    except ValidationError as exc:
+        assert "ancestry target_version_id must match" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("Expected mismatched ancestry target truth to fail validation.")
+
+
+def test_builder_rejects_segment_truth_with_forced_chapter_granularity() -> None:
+    try:
+        build_provenance_block_record(
+            block_id="PBLK-GRAN-1",
+            version_id="CDV-12",
+            chapter_id="CH-12",
+            project_id="PROJ-12",
+            receipt_id="OREC-12",
+            run_id="RRUN-12",
+            snapshot_id="CSNAP-12",
+            pack_references={},
+            created_at="2026-04-21T00:12:00+00:00",
+            granularity="chapter",
+            segment={
+                "segment_id": "SEG-CH-12-CDV-12-001",
+                "chapter_id": "CH-12",
+                "version_id": "CDV-12",
+                "block_index": 0,
+                "start_offset": 0,
+                "end_offset": 20,
+            },
+        )
+    except ValueError as exc:
+        assert "segment-aware provenance cannot be emitted with chapter granularity" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("Expected forced chapter granularity to fail for segment truth.")
 
 
 def test_stale_state_classifier_detects_material_and_advisory_changes() -> None:
