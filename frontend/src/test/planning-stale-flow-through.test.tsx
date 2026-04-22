@@ -445,7 +445,7 @@ describe('Planning Studio stale queue and Flow Through', () => {
 
     const summary = screen.getByTestId('planning-batch-refresh-selection-summary');
     expect(within(summary).getByText(/2 selected/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Batch Flow Through selected' }));
+    await user.click(screen.getByRole('button', { name: 'Check selected' }));
 
     await waitFor(() => expect(vi.mocked(preflightRefreshChapters)).toHaveBeenCalledWith('PROJ-001', ['CH-1', 'CH-2']));
     expect(await screen.findByTestId('planning-batch-refresh-preflight')).toHaveTextContent(/1 eligible/i);
@@ -453,6 +453,8 @@ describe('Planning Studio stale queue and Flow Through', () => {
     expect(screen.getByTestId('planning-batch-refresh-preflight-row-CH-1')).toHaveTextContent(/44 changed\/added words/i);
     expect(screen.getByTestId('planning-batch-refresh-preflight-row-CH-2')).toHaveTextContent(/Chapter is already fresh/i);
 
+    expect(vi.mocked(refreshChapters)).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Proceed with batch Flow Through' }));
     await waitFor(() => expect(vi.mocked(refreshChapters)).toHaveBeenCalledWith('PROJ-001', ['CH-1']));
   });
 
@@ -463,21 +465,25 @@ describe('Planning Studio stale queue and Flow Through', () => {
       refreshChapters,
       getProjectBatchRefreshRun,
     } = await import('../api/client');
+    vi.mocked(refreshChapters).mockReset();
+    vi.mocked(getProjectBatchRefreshRun).mockReset();
     vi.mocked(getPlanningStaleQueue).mockResolvedValueOnce(twoChapterStaleQueue() as never);
     vi.mocked(preflightRefreshChapters).mockResolvedValueOnce(allEligibleBatchPreflight() as never);
     vi.mocked(refreshChapters).mockResolvedValueOnce({ run: batchRun('succeeded') } as never);
-    vi.mocked(getProjectBatchRefreshRun).mockResolvedValueOnce(batchRun('succeeded') as never);
     const user = userEvent.setup();
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByLabelText('Select CH-1 for batch Flow Through'));
     await user.click(await screen.findByLabelText('Select CH-2 for batch Flow Through'));
-    await user.click(screen.getByRole('button', { name: 'Batch Flow Through selected' }));
+    await user.click(screen.getByRole('button', { name: 'Check selected' }));
+    await screen.findByTestId('planning-batch-refresh-preflight');
+    await user.click(screen.getByRole('button', { name: 'Proceed with batch Flow Through' }));
 
     await waitFor(() => expect(vi.mocked(refreshChapters)).toHaveBeenCalledWith('PROJ-001', ['CH-1', 'CH-2']));
-    await waitFor(() => expect(vi.mocked(getProjectBatchRefreshRun)).toHaveBeenCalledWith('PROJ-001'));
+    expect(vi.mocked(getProjectBatchRefreshRun)).not.toHaveBeenCalled();
     expect(await screen.findByTestId('planning-operation-banner-batch-refresh')).toHaveTextContent(/Batch Flow Through succeeded/i);
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('batch_refresh_run_id=BRRUN-1')));
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
   });
 
   it('recovers batch Flow Through truth after launch trouble and shows mixed outcomes', async () => {
@@ -487,6 +493,8 @@ describe('Planning Studio stale queue and Flow Through', () => {
       refreshChapters,
       getProjectBatchRefreshRun,
     } = await import('../api/client');
+    vi.mocked(refreshChapters).mockReset();
+    vi.mocked(getProjectBatchRefreshRun).mockReset();
     vi.mocked(getPlanningStaleQueue).mockResolvedValueOnce(twoChapterStaleQueue() as never);
     vi.mocked(preflightRefreshChapters).mockResolvedValueOnce(allEligibleBatchPreflight() as never);
     vi.mocked(refreshChapters).mockRejectedValueOnce(new Error('network lost'));
@@ -496,7 +504,9 @@ describe('Planning Studio stale queue and Flow Through', () => {
 
     await user.click(await screen.findByLabelText('Select CH-1 for batch Flow Through'));
     await user.click(await screen.findByLabelText('Select CH-2 for batch Flow Through'));
-    await user.click(screen.getByRole('button', { name: 'Batch Flow Through selected' }));
+    await user.click(screen.getByRole('button', { name: 'Check selected' }));
+    await screen.findByTestId('planning-batch-refresh-preflight');
+    await user.click(screen.getByRole('button', { name: 'Proceed with batch Flow Through' }));
 
     await waitFor(() => expect(vi.mocked(getProjectBatchRefreshRun)).toHaveBeenCalledWith('PROJ-001'));
     const banner = await screen.findByTestId('planning-operation-banner-batch-refresh');
@@ -504,6 +514,7 @@ describe('Planning Studio stale queue and Flow Through', () => {
     expect(banner).toHaveTextContent(/Chapter CH-1: succeeded/i);
     expect(banner).toHaveTextContent(/Chapter CH-2: failed: gate blocked/i);
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('batch_refresh_run_id=BRRUN-1')));
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
   });
 
   it('renders preflight warning before refresh and allows Flow Through', async () => {
@@ -744,7 +755,9 @@ describe('Planning Studio stale queue and Flow Through', () => {
     renderWithProviders(<PlanningHubPage />);
 
     await user.click(await screen.findByLabelText('Select CH-1 for batch Flow Through'));
-    await user.click(screen.getByRole('button', { name: 'Batch Flow Through selected' }));
+    await user.click(screen.getByRole('button', { name: 'Check selected' }));
+    await screen.findByTestId('planning-batch-refresh-preflight');
+    await user.click(screen.getByRole('button', { name: 'Proceed with batch Flow Through' }));
 
     await waitFor(() => expect(vi.mocked(preflightRefreshChapters)).toHaveBeenCalled());
     await waitFor(() => expect(vi.mocked(refreshChapters)).toHaveBeenCalledWith('PROJ-001', ['CH-1']));

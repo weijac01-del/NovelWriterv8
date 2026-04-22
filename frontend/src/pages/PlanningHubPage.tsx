@@ -768,26 +768,37 @@ export function PlanningHubPage() {
       queryClient.invalidateQueries({ queryKey: ['planning-studio-stale-queue', currentProjectId] });
       setBatchSelectedChapterIds([]);
       setBatchPreflightError(null);
+      setBatchPreflight(null);
     },
-    onError: (error: Error) => addToast(describeApiError(error, 'Batch Flow Through failed.'), 'error'),
   });
 
-  const runBatchPreflightAndLaunch = async () => {
+  const runBatchPreflight = async () => {
+    if (batchSelectedChapterIds.length === 0) {
+      const message = 'Select at least one stale chapter for batch Flow Through.';
+      setBatchPreflightError(message);
+      setBatchPreflight(null);
+      return;
+    }
     const preflight = await preflightRefreshChapters(currentProjectId ?? '', batchSelectedChapterIds);
     setBatchPreflight(preflight);
     setBatchPreflightError(null);
-    if (preflight.eligible_chapter_ids.length === 0) {
-      const message = 'No eligible chapters selected for batch Flow Through.';
+    setBatchOperationBanner(null);
+  };
+
+  const launchBatchFromPreflight = async () => {
+    if (!batchPreflight) {
+      const message = 'Run batch preflight before launching Flow Through.';
       setBatchPreflightError(message);
-      addToast(message, 'warning');
       return;
     }
+    if (batchPreflight.eligible_chapter_ids.length === 0) {
+      const message = 'No eligible chapters from the latest batch preflight result.';
+      setBatchPreflightError(message);
+      return;
+    }
+
     try {
-      const response = await batchRefreshMutation.mutateAsync(preflight.eligible_chapter_ids);
-      const recovered = await resolveRecoveredBatchRefreshRun();
-      if (!recovered) {
-        applyBatchRunTruth(response.run);
-      }
+      await batchRefreshMutation.mutateAsync(batchPreflight.eligible_chapter_ids);
     } catch (error) {
       const recovered = await resolveRecoveredBatchRefreshRun();
       if (!recovered) {
@@ -1061,10 +1072,18 @@ export function PlanningHubPage() {
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
-                  onClick={() => runBatchPreflightAndLaunch().catch((error: Error) => addToast(describeApiError(error, error.message), 'error'))}
+                  onClick={() => runBatchPreflight().catch((error: Error) => addToast(describeApiError(error, error.message), 'error'))}
                   disabled={batchSelectedChapterIds.length === 0 || batchRefreshMutation.isPending}
                 >
-                  Batch Flow Through selected
+                  Check selected
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => launchBatchFromPreflight().catch((error: Error) => addToast(describeApiError(error, error.message), 'error'))}
+                  disabled={!batchPreflight || batchRefreshMutation.isPending || batchPreflight.eligible_chapter_ids.length === 0}
+                >
+                  Proceed with batch Flow Through
                 </button>
                 <span className="text-xs text-muted" data-testid="planning-batch-refresh-selection-summary">{batchSelectedChapterIds.length} selected</span>
               </div>
