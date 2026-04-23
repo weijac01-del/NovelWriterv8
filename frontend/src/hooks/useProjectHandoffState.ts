@@ -36,7 +36,7 @@ export function surfaceToPath(
     case 'dashboard':
       return buildProjectPath('/dashboard', projectId, params);
     default:
-      return buildProjectPath('/workstation', projectId, params);
+      return buildProjectPath('/dashboard', projectId, params);
   }
 }
 
@@ -58,7 +58,8 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
   const handoff = query.data ?? null;
   const actions = handoff?.actions ?? {};
   const persistence = handoff?.persistence ?? {};
-  const isSpecLocked = handoff?.spec_locked ?? false;
+  const specLockKnown = typeof handoff?.spec_locked === 'boolean';
+  const isSpecLocked = handoff?.spec_locked === true;
   const workflowStatus = handoff?.workflow_status ?? 'unknown';
   const exportAllowed = actions.export?.allowed ?? handoff?.is_export_ready ?? false;
   const draftAllowed = actions.draft?.allowed ?? handoff?.draft_ready ?? false;
@@ -103,6 +104,7 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
     handoff,
     isLoading: query.isLoading,
     isError: query.isError,
+    refetch: query.refetch,
     /** The primary recommended next surface (highest priority). */
     primarySurface: handoff?.recommended_surfaces?.[0] ?? null,
     /** All recommended surfaces sorted by priority. */
@@ -117,6 +119,8 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
     persistence,
     /** Canonical Blueprint lock state. */
     isSpecLocked,
+    /** Whether canonical Blueprint lock truth is known. */
+    specLockKnown,
     /** Canonical workflow status. */
     workflowStatus,
     /** Whether the project is ready for export. */

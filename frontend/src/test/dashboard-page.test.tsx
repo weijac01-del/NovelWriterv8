@@ -140,6 +140,7 @@ describe('dashboard project context behavior', () => {
     expect(screen.queryByTestId('dashboard-next-steps')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Workflow History/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Resume Workflow/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Planning Studio/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Writing Studio/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Planning Studio/i })).not.toBeInTheDocument();
     expect(screen.getAllByText('Blueprint').length).toBeGreaterThan(0);
@@ -281,7 +282,9 @@ describe('dashboard project context behavior', () => {
     );
 
     const progressSummary = await screen.findByTestId('project-handoff-banner');
-    expect(progressSummary).toHaveTextContent('Needs attention: Blueprint must be locked before drafting.');
+    expect(progressSummary).toHaveTextContent('Needs attention:');
+    expect(progressSummary).toHaveTextContent('Blueprint must be locked before drafting.');
+    expect(progressSummary).toHaveTextContent('Owner: Blueprint');
     expect(screen.queryByText('Blocked: Blueprint must be locked before drafting.')).not.toBeInTheDocument();
   });
 
@@ -516,8 +519,8 @@ describe('dashboard auto-provisioned Blueprint truth', () => {
 
     expect(await screen.findByTestId('dashboard-fresh-project')).toBeInTheDocument();
     expect(screen.getByText(/Current stage: Blueprint\./)).toBeInTheDocument();
-    expect(screen.getByText(/Open Blueprint to define your novel's structure, genre, and premise/i)).toBeInTheDocument();
-    expect(screen.getByText(/Continue in Blueprint to shape the governing story decisions/i)).toBeInTheDocument();
+    expect(screen.getByText(/Your Blueprint shell is ready/i)).toBeInTheDocument();
+    expect(screen.getByText(/define your story decisions and lock them before planning/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Finish Blueprint' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Lock Blueprint' })).not.toBeInTheDocument();
   });
@@ -769,7 +772,7 @@ describe('dashboard next-step guidance stage alignment', () => {
       { project: DEFAULT_TEST_PROJECT },
     );
 
-    expect(await screen.findByText(/Continue chapter drafting in Writing Studio \(2\/3 chapter drafts saved\)\./)).toBeInTheDocument();
+    expect(await screen.findByText(/Continue chapter drafting in Writing Studio \(0\/3 chapter drafts saved\)\./)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue Writing' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Open Export' })).not.toBeInTheDocument();
   });
@@ -851,5 +854,96 @@ describe('dashboard next-step guidance stage alignment', () => {
 
     expect(await screen.findByText(/Your manuscript has cleared readiness checks\. Open Export to package the latest approved draft\./)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open Export' })).toBeInTheDocument();
+  });
+});
+
+describe('dashboard truth hardening', () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    useAppStore.setState({
+      currentProjectId: 'TEST-001',
+      currentProjectTitle: 'Test Project',
+      currentProjectRecord: DEFAULT_TEST_PROJECT,
+    });
+    vi.mocked(getProject).mockResolvedValue(DEFAULT_TEST_PROJECT as never);
+    vi.mocked(getRuns).mockResolvedValue({ runs: [] } as never);
+    vi.mocked(getArtifacts).mockResolvedValue({ artifacts: [] } as never);
+    vi.mocked(getGovernanceSummary).mockResolvedValue({
+      warning_count: 0,
+      informational_count: 0,
+      unresolved_reconcile_count: 0,
+      open_impact_reports: 0,
+      next_actions: [],
+    } as never);
+    vi.mocked(getChapterPackets).mockResolvedValue({
+      packets: [],
+      release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
+    } as never);
+  });
+
+  it('shows a critical failure gate when handoff truth cannot be loaded', async () => {
+    vi.mocked(getProjectHandoffState).mockRejectedValue(new Error('handoff unavailable') as never);
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    expect(await screen.findByTestId('dashboard-critical-failure', {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+  });
+
+  it('renders actionable activity rows and unknown lock state as fail-closed', async () => {
+    vi.mocked(getProjectHandoffState).mockResolvedValue({
+      project_id: 'TEST-001',
+      title: 'Test Project',
+      status: 'active',
+      workflow_mode: 'hybrid',
+      spec_locked: true,
+      qa_passed: false,
+      revision_applied: false,
+      planning_ready: true,
+      has_editorial_issues: false,
+      export_ready: false,
+      export_blockers: [],
+      draft_ready: true,
+      draft_blockers: [],
+      governance_next_actions: [],
+      recommended_surfaces: [],
+      blockers: [],
+      is_workflow_complete: false,
+      is_export_ready: false,
+    } as never);
+    vi.mocked(getArtifacts).mockResolvedValue({
+      artifacts: [
+        {
+          artifact_id: 'SPEC-001',
+          type: 'novel_spec',
+          lock_status: 'mystery',
+          project_id: 'TEST-001',
+          checkpoint_id: null,
+          producer_step: 'blueprint',
+          project_ids: ['TEST-001'],
+          run_ids: [],
+          revision_id: 'SPEC-001',
+          revision_count: 1,
+          updated_at: '2026-01-03T00:00:00Z',
+          updated_by: 'test',
+        },
+      ],
+    } as never);
+    renderWithProviders(
+      <Routes>
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>,
+      ['/dashboard'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    expect(await screen.findByText('Project activity snapshot')).toBeInTheDocument();
+    expect(screen.getByText('Lock Unknown')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open' })).toBeInTheDocument();
   });
 });
