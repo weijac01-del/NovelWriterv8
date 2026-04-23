@@ -15,7 +15,7 @@
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the coded language would pass scrutiny from an uninitiated observer while remaining unambiguous to the intended recipient.",
+      "guidance": "Check both legs of integrity: the cover dialogue must pass as ordinary traffic, and the next visible action must materially raise cost or risk in the scene.",
       "use_case": "diagnostics"
     },
     {
@@ -40,6 +40,12 @@
       "rationale": "The dispatch voice provides the controlled, information-dense register needed for coded communication.",
       "record_id": "VP-CLP-DISPATCH-V1",
       "relation": "voice_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route",
+      "rationale": "Use this precedent when coded instruction mechanics are present but public-facing pressure still reads underpriced or consequence-light."
     }
   ],
   "negative_indicators": [

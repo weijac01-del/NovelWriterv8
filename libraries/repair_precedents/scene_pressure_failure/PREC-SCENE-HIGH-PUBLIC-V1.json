@@ -40,8 +40,8 @@
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Helps restage a visible pressure beat so cost changes on the page.",
-      "record_id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
+      "rationale": "This pattern supplies a concrete pressure chassis for monitored-channel instruction scenes where consequence must surface through action, not exposition.",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
       "relation": "repair_alignment_reference"
     }
   ],
@@ -66,7 +66,7 @@
   },
   "repair_steps": [
     "Repair the reader-visible dead zone where the scene obviously stops pressing on the characters.",
-    "Restage visible action, refusal, and consequence so the scene feels squeezed rather than merely described as tense.",
+    "Restage visible action, refusal, and consequence so the scene feels squeezed rather than merely described as tense; verify the post-instruction action now spends real tactical cost.",
     "Perform a reader-facing pressure pass to confirm every beat now changes risk, time, leverage, or available options."
   ],
   "repair_strategy": "rebuild_scene_pressure",

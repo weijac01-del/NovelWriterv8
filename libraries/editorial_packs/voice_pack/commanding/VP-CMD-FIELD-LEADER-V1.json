@@ -1,112 +1,118 @@
 {
-    "archetype_label": "Commanding — field leader",
-    "cadence_profile": {
-        "interruption_style": "two-step confirmation loops interruptions under pressure",
-        "pause_style": "route-fragment commands pauses when recalibrating",
-        "sentence_shape": "clock checks with clipped follow-through",
-        "turn_length_bias": "brief under urgency, extends only for risk framing"
+  "archetype_label": "Commanding \u2014 field leader",
+  "cadence_profile": {
+    "interruption_style": "two-step confirmation loops interruptions under pressure",
+    "pause_style": "route-fragment commands pauses when recalibrating",
+    "sentence_shape": "clock checks with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Commanding \u2014 field leader is a reusable voice-control record for mobile unit command during uncertain terrain contact with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "clock checks",
+    "route-fragment commands",
+    "two-step confirmation loops"
+  ],
+  "directness_profile": "Field command voice: distributed control and branch planning.",
+  "downstream_uses": [
+    {
+      "guidance": "Anchor generation in mobile-contact urgency: clock checks launch the turn, route-fragment commands assign action, and two-step confirmation loops close decisions before the next hazard spike.",
+      "use_case": "controlled_generation"
     },
-    "definition": "Commanding — field leader is a reusable voice-control record for mobile unit command during uncertain terrain contact with distinct cadence, social pressure behavior, and failure modes.",
-    "dialogue_markers": [
-        "clock checks",
-        "route-fragment commands",
-        "two-step confirmation loops"
-    ],
-    "directness_profile": "Field command voice: distributed control and branch planning.",
-    "downstream_uses": [
-        {
-            "guidance": "Anchor controlled generation in clock checks and route-fragment commands, then let two-step confirmation loops surface as the scene tightens. That mix keeps VP-CMD-FIELD-LEADER-V1 specific to mobile unit command during uncertain terrain contact instead of collapsing into the paired record's supply-led directives reflex.",
-            "use_case": "controlled_generation"
-        },
-        {
-            "guidance": "The review pass should fail lines that skip two-step confirmation loops, ignore the status behavior 'Uses rank to set task cadence, then reopens floor for tactical exceptions', or swap this record's pressure behavior for the sibling's supply-led directives-driven version.",
-            "use_case": "diagnostics"
-        },
-        {
-            "guidance": "Fix drift by replanting route-fragment commands and two-step confirmation loops, then check whether the speaker still behaves according to 'Uses rank to set task cadence, then reopens floor for tactical exceptions'. If not, keep revising before touching plot exposition.",
-            "use_case": "repair"
-        }
-    ],
-    "false_note_signals": [
-        "grandstanding speeches before action",
-        "ignoring subordinate field intel"
-    ],
-    "family": "voice_pack",
-    "genre_overlays": [
-        "military",
-        "thriller"
-    ],
-    "hedging_profile": "low",
-    "humor_profile": "Humor here comes out as spent-contact irony traded only once the route is stabilised. It works only when the speaker can keep control of mobile unit command during uncertain terrain contact; once pressure rises into 'Under pressure, compresses to time stamps and fallback branches instead of motivational talk', the jokes tighten or vanish.",
-    "idiolect": {
-        "directness": "high",
-        "formality": "mid",
-        "hedging_rate": "low",
-        "metaphor_tendency": "low",
-        "verbosity": "low"
+    {
+      "guidance": "The review pass should fail lines that skip two-step confirmation loops, ignore the status behavior 'Uses rank to set task cadence, then reopens floor for tactical exceptions', or swap this record's pressure behavior for the sibling's supply-led directives-driven version.",
+      "use_case": "diagnostics"
     },
-    "interiority_markers": [
-        "map-risk recalculation",
-        "casualty-odds triage",
-        "contingency slotting"
-    ],
-    "interruption_behavior": "two-step confirmation loops interruptions under pressure",
-    "intimacy_behavior": "Shows trust by delegating risk-critical choices to proven operators.",
-    "lexical_preferences": {
-        "avoided_terms": [
-            "always",
-            "never"
-        ],
-        "preferred_terms": [
-            "window",
-            "fallback",
-            "mark",
-            "confirm",
-            "vector"
-        ],
-        "taboo_phrases": [
-            "stock archetype monologues",
-            "genre cliche slogans"
-        ]
-    },
-    "linked_constructs": [
-        {
-            "family": "diction_pack",
-            "rationale": "DP-MILITARY-COMMAND-BRIEF-V1 is the right register anchor because scenes in mobile unit command during uncertain terrain contact call for a lexicon that can carry terms like window, fallback, and mark without sounding imported from another family.",
-            "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-            "relation": "supports_register"
-        },
-        {
-            "family": "repair_precedents",
-            "rationale": "PREC-VOICE-HIGH-PUBLIC-V1 is the repair route because when this voice breaks, the failure shows up as under pressure, compresses to time stamps and fallback branches instead of motivational talk; that precedent already models how to diagnose the resulting drift in mobile unit command during uncertain terrain contact scenes.",
-            "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-            "relation": "repair_route"
-        }
-    ],
+    {
+      "guidance": "Fix drift by replanting route-fragment commands and two-step confirmation loops, then check whether the speaker still behaves according to 'Uses rank to set task cadence, then reopens floor for tactical exceptions'. If not, keep revising before touching plot exposition.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "grandstanding speeches before action",
+    "ignoring subordinate field intel"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "military",
+    "thriller"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Humor here comes out as spent-contact irony traded only once the route is stabilised. It works only when the speaker can keep control of mobile unit command during uncertain terrain contact; once pressure rises into 'Under pressure, compresses to time stamps and fallback branches instead of motivational talk', the jokes tighten or vanish.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "mid",
+    "hedging_rate": "low",
     "metaphor_tendency": "low",
-    "provenance": {
-        "method": "staging_voice_pack_field_leader_shell_break",
-        "notes": "Stage corrective pass (2026-04-21): rewrote this record's provenance note and high-risk link rationales after validator flagged shell similarity. The updated text now documents field-command specifics—clock-check cadence, fallback branch language, and route-fragment authority—rather than a generic rewrite receipt.",
-        "rights": "owned",
-        "source": "repo_authored",
-        "source_refs": [
-            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-            "docs/content_pipeline.md"
-        ]
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "map-risk recalculation",
+    "casualty-odds triage",
+    "contingency slotting"
+  ],
+  "interruption_behavior": "two-step confirmation loops interruptions under pressure",
+  "intimacy_behavior": "Shows trust by delegating risk-critical choices to proven operators.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "window",
+      "fallback",
+      "mark",
+      "confirm",
+      "vector"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "record_id": "SLX-CMBT-URGENT-INSTRUCTION-V1",
+      "relation": "situational_anchor",
+      "rationale": "This voice is stress-tested in urgent-instruction combat scenes where branch commands, confirmation loops, and execution constraints must all survive active contact."
     },
-    "record_id": "VP-CMD-FIELD-LEADER-V1",
-    "repair_implication": {
-        "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under mobile unit command during uncertain terrain contact; it is most useful once generic family language has started erasing clock checks and route-fragment commands.",
-        "failure_if_ignored": "If this record is ignored, scenes set in mobile unit command during uncertain terrain contact stop feeling governed by the right speaker logic; clock checks and route-fragment commands fall away, the pressure move 'Under pressure, compresses to time stamps and fallback branches instead of motivational talk' thins out, and the line can be mistaken for the sibling variant built on supply-led directives.",
-        "repair_guidance": "Rebuild the passage around how this speaker handles pressure: two-step confirmation loops should narrow the line, 'Uses rank to set task cadence, then reopens floor for tactical exceptions' should shape authority, and 'Shows trust by delegating risk-critical choices to proven operators' should keep closeness from turning generic."
+    {
+      "family": "diction_pack",
+      "rationale": "DP-MILITARY-COMMAND-BRIEF-V1 is the right register anchor because scenes in mobile unit command during uncertain terrain contact call for a lexicon that can carry terms like window, fallback, and mark without sounding imported from another family.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "supports_register"
     },
-    "role_context": "mobile unit command during uncertain terrain contact",
-    "schema_version": "library.voice-archetype-record.v1",
-    "silence_behavior": "Silence in this record works as a way to measure terrain risk before issuing the next branch order. The pause should prepare clock checks or route-fragment commands, and under stress it needs to turn toward 'Under pressure, compresses to time stamps and fallback branches instead of motivational talk' rather than the sibling's supply-led directives pattern.",
-    "status_behavior": "Uses rank to set task cadence, then reopens floor for tactical exceptions.",
-    "stress_shift": "Under pressure, compresses to time stamps and fallback branches instead of motivational talk.",
-    "support_strength": "high"
+    {
+      "family": "repair_precedents",
+      "rationale": "PREC-VOICE-HIGH-PUBLIC-V1 is the repair route because when this voice breaks, the failure shows up as under pressure, compresses to time stamps and fallback branches instead of motivational talk; that precedent already models how to diagnose the resulting drift in mobile unit command during uncertain terrain contact scenes.",
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_voice_pack_field_leader_shell_break",
+    "notes": "Stage corrective pass (2026-04-21): rewrote this record's provenance note and high-risk link rationales after validator flagged shell similarity. The updated text now documents field-command specifics\u2014clock-check cadence, fallback branch language, and route-fragment authority\u2014rather than a generic rewrite receipt.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-CMD-FIELD-LEADER-V1",
+  "repair_implication": {
+    "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under mobile unit command during uncertain terrain contact; it is most useful once generic family language has started erasing clock checks and route-fragment commands.",
+    "failure_if_ignored": "If this record is ignored, scenes set in mobile unit command during uncertain terrain contact stop feeling governed by the right speaker logic; clock checks and route-fragment commands fall away, the pressure move 'Under pressure, compresses to time stamps and fallback branches instead of motivational talk' thins out, and the line can be mistaken for the sibling variant built on supply-led directives.",
+    "repair_guidance": "Rebuild the passage around how this speaker handles pressure: two-step confirmation loops should narrow the line, 'Uses rank to set task cadence, then reopens floor for tactical exceptions' should shape authority, and 'Shows trust by delegating risk-critical choices to proven operators' should keep closeness from turning generic."
+  },
+  "role_context": "mobile unit command during uncertain terrain contact",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence in this record works as a way to measure terrain risk before issuing the next branch order. The pause should prepare clock checks or route-fragment commands, and under stress it needs to turn toward 'Under pressure, compresses to time stamps and fallback branches instead of motivational talk' rather than the sibling's supply-led directives pattern.",
+  "status_behavior": "Uses rank to set task cadence, then reopens floor for tactical exceptions.",
+  "stress_shift": "Under pressure, compresses to time stamps and fallback branches instead of motivational talk.",
+  "support_strength": "high"
 }

@@ -3,20 +3,13 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Contributor-facing documentation improvements for repo-side pack intake: added family authoring templates (docs/repo_pack_authoring_templates.md), runtime truth matrix (docs/repo_pack_runtime_truth_matrix.md), and enhanced repo_pack_intake.md with branch-scope discipline and taxonomy hygiene guidance. Also adds 3 new phrase_pattern_pack families (concession_under_threat, nested_authority_appeal, strategic_hesitation; 8 subtypes each = 24 new pack JSONs) plus updated promoted_runtime catalog. No runtime wiring, schema, or status-authority claims were altered."
+justification: "Branch updates are limited to repo-side substantive library source records for cross-family linked-construct integrity and content richness. No contributor-truth, architecture authority, or open-issue documentation claims changed."
 related_code_paths:
-  - "docs/repo_pack_authoring_templates.md"
-  - "docs/repo_pack_runtime_truth_matrix.md"
-  - "docs/repo_pack_intake.md"
-  - "docs/content_pipeline.md"
-  - "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/"
-  - "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/"
-  - "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/"
-  - "libraries/editorial_packs/promoted_runtime/diction_pack/"
-  - "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json"
-  - "content/00_governance/repo_library_content_report.json"
-  - "tests/test_phrase_pattern_pack_expansion.py"
+  - "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-URGENT-INSTRUCTION-V1.json"
+  - "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json"
+  - "libraries/editorial_packs/voice_pack/commanding/VP-CMD-FIELD-LEADER-V1.json"
+  - "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json"
+  - "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH-PUBLIC-V1.json"
 verification_summary:
-  - "docs-only for documentation files: manual markdown structure and link verification"
-  - "manual verification of runtime truth against codebase (scene_engine.py, repair/precedents.py)"
-  - "PYTHONPATH=. pytest -q tests/test_phrase_pattern_pack_expansion.py"
+  - "python targeted linked-construct integrity check for touched records"
+  - "python targeted cross-family field consistency check for touched records"
