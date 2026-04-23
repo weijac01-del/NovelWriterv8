@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from novelwriter.library_content import (
     build_repo_library_content,
     load_promotion_manifest,
+    load_runtime_option_payload,
     load_runtime_options_for_family,
     load_source_library_record,
     validate_promoted_library_outputs,
@@ -242,6 +243,179 @@ def test_scene_engine_uses_selected_promoted_scene_record() -> None:
     assert "Prioritize sensory channels:" in prompt
     assert "Use action affordances such as:" in prompt
     assert "Continuity risks to preserve:" in prompt
+
+
+def test_runtime_and_source_record_loaders_normalize_windows_separators(tmp_path: Path) -> None:
+    repo_root = tmp_path / "repo"
+    runtime_path = (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "promoted_runtime"
+        / "voice_pack"
+        / "VP-WINDOWS-PATH-V1.json"
+    )
+    source_path = (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "voice_pack"
+        / "commanding"
+        / "VP-WINDOWS-PATH-V1.json"
+    )
+    # Runtime record whose source_record_path uses Windows seps but points to a non-existent source file.
+    runtime_path_broken_src = (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "promoted_runtime"
+        / "voice_pack"
+        / "VP-BROKEN-SRC-V1.json"
+    )
+    runtime_path.parent.mkdir(parents=True, exist_ok=True)
+    source_path.parent.mkdir(parents=True, exist_ok=True)
+    catalog_path = repo_root / "libraries" / "editorial_packs" / "promoted_runtime" / "runtime_option_catalog.json"
+    catalog_path.parent.mkdir(parents=True, exist_ok=True)
+    source_path.write_text(
+        json.dumps({"record_id": "VP-WINDOWS-PATH-V1"}, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    runtime_path.write_text(
+        json.dumps(
+            {
+                "source_record_path": "libraries\\editorial_packs\\voice_pack\\commanding\\VP-WINDOWS-PATH-V1.json"
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    # Windows-sep source_record_path points to a file that does not exist.
+    runtime_path_broken_src.write_text(
+        json.dumps(
+            {
+                "source_record_path": "libraries\\editorial_packs\\voice_pack\\commanding\\DOES-NOT-EXIST.json"
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    catalog_path.write_text(
+        json.dumps(
+            {
+                "families": {
+                    "voice_pack": {
+                        "records": [
+                            {
+                                "id": "VP-WINDOWS-PATH-V1",
+                                "source_path": "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-WINDOWS-PATH-V1.json",
+                            },
+                            {
+                                "id": "VP-BROKEN-SRC-V1",
+                                "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-BROKEN-SRC-V1.json",
+                            },
+                        ]
+                    }
+                }
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    # Happy path: Windows-sep source_path in the catalog resolves correctly.
+    loaded_runtime = load_runtime_option_payload(
+        "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\VP-WINDOWS-PATH-V1.json",
+        repo_root=repo_root,
+    )
+    assert loaded_runtime is not None
+
+    # Missing-file contract: Windows-sep path that resolves to nothing still returns None.
+    missing_runtime = load_runtime_option_payload(
+        "libraries\\editorial_packs\\promoted_runtime\\voice_pack\\DOES-NOT-EXIST.json",
+        repo_root=repo_root,
+    )
+    assert missing_runtime is None
+
+    # Happy path: source-record loader follows Windows-sep source_record_path through real seam.
+    loaded_source = load_source_library_record("voice_pack", "VP-WINDOWS-PATH-V1", repo_root=repo_root)
+    assert loaded_source == {"record_id": "VP-WINDOWS-PATH-V1"}
+
+    # Missing-file contract: Windows-sep source_record_path pointing to a missing file still returns None.
+    missing_source = load_source_library_record("voice_pack", "VP-BROKEN-SRC-V1", repo_root=repo_root)
+    assert missing_source is None
+
+
+def test_repair_precedent_loader_normalizes_windows_separators(tmp_path: Path) -> None:
+    """Windows-sep normalization works through the repair_precedents catalog branch."""
+    repo_root = tmp_path / "repo"
+    runtime_path = (
+        repo_root
+        / "libraries"
+        / "repair_precedents"
+        / "promoted_runtime"
+        / "repair_precedents"
+        / "PREC-WINDOWS-V1.json"
+    )
+    source_path = (
+        repo_root / "libraries" / "repair_precedents" / "high_stakes" / "PREC-WINDOWS-V1.json"
+    )
+    catalog_path = (
+        repo_root
+        / "libraries"
+        / "repair_precedents"
+        / "promoted_runtime"
+        / "runtime_option_catalog.json"
+    )
+    runtime_path.parent.mkdir(parents=True, exist_ok=True)
+    source_path.parent.mkdir(parents=True, exist_ok=True)
+    catalog_path.parent.mkdir(parents=True, exist_ok=True)
+
+    source_path.write_text(
+        json.dumps({"record_id": "PREC-WINDOWS-V1"}, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    runtime_path.write_text(
+        json.dumps(
+            {
+                "source_record_path": "libraries\\repair_precedents\\high_stakes\\PREC-WINDOWS-V1.json"
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    catalog_path.write_text(
+        json.dumps(
+            {
+                "families": {
+                    "repair_precedents": {
+                        "records": [
+                            {
+                                "id": "PREC-WINDOWS-V1",
+                                "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-WINDOWS-V1.json",
+                            }
+                        ]
+                    }
+                }
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    loaded_source = load_source_library_record(
+        "repair_precedents", "PREC-WINDOWS-V1", repo_root=repo_root
+    )
+    assert loaded_source == {"record_id": "PREC-WINDOWS-V1"}
 
 
 def test_diction_validator_rejects_word_list_only_record() -> None:

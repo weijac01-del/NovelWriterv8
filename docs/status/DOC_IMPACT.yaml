@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Changes are limited to a parser correctness fix in scripts/check_doc_impact.py, duplicate mode-card render cleanup in ProjectSetupPage, and a focused test assertion proving each mode card renders exactly once; no current-state behavior claims or issue-ledger entries changed."
-related_code_paths: ["scripts/check_doc_impact.py", "frontend/src/pages/ProjectSetupPage.tsx", "frontend/src/test/project-setup-seed-fields.test.tsx"]
-verification_summary: ["python - <<'PY' ... _parse_receipt block-style list assertion ... PY", "npm test --prefix frontend -- project-setup-seed-fields.test.tsx (5 tests passed including duplicate-card count assertion)", "python scripts/check_doc_impact.py"]
+justification: "Changes are limited to runtime/source path separator normalization in library-content loading plus directly related regression tests. Both load_runtime_option_payload and load_source_library_record normalize Windows backslash separators before resolving repo-relative paths. Missing-file contract preserved (None returned). repair_precedents catalog branch also covered. No CURRENT_STATE or ACTIVE_ISSUES implementation-truth claims changed. No content-pack JSON or promoted-runtime artifacts were modified."
+related_code_paths: ["src/novelwriter/library_content/pipeline.py", "tests/test_library_content.py", "docs/status/DOC_IMPACT.yaml"]
+verification_summary: ["PYTHONPATH=. python -m pytest tests/test_library_content.py -k 'windows_separators or repair_precedent_loader_normalizes' -v", "PYTHONPATH=. python -m pytest tests/test_library_content.py -k scene_engine_uses_selected_promoted_scene_record -v", "python scripts/check_doc_impact.py"]
