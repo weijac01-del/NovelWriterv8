@@ -3702,6 +3702,8 @@ class _JsonFileHealth(BaseModel):
     state: Literal["missing", "unreadable", "invalid_root", "invalid_shape", "loaded"]
     payload: dict[str, Any] | None = None
     warnings: list[str] = Field(default_factory=list)
+    blocked_non_live: bool = False
+    blocked_message: str | None = None
 
 
 def _load_json_file_health(
@@ -3716,14 +3718,20 @@ def _load_json_file_health(
     try:
         payload = _load_classified_json(path, allow_non_live=allow_non_live, context=context)
     except HTTPException as exc:
-        if exc.status_code == 500 and "document root" in str(exc.detail):
+        detail_text = str(exc.detail)
+        if exc.status_code == 500 and "document root" in detail_text:
             return _JsonFileHealth(
                 state="invalid_root",
                 warnings=[f"{context} has invalid JSON root type; expected object."],
             )
+        blocked_non_live = exc.status_code == 409 and (
+            "requires explicit demo/test opt-in" in detail_text
+        )
         return _JsonFileHealth(
             state="unreadable",
             warnings=[f"{context} could not be loaded: {exc.detail}"],
+            blocked_non_live=blocked_non_live,
+            blocked_message=detail_text if blocked_non_live else None,
         )
     except (json.JSONDecodeError, OSError, ValueError) as exc:
         return _JsonFileHealth(state="unreadable", warnings=[f"{context} unreadable: {exc}"])
@@ -4805,6 +4813,10 @@ def _list_runtime_runs(
     for path in sorted(CHECKPOINT_DIR.glob("golden-path-session-*.json")):
         run_id = path.stem.replace("golden-path-session-", "")
         health = _session_health(run_id)
+        if health.blocked_non_live:
+            # Classified fixture/example payloads are intentionally excluded from
+            # ordinary run listings unless explicitly opt-in approved by caller.
+            continue
         if health.state == "loaded" and health.payload is not None:
             session = GoldenPathSessionState.model_validate(health.payload)
             enriched = _golden_path_run_row(session)
@@ -5115,6 +5127,8 @@ def _workflow_state_payload(run_id: str) -> dict:
     session = _load_golden_path_session(run_id)
     health = _workflow_state_health(run_id)
     if health.state != "loaded" or health.payload is None:
+        if health.blocked_non_live and health.blocked_message:
+            raise HTTPException(status_code=409, detail=health.blocked_message)
         status_code = 404 if health.state == "missing" else 409
         raise HTTPException(
             status_code=status_code,
@@ -17326,6 +17340,37 @@ def create_app() -> FastAPI:
             structure_model_id=validated_structure_model_id,
         )
         _save_golden_path_session(session)
+        workflow_state = {
+            "run_id": run_id,
+            "status": "pending",
+            "semantic_stages": [
+                {
+                    "id": "concepting",
+                    "label": "Concepting",
+                    "status": "completed",
+                    "summary": "Concept candidates are ready; select one to greenlight.",
+                },
+                {"id": "planning", "label": "Planning", "status": "pending", "summary": ""},
+                {"id": "drafting", "label": "Drafting", "status": "pending", "summary": ""},
+                {"id": "revision", "label": "Revision", "status": "pending", "summary": ""},
+                {"id": "export", "label": "Export", "status": "pending", "summary": ""},
+            ],
+            "stage_completion": {"completed": 1, "total": 5},
+            "artifact_links": [],
+            "warnings": [],
+            "next_required_action": "Select a concept and greenlight it to continue.",
+            "updated_at": stamp,
+        }
+        workflow_state.update(
+            workflow_runtime_metadata(
+                queue_mode=_queue_mode(),
+                execution_mode="not_started",
+                runtime_origin="golden_path_session",
+                seeded=False,
+                queue_error=None,
+            )
+        )
+        _write_json(_workflow_state_path(run_id), workflow_state)
         return _golden_path_detail_payload(session)
 
     @app.get("/api/golden-path/runs/{run_id}")

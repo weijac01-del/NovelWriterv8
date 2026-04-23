@@ -455,6 +455,15 @@ def test_golden_path_run_requires_greenlight_then_completes(tmp_path: Path, monk
     assert body["input"]["use_ai_drafting"] is True
     project_id = body["project_id"]
 
+    workflow_state = client.get(f"/api/golden-path/runs/{body['run_id']}/workflow-state")
+    assert workflow_state.status_code == 200
+    workflow_payload = workflow_state.json()
+    assert workflow_payload["status"] == "pending"
+    assert workflow_payload["semantic_stages"][0]["id"] == "concepting"
+    assert workflow_payload["semantic_stages"][0]["status"] == "completed"
+    assert workflow_payload["stage_completion"] == {"completed": 1, "total": 5}
+    assert workflow_payload["next_required_action"] == "Select a concept and greenlight it to continue."
+
     project = client.get(f"/api/projects/{project_id}")
     assert project.status_code == 200
     assert project.json()["project_id"] == project_id

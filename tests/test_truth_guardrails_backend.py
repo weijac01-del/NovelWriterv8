@@ -427,10 +427,22 @@ def test_workflow_state_endpoint_rejects_classified_non_live_state_without_opt_i
     )
     assert created.status_code == 200
     run_id = created.json()["run_id"]
+
+    workflow_path = web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json"
+    assert workflow_path.exists(), "create path must persist initial workflow-state authority"
+    workflow = json.loads(workflow_path.read_text(encoding="utf-8"))
+    assert workflow["status"] == "pending"
+    assert workflow["semantic_stages"][0]["id"] == "concepting"
+    assert workflow["semantic_stages"][0]["status"] == "completed"
+    assert workflow["stage_completion"] == {"completed": 1, "total": 5}
+    assert workflow["next_required_action"] == "Select a concept and greenlight it to continue."
+
     first_read = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
     assert first_read.status_code == 200
-    workflow_path = web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json"
-    workflow = json.loads(workflow_path.read_text(encoding="utf-8"))
+    first_payload = first_read.json()
+    assert first_payload["status"] == "pending"
+    assert first_payload["semantic_stages"][0]["status"] == "completed"
+    assert first_payload["stage_completion"] == {"completed": 1, "total": 5}
     workflow["_classification"] = {
         "is_live_runtime_state": False,
         "scope": "fixture_or_example_only",
