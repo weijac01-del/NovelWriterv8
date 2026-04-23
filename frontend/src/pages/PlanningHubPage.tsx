@@ -626,6 +626,16 @@ export function PlanningHubPage() {
     () => buildPlanningDocumentItems(planningQuery.data, packetsQuery.data?.packets ?? []),
     [planningQuery.data, packetsQuery.data?.packets],
   );
+  const hasBootstrappedPlanningDocuments = useMemo(
+    () =>
+      planningDocuments.some((item) => {
+        if (item.kind === 'sequence_notes' || item.kind === 'planning_notes') {
+          return item.notes.trim().length > 0;
+        }
+        return true;
+      }),
+    [planningDocuments],
+  );
 
   const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(null);
   const [activeGroup, setActiveGroup] = useState<PlanningGroupKey | 'all'>('all');
@@ -1173,7 +1183,7 @@ export function PlanningHubPage() {
             </button>
           </div>
         </div>
-      ) : !planningDocuments.length ? (
+      ) : !hasBootstrappedPlanningDocuments ? (
         <div className="card" data-testid="planning-studio-empty">
           <div className="card-body">
             <h3>No planning documents yet</h3>

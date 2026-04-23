@@ -1,8 +1,29 @@
-result: no_doc_impact
-current_state_updated: false
-active_issues_updated: false
-current_state_sections: []
-active_issues_changes: []
-justification: "This repair pass fixes backend implementation correctness for already-introduced surgical propagation/migration routes (durable segment identity consumption, fail-open ambiguous mapping handling, and truthful preserved-range provenance); it does not introduce new product surfaces or change route inventory beyond existing PR scope."
-related_code_paths: ["src/novelwriter/composition/migration.py", "src/novelwriter/composition/propagation.py", "src/novelwriter/web/app.py", "tests/test_edit_migration.py", "tests/test_surgical_flow_through.py", "tests/test_stale_flow_integration.py", "tests/test_web_app.py"]
-verification_summary: ["pytest -q tests/test_edit_migration.py (pass)", "pytest -q tests/test_surgical_flow_through.py (pass)", "pytest -q tests/test_stale_flow_integration.py -k surgical_flow_through_migration_review_read_model_available (pass)", "pytest -q tests/test_web_app.py -k full_refresh_behavior_non_regression_still_available_when_surgery_unsafe (pass)"]
+result: current_state_and_active_issues_updated
+current_state_updated: true
+active_issues_updated: true
+current_state_sections:
+  - "Planning Studio implementation truth"
+active_issues_changes:
+  - "Closed the frontend CI-equivalent blocker by removing the resolved full-suite frontend baseline item after local tests + type-check + build all passed."
+  - "Reworded the backend repo-health blocker to reflect the live remaining red surface: two AI-drafting-path failures in tests/test_golden_path.py, while session/workflow-state truth-guardrail coverage is fixed."
+justification: "This repo-health pass changed live Planning Studio availability semantics for empty singleton notes, brought the frontend full-suite baseline green, and changed the truthful blocker status in ACTIVE_ISSUES."
+related_code_paths:
+  - "frontend/src/config/planningDocuments.ts"
+  - "frontend/src/pages/PlanningHubPage.tsx"
+  - "frontend/src/test/editor-contract-guardrails.test.tsx"
+  - "frontend/src/test/editor-page.test.tsx"
+  - "frontend/src/test/golden-path.test.tsx"
+  - "frontend/src/test/phase6-handoff.test.tsx"
+  - "frontend/src/test/planning-documents-completion.test.ts"
+  - "frontend/src/test/project-routing-truth.test.tsx"
+  - "frontend/src/test/project-setup-seed-fields.test.tsx"
+  - "frontend/src/test/results-step.test.tsx"
+  - "frontend/src/test/run-detail-truth.test.tsx"
+  - "docs/CURRENT_STATE.md"
+  - "docs/ACTIVE_ISSUES.md"
+verification_summary:
+  - "npm test --prefix frontend (pass: 80 files, 669 tests)"
+  - "cd frontend && npx tsc -b --noEmit (pass)"
+  - "cd frontend && npx vite build (pass)"
+  - "python scripts/check_doc_impact.py (pass after doc updates)"
+  - "bash scripts/test/python.sh (fails: 2 tests in tests/test_golden_path.py; 1457 passed, 3 skipped, 6 xfailed)"

@@ -47,6 +47,34 @@ function buildRunDetail(overrides: Record<string, unknown> = {}) {
   } as never;
 }
 
+function buildCheckpoint(overrides: Record<string, unknown> = {}) {
+  return {
+    status: 'completed',
+    project_id: 'PROJ-777',
+    spec_locked: true,
+    planning_summary: {
+      spec_id: 'SPEC-000001',
+      arc_summary: 'A conspiracy hardens into open revolt.',
+      total_planned_words: 30000,
+      chapter_count: 3,
+      narrative_beats: ['hook', 'reversal'],
+      chapters: [
+        {
+          chapter_id: 'CH-001',
+          chapter_number: 1,
+          title: 'Signal Fire',
+          summary: 'The archive burns and the investigation begins.',
+          pov_character: 'Emma',
+          word_count_target: 5000,
+          key_events: ['archive burns'],
+          emotional_arc: 'Shock to resolve',
+        },
+      ],
+    },
+    ...overrides,
+  };
+}
+
 describe('results step', () => {
   beforeEach(() => {
     vi.mocked(getExportCenter).mockResolvedValue({ exports: [] } as never);
@@ -111,7 +139,7 @@ describe('results step', () => {
 
   it('describes unlocked blueprints with draft-stage copy', async () => {
     renderWithProviders(
-      <ResultsStep runId="RUN-UNLOCKED" runDetail={buildRunDetail({ checkpoint: { ...buildRunDetail().checkpoint, spec_locked: false } })} />,
+      <ResultsStep runId="RUN-UNLOCKED" runDetail={buildRunDetail({ checkpoint: buildCheckpoint({ spec_locked: false }) })} />,
     );
 
     expect(await screen.findByText(/Your current Blueprint draft\. Lock it in Blueprint when ready\./i)).toBeInTheDocument();
@@ -119,7 +147,7 @@ describe('results step', () => {
 
   it('describes locked blueprints as locked governing documents', async () => {
     renderWithProviders(
-      <ResultsStep runId="RUN-LOCKED" runDetail={buildRunDetail({ checkpoint: { ...buildRunDetail().checkpoint, spec_locked: true } })} />,
+      <ResultsStep runId="RUN-LOCKED" runDetail={buildRunDetail({ checkpoint: buildCheckpoint({ spec_locked: true }) })} />,
     );
 
     expect(await screen.findByText(/The locked Blueprint for cast, plot, world, and structure\./i)).toBeInTheDocument();
@@ -214,7 +242,7 @@ describe('results step', () => {
     renderWithProviders(
       <ResultsStep
         runId="RUN-FAIL"
-        runDetail={buildRunDetail({ checkpoint: { ...buildRunDetail().checkpoint, status: 'failed' }, artifacts: ['CONCEPT-000001'] })}
+        runDetail={buildRunDetail({ checkpoint: buildCheckpoint({ status: 'failed' }), artifacts: ['CONCEPT-000001'] })}
       />,
     );
 
