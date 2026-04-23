@@ -30,6 +30,7 @@ type ExportReadinessStatus =
   | 'blocked'
   | 'not_ready'
   | 'awaiting_gate'
+  | 'actions_unavailable'
   | 'progress_loading'
   | 'progress_unavailable';
 
@@ -326,6 +327,28 @@ export function ExportPage() {
         actionsMode: 'disabled' as const,
       };
     }
+    const hasRunnableExportAction = exportActions.some((action) => {
+      if (action.available === false) return false;
+      if (action.scope === 'artifact' && !action.artifact_id) return false;
+      if (
+        (action.scope === 'checkpoint' || action.scope === 'release')
+        && !resolveExportCheckpointId(action.checkpoint_id, activeCheckpointId)
+      ) {
+        return false;
+      }
+      return true;
+    });
+    if (!hasRunnableExportAction) {
+      return {
+        status: 'actions_unavailable' as ExportReadinessStatus,
+        badgeLabel: 'Export Unavailable',
+        badgeVariant: 'warning' as const,
+        canExport: false,
+        summaryMessage: 'Readiness checks passed, but export actions are unavailable until export routing metadata is restored.',
+        actionsMessage: 'Export actions are paused until export routing metadata is available again.',
+        actionsMode: 'hidden' as const,
+      };
+    }
       return {
         status: 'ready' as ExportReadinessStatus,
         badgeLabel: 'Ready',
@@ -341,6 +364,8 @@ export function ExportPage() {
     exportAllowed,
     hasMeaningfulChapterProgress,
     hasTrueBlockers,
+    exportActions,
+    activeCheckpointId,
     progressState,
   ]);
   const blockersByCategory = useMemo(() => {
@@ -495,6 +520,12 @@ export function ExportPage() {
               </button>
             </div>
           )}
+          {readinessModel.status === 'actions_unavailable' && (
+            <div className="dashboard-alert dashboard-alert--warning" data-testid="export-actions-unavailable">
+              <WarningIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
+              <p className="text-sm">{readinessModel.summaryMessage}</p>
+            </div>
+          )}
           {readinessModel.status === 'awaiting_gate' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-awaiting-gate">
               <InfoIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
@@ -581,6 +612,13 @@ export function ExportPage() {
                 message={readinessModel.actionsMessage}
                 detail="Retry after chapter packet data is restored. Export stays paused until readiness can be confirmed."
                 action={{ label: 'Retry chapter readiness', onClick: () => chapterPacketsQuery.refetch() }}
+              />
+            ) : readinessModel.actionsMode === 'hidden' && readinessModel.status === 'actions_unavailable' ? (
+              <EmptyState
+                variant="error"
+                title="Export actions are unavailable"
+                message={readinessModel.actionsMessage}
+                detail="Export actions require valid checkpoint or artifact routing metadata."
               />
             ) : exportActions.length > 0 ? (
               <div className="flex flex-col gap-2">

@@ -1447,7 +1447,7 @@ describe('ExportPage integration', () => {
       expect(projectBtn).not.toBeDisabled();
     });
 
-    it('disables actions when no checkpoint resolves', async () => {
+    it('marks export actions unavailable when no checkpoint resolves', async () => {
       vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
       vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
       vi.mocked(getWorkstationGraph).mockResolvedValue(
@@ -1478,14 +1478,10 @@ describe('ExportPage integration', () => {
       );
 
       await waitFor(() => {
-        // Export actions card must show the normalized label
-        expect(screen.getByTestId('export-actions')).toBeInTheDocument();
+        expect(screen.getByTestId('export-actions-unavailable')).toBeInTheDocument();
       });
-      // The export actions card button should be disabled when no checkpoint resolves
       const actionsCard = screen.getByTestId('export-actions');
-      const actionBtn = actionsCard.querySelector('button');
-      expect(actionBtn).not.toBeNull();
-      expect(actionBtn).toBeDisabled();
+      expect(actionsCard.querySelector('button')).toBeNull();
     });
   });
 
@@ -1734,7 +1730,7 @@ describe('No-regression checks', () => {
     seedExportContext();
   });
 
-  it('ExportPage renders without breaking when graph has no export actions', async () => {
+  it('keeps readiness honest when graph has no runnable export actions', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
     vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
     vi.mocked(getWorkstationGraph).mockResolvedValue(
@@ -1753,7 +1749,10 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText(/No export options are available yet/)).toBeInTheDocument();
+    expect(screen.getByTestId('export-actions-unavailable')).toBeInTheDocument();
+    expect(screen.getByText(/Readiness checks passed, but export actions are unavailable/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Export actions are unavailable/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText('Ready to Export')).not.toBeInTheDocument();
   });
 
   it('ExportPage keeps a single writer-facing readiness model without internal disclosures', async () => {

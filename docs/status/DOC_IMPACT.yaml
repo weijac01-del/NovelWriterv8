@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Changes are limited to frontend V2 import modal: added commit-error state to preserve review context on commit failure, normalizeErrorMessage helper, explicit target-context rendering, and 19 focused V2ImportModal tests; no implementation-truth or open-issue authority statements changed."
-related_code_paths: ["frontend/src/features/imports/v2/V2ImportModal.tsx", "frontend/src/test/v2-import-modal.test.tsx"]
-verification_summary: ["npm test --prefix frontend -- v2-import-modal.test.tsx (19/19 passed)", "npm test --prefix frontend (682 passed / 57 pre-existing failures in 10 unrelated files)", "cd frontend && node_modules/.bin/tsc -b --noEmit (succeeded)", "cd frontend && node_modules/.bin/vite build (succeeded)", "python scripts/check_doc_impact.py (passed after DOC_IMPACT.yaml staged)"]
+justification: "Changes are limited to frontend export readiness honesty on ExportPage plus matching export-release-flow coverage: when release checks pass but no runnable export action is available, the UI now reports 'Export Unavailable' instead of implying 'Ready'; authority docs remain unchanged and the active frontend baseline blocker remains open."
+related_code_paths: ["frontend/src/pages/ExportPage.tsx", "frontend/src/test/export-release-flow.test.tsx"]
+verification_summary: ["cd frontend && npx vitest run src/test/export-release-flow.test.tsx (57/57 passed)", "npm test --prefix frontend (failed with 55 existing failures outside this PR's scope, including editor-contract-guardrails, results-step, editor-page, phase6-handoff, golden-path, project-routing-truth, run-detail-truth, app-redirect, planning-documents-completion)", "cd frontend && npx tsc -b --noEmit (succeeded)", "cd frontend && npx vite build (succeeded)", "python scripts/check_doc_impact.py (passed)"]
