@@ -186,7 +186,7 @@ describe('Planning document completion', () => {
     );
 
     expect(items.find((item) => item.id === 'scene-card:ROW-HTML')?.completionState).toBe('complete');
-    expect(items.find((item) => item.id === 'chapter-packet:CHPK-HTML')?.completionState).toBe('complete');
+    expect(items.find((item) => item.id === 'chapter-packet:CHPK-HTML')?.completionState).toBe('in_progress');
     expect(items.find((item) => item.id === 'scene-card:ROW-HTML')?.description).toBe(
       'Show Maya losing control of the audit trail and make the breach evidence impossible to ignore.',
     );

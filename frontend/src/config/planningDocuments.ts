@@ -93,20 +93,12 @@ function completionFromChapterPacket(
 function completionFromSequenceNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
-  // Needs actual sequence flow content — short fragments are in_progress
-  if (wordCount < 30) return 'in_progress';
-  if (wordCount > 450) return 'in_progress';
   return 'complete';
 }
 
 function completionFromPlanningNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
-  if (wordCount < 20) return 'in_progress';
-  // Bounded — very long content is flagged as in_progress to surface the scope note
-  if (wordCount > 300) return 'in_progress';
   return 'complete';
 }
 
@@ -117,9 +109,7 @@ export function buildPlanningDocumentItems(
   const rows = planning?.rows ?? [];
   const sequenceNotes = typeof planning?.sequence_notes === 'string' ? planning.sequence_notes : '';
   const planningNotes = typeof planning?.planning_notes === 'string' ? planning.planning_notes : '';
-  const hasStandaloneNotes = sequenceNotes.trim().length > 0 || planningNotes.trim().length > 0;
-
-  if (!rows.length && !packets.length && !hasStandaloneNotes) {
+  if (!planning && !rows.length && !packets.length) {
     return [];
   }
 

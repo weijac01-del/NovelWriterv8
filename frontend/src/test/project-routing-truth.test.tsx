@@ -269,7 +269,7 @@ describe('project routing truth', () => {
     renderWithProviders(
       <Routes>
         <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
-        <Route path="/editor/:artifactId" element={<LocationEcho />} />
+        <Route path="/blueprint" element={<LocationEcho />} />
       </Routes>,
       ['/artifacts/artifact-a'],
       { project: DEFAULT_TEST_PROJECT },
@@ -281,10 +281,10 @@ describe('project routing truth', () => {
     // Back link
     expect(screen.getByRole('link', { name: 'Documents' })).toHaveAttribute('href', '/artifacts');
 
-    await user.click(screen.getByRole('button', { name: /edit/i }));
+    await user.click(screen.getByRole('button', { name: /open blueprint/i }));
 
     await waitFor(() =>
-      expect(screen.getByTestId('location-echo')).toHaveTextContent('/editor/artifact-a'),
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/blueprint?artifact_id=artifact-a'),
     );
     expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
   });
@@ -352,8 +352,7 @@ describe('project routing truth', () => {
   // Editor — projectless back-navigation
   // ---------------------------------------------------------------------------
 
-  it('editor_page_projectless_back_navigation_stays_project_agnostic', async () => {
-    const user = userEvent.setup();
+  it('editor_page_projectless_owned_document_stays_read_only_without_borrowing_project_context', async () => {
     const { EditorPage } = await import('../pages/EditorPage');
 
     vi.mocked(getArtifactDetail).mockResolvedValue({
@@ -363,12 +362,7 @@ describe('project routing truth', () => {
         lock_status: 'unlocked',
       },
     } as never);
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
-      schema: {},
-      ui_schema: {},
-      data: {},
-      format: 'json-forms',
-    } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(null as never);
 
     renderWithProviders(
       <Routes>
@@ -379,19 +373,11 @@ describe('project routing truth', () => {
       { project: DEFAULT_TEST_PROJECT },
     );
 
-    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
-
-    expect(screen.getByRole('link', { name: /back/i })).toHaveAttribute(
-      'href',
-      '/artifacts/artifact-a',
-    );
-
-    await user.click(screen.getByRole('button', { name: 'Discard' }));
-
     await waitFor(() =>
-      expect(screen.getByTestId('location-echo')).toHaveTextContent('/artifacts/artifact-a'),
+      expect(screen.getByText(/Compatibility editor is read-only for owned documents/i)).toBeInTheDocument(),
     );
-    expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
+    expect(screen.getByText(/Project linkage is missing/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /open blueprint/i })).not.toBeInTheDocument();
   });
 
   // ---------------------------------------------------------------------------

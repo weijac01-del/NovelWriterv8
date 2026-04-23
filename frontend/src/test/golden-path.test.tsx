@@ -342,8 +342,9 @@ describe('Golden Path — Results Step', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText(/Your guided draft is ready/i)).toBeInTheDocument();
+      expect(screen.getByText(/Guided setup complete/i)).toBeInTheDocument();
     });
+    expect(screen.getByText(/continue working in the owner surfaces below/i)).toBeInTheDocument();
   });
 
 });
@@ -517,8 +518,8 @@ describe('Golden Path — Error States', () => {
     await user.click(screen.getByRole('button', { name: /Lock Blueprint and continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Guided pass stopped early/i)).toBeInTheDocument();
-      expect(screen.getByText(/Here's what the project produced before the guided pass stopped\./i)).toBeInTheDocument();
+      expect(screen.getByText(/Guided setup needs attention/i)).toBeInTheDocument();
+      expect(screen.getByText(/Review available outputs below and continue in the owner surfaces/i)).toBeInTheDocument();
     });
   });
 
