@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped corrective backend pass: aligns initial Golden Path workflow-state semantics in create-run initiation and adds regression assertions for truthful init-path persistence/first-read behavior; no change to CURRENT_STATE or ACTIVE_ISSUES authority claims."
-related_code_paths: ["src/novelwriter/web/app.py", "tests/test_truth_guardrails_backend.py", "tests/test_web_app.py"]
-verification_summary: ["PYTHONPATH=. pytest -q tests/test_truth_guardrails_backend.py::test_workflow_state_endpoint_rejects_classified_non_live_state_without_opt_in tests/test_web_app.py::test_golden_path_run_requires_greenlight_then_completes", "PYTHONPATH=. pytest -q tests/test_truth_guardrails_backend.py", "PYTHONPATH=. pytest tests/test_web_app.py -k golden_path", "python scripts/check_doc_impact.py"]
+justification: "Changes are limited to frontend V2 import modal: added commit-error state to preserve review context on commit failure, normalizeErrorMessage helper, explicit target-context rendering, and 19 focused V2ImportModal tests; no implementation-truth or open-issue authority statements changed."
+related_code_paths: ["frontend/src/features/imports/v2/V2ImportModal.tsx", "frontend/src/test/v2-import-modal.test.tsx"]
+verification_summary: ["npm test --prefix frontend -- v2-import-modal.test.tsx (19/19 passed)", "npm test --prefix frontend (682 passed / 57 pre-existing failures in 10 unrelated files)", "cd frontend && node_modules/.bin/tsc -b --noEmit (succeeded)", "cd frontend && node_modules/.bin/vite build (succeeded)", "python scripts/check_doc_impact.py (passed after DOC_IMPACT.yaml staged)"]

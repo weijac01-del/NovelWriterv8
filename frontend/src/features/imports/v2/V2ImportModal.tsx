@@ -20,7 +20,8 @@ type UploadState =
   | { kind: 'review'; artifact: ReviewArtifact }
   | { kind: 'committing' }
   | { kind: 'committed' }
-  | { kind: 'error'; message: string };
+  | { kind: 'error'; message: string }
+  | { kind: 'commit-error'; artifact: ReviewArtifact; message: string };
 
 export interface V2ImportModalProps {
   open: boolean;
@@ -33,10 +34,27 @@ export interface V2ImportModalProps {
   onCommit: (artifact: ReviewArtifact) => Promise<void>;
 }
 
+function normalizeErrorMessage(err: unknown, fallback: string): string {
+  if (typeof err === 'string' && err.trim().length > 0) return err;
+  if (err instanceof Error && err.message.trim().length > 0) return err.message;
+  if (
+    typeof err === 'object'
+    && err !== null
+    && 'message' in err
+    && typeof (err as { message?: unknown }).message === 'string'
+    && (err as { message: string }).message.trim().length > 0
+  ) {
+    return (err as { message: string }).message;
+  }
+  return fallback;
+}
+
 export function V2ImportModal({
   open,
   onOpenChange,
+  projectId,
   documentKind,
+  documentId,
   documentLabel,
   onUpload,
   onCommit,
@@ -69,21 +87,19 @@ export function V2ImportModal({
       const artifact = await onUpload(file);
       setUploadState({ kind: 'review', artifact });
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Upload failed';
-      setUploadState({ kind: 'error', message });
+      setUploadState({ kind: 'error', message: normalizeErrorMessage(err, 'Upload failed') });
     }
   }
 
   async function handleCommit() {
-    if (uploadState.kind !== 'review') return;
+    if (uploadState.kind !== 'review' && uploadState.kind !== 'commit-error') return;
     const { artifact } = uploadState;
     setUploadState({ kind: 'committing' });
     try {
       await onCommit(artifact);
       setUploadState({ kind: 'committed' });
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Commit failed';
-      setUploadState({ kind: 'error', message });
+      setUploadState({ kind: 'commit-error', artifact, message: normalizeErrorMessage(err, 'Commit failed') });
     }
   }
 
@@ -100,6 +116,9 @@ export function V2ImportModal({
           </p>
           <p className="text-xs text-muted">
             Target document type: <strong>{documentKind}</strong>
+          </p>
+          <p className="text-xs text-muted">
+            Target context: <strong>{projectId}</strong> / <strong>{documentId}</strong>
           </p>
 
           {/* File input */}
@@ -129,13 +148,18 @@ export function V2ImportModal({
             <p>Parsing and validating...</p>
           )}
 
-          {/* Review */}
-          {uploadState.kind === 'review' && (
-            <V2ReviewPanel
-              artifact={uploadState.artifact}
-              onCommit={handleCommit}
-              onCancel={reset}
-            />
+          {/* Review (also shown on commit-error to preserve review context for retry) */}
+          {(uploadState.kind === 'review' || uploadState.kind === 'commit-error') && (
+            <>
+              {uploadState.kind === 'commit-error' && (
+                <p className="text-error" role="alert">{uploadState.message}</p>
+              )}
+              <V2ReviewPanel
+                artifact={uploadState.artifact}
+                onCommit={handleCommit}
+                onCancel={reset}
+              />
+            </>
           )}
 
           {/* Committing */}
