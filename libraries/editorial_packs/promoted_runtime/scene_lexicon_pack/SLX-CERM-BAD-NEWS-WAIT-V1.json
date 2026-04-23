@@ -28,7 +28,7 @@
     "Begin with explicit instruction or custom requiring delayed disclosure until proper sequence.",
     "Status hierarchy determines who is allowed to know, who may speak, and who must perform calm."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-BAD-NEWS-WAIT-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-BAD-NEWS-WAIT-V1.json",
   "summary": "Ceremonial bad-news wait is sanctioned delay before public disclosure: people are forced to hold truth until protocol allows announcement, trading compassion for order stability.",
   "support_strength": "medium"
 }

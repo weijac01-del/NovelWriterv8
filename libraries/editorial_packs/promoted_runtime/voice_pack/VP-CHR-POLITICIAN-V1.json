@@ -28,7 +28,7 @@
     "poll-volatility scanning",
     "Campaign charisma voice: collective mandate performance."
   ],
-  "source_record_path": "libraries\\editorial_packs\\voice_pack\\charismatic_performer\\VP-CHR-POLITICIAN-V1.json",
+  "source_record_path": "libraries/editorial_packs/voice_pack/charismatic_performer/VP-CHR-POLITICIAN-V1.json",
   "summary": "Stress adds slogan recursion and selective personal disclosure to retain coalition.",
   "support_strength": "high"
 }

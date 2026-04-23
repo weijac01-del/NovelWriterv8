@@ -28,7 +28,7 @@
     "First move: stage a precedence token exchange (invitation order, seating grant, speaking right).",
     "Leverage model: ritual legitimacy and audience memory."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-STATUS-NEGOTIATION-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-STATUS-NEGOTIATION-V1.json",
   "summary": "Ceremonial status negotiation is precedence bargaining under witness memory, where rank shifts require visible ritual concession.",
   "support_strength": "medium"
 }

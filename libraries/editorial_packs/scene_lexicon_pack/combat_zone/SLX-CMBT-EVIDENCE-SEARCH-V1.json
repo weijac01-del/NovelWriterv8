@@ -47,7 +47,7 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-TRAP-V1",
+      "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Combat evidence search often involves questioning terrain and circumstances that may trap the searcher; this pattern guides authentic dynamics."
     },

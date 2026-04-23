@@ -28,7 +28,7 @@
     "First move: secure time-stamped capture points (camera IDs, ticket logs, seat maps) before data rolls off.",
     "Leverage model: command over access to transit records, staff cooperation, and platform movement rights."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\transport_transit\\SLX-TRNS-EVIDENCE-SEARCH-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-EVIDENCE-SEARCH-V1.json",
   "summary": "Transit evidence search is a moving-custody extraction scene where clues are fragmented across stops, vehicles, and short-lived witnesses.",
   "support_strength": "medium"
 }

@@ -28,7 +28,7 @@
     "betrayal-risk mapping",
     "Second loyalist voice: loyalty mediation under faction strain."
   ],
-  "source_record_path": "libraries\\editorial_packs\\voice_pack\\guarded_loyalist\\VP-GRD-SECOND-V1.json",
+  "source_record_path": "libraries/editorial_packs/voice_pack/guarded_loyalist/VP-GRD-SECOND-V1.json",
   "summary": "Stress creates terse mediation language and loyalty tests for wavering allies.",
   "support_strength": "high"
 }

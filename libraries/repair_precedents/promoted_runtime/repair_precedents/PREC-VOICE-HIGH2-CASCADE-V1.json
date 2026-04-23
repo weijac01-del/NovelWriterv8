@@ -28,7 +28,7 @@
     "Walk the voice cascade map and confirm every downstream beat now inherits the corrected signature choices.",
     "Check for remaining generic phrasing or borrowed rhythms that still make speakers bleed together."
   ],
-  "source_record_path": "libraries\\repair_precedents\\voice_collapse\\PREC-VOICE-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-HIGH2-CASCADE-V1.json",
   "summary": "Idiolect trace: Frames idiolect markers, cadence, silence behavior, and interiority signature as a propagation problem with a source node and dependent beats, not a bag of isolated symptoms.",
   "support_strength": "high"
 }

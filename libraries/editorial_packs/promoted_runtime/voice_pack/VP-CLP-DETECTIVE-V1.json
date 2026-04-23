@@ -28,7 +28,7 @@
     "pattern-fit testing",
     "Detective clipped voice: investigative sequence dominance."
   ],
-  "source_record_path": "libraries\\editorial_packs\\voice_pack\\clipped_procedural\\VP-CLP-DETECTIVE-V1.json",
+  "source_record_path": "libraries/editorial_packs/voice_pack/clipped_procedural/VP-CLP-DETECTIVE-V1.json",
   "summary": "Stress narrows utterances to timestamps, verbs, and contradiction checks.",
   "support_strength": "high"
 }

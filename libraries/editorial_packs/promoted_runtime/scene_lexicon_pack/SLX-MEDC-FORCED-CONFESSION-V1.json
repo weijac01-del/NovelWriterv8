@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "medical_clinical",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Medical Clinical \u2014 forced confession",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the power dynamics of clinical inquiry and the ethics of coercive disclosure.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-MEDC-FORCED-CONFESSION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The sterility of the examination room that emphasizes the patient's exposure and the clinician's institutional authority",
+    "The physical positioning: patient on the examining table, clinician standing or seated in the position of power",
+    "Open with the clinical suspicion that something is being withheld, establishing the stakes of the concealment.",
+    "Clinicians hold the power of diagnosis, treatment access, and institutional authority; their inquiry may be therapeutic or coercive."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/medical_clinical/SLX-MEDC-FORCED-CONFESSION-V1.json",
+  "summary": "Medical forced confession is the extraction of admission\u2014of noncompliance, of concealed symptoms, of dangerous behavior, or of prohibited relationships\u2014under the pressure of clinical authority, where treatment access becomes contingent on truth-telling.",
+  "support_strength": "high"
+}

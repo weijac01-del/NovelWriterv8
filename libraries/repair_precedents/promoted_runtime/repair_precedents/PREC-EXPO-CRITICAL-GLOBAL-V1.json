@@ -27,7 +27,7 @@
     "Confirm the governing reveal architecture now matches Blueprint, chapter planning, and prose execution.",
     "Check that no surface still teaches the collapsed \u201cexplain now, dramatize later\u201d baseline."
   ],
-  "source_record_path": "libraries\\repair_precedents\\exposition_overload\\PREC-EXPO-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-CRITICAL-GLOBAL-V1.json",
   "summary": "Payload order: Frames the defect as project-wide reveal-rights reconciliation across disclosure timing and recap permissions.",
   "support_strength": "high"
 }

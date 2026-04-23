@@ -29,7 +29,7 @@
     "speculative technical scenes rely on cool-sounding jargon with no threshold, reading, or mechanism attached",
     "layered"
   ],
-  "source_record_path": "libraries\\editorial_packs\\diction_pack\\speculative\\DP-SPECULATIVE-TECHNICAL-V1.json",
+  "source_record_path": "libraries/editorial_packs/diction_pack/speculative/DP-SPECULATIVE-TECHNICAL-V1.json",
   "summary": "Keep systems-talk precise on baseline, calibration, and failure modes so speculative technical scenes do not read like military orders or academic abstraction.",
   "support_strength": "high"
 }

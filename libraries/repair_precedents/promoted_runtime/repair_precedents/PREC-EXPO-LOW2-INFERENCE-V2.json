@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "exposition_overload",
+  "downstream_uses": [
+    "scaffolding_audit",
+    "economy_repair",
+    "comprehension_check"
+  ],
+  "family": "repair_precedents",
+  "label": "Exposition Overload \u2014 Low",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Inference economy variant: Adds coverage for subtle exposition overload through over-explanation at low severity, addressing reader engagement through appropriate inference demands.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-EXPO-LOW2-INFERENCE-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "compress_exposition",
+    "Verify that removed scaffolding was genuinely redundant rather than necessary support.",
+    "Check that domain complexity remains comprehensible without explicit explanation."
+  ],
+  "source_record_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-LOW2-INFERENCE-V2.json",
+  "summary": "Inference economy: Enables targeted reduction of interpretive scaffolding while preserving reader comprehension.",
+  "support_strength": "medium"
+}

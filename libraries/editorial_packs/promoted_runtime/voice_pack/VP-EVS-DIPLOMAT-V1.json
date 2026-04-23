@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "evasive",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Evasive \u2014 binding negotiator",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for evasive family. Added to expand downstream usability for diplomatic and political scenarios requiring commitment-avoidance distinct from survival or witness-protection contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-EVS-DIPLOMAT-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "exploratory questions",
+    "process-over-outcome reframes",
+    "commitment-exposure scanning",
+    "Negotiator evasive voice: ambiguity as strategic preservation."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/evasive/VP-EVS-DIPLOMAT-V1.json",
+  "summary": "Stress multiplies deferral language and multi-stage process references.",
+  "support_strength": "high"
+}

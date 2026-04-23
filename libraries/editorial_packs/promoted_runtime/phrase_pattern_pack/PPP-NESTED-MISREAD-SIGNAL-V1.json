@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 citizen appeals to state agency believing it supersedes local authority when it does not",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-MISREAD-SIGNAL-V1 expanding pattern family with authority-misinterpretation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-MISREAD-SIGNAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character appeals to authorities while misreading their relationships, producing unintended jurisdictional consequences",
+    "the character appeals based on misinterpretation of authority relationships that produces unintended jurisdictional consequences",
+    "The misread can involve overestimating or underestimating an authority's jurisdiction or power."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-MISREAD-SIGNAL-V1.json",
+  "summary": "A character misreads the relationship between overlapping authorities, appealing to one based on false assumptions about its jurisdiction or power that the other authority does not actually possess; the misread produces unintended jurisdictional consequences.",
+  "support_strength": "high"
+}

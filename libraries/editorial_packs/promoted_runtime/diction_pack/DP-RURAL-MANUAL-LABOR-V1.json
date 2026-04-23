@@ -29,7 +29,7 @@
     "rural scenes sound rough or colloquial but never name tools, materials, maintenance, or weather windows",
     "balanced"
   ],
-  "source_record_path": "libraries\\editorial_packs\\diction_pack\\rural\\DP-RURAL-MANUAL-LABOR-V1.json",
+  "source_record_path": "libraries/editorial_packs/diction_pack/rural/DP-RURAL-MANUAL-LABOR-V1.json",
   "summary": "Keep labor-shaped rural diction concrete, unsentimental, and tool-aware so it never collapses into generic plainspoken roughness.",
   "support_strength": "high"
 }

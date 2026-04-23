@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "False reassurance often functions as false alignment that will eventually rupture; this pattern captures the dynamics of maintained optimism before exposure."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
       "relation": "failure_repair",
       "rationale": "When false reassurance destroys trust without consequences, this precedent guides repair toward authentic relational impact and recovery work."
     }

@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "strategic_hesitation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Strategic Hesitation \u2014 political leader delays public statement while coalition negotiates behind scenes",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-HIDDEN-RESISTANCE-V1 expanding pattern family with concealed-action mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-HIDDEN-RESISTANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character maintains visible hesitation while actively working concealed resistance channels",
+    "the hesitation must conceal active counter-preparation that will manifest advantageously while appearing as natural deliberation",
+    "The hidden resistance can involve parallel negotiations, resource mobilization, or alliance formation."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/PPP-HESITATE-HIDDEN-RESISTANCE-V1.json",
+  "summary": "A character maintains visible silence while actively working concealed resistance channels; the hesitation conceals ongoing counter-preparation that will manifest once the appropriate moment arrives.",
+  "support_strength": "high"
+}

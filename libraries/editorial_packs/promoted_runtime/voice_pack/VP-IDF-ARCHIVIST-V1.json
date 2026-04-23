@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "idealistic_formalist",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Idealistic formalist \u2014 records keeper",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for idealistic_formalist family. Added to expand downstream usability for archival and documentary scenarios requiring custodial defense distinct from judicial or reformist contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-IDF-ARCHIVIST-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "catalog-entry precision",
+    "provenance-tracing",
+    "erasure-pattern detection",
+    "Archivist idealistic voice: documentary integrity as moral fortress."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/idealistic_formalist/VP-IDF-ARCHIVIST-V1.json",
+  "summary": "Stress multiplies cross-reference demands and provenance verification before any claim is accepted.",
+  "support_strength": "high"
+}

@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "voice_collapse",
+  "downstream_uses": [
+    "psychological_foundation",
+    "voice_rebuild",
+    "authenticity_validation"
+  ],
+  "family": "repair_precedents",
+  "label": "Voice Collapse \u2014 Medium",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Voice regeneration variant: Adds coverage for voice collapse requiring foundational regeneration at medium severity, addressing voice reconstruction from psychological foundations rather than surface markers.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-VOICE-MEDIUM2-REGENERATION-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "rebuild_voice",
+    "Verify that regenerated voice expresses authentic character psychology.",
+    "Check that voice varies organically while maintaining consistency."
+  ],
+  "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-MEDIUM2-REGENERATION-V2.json",
+  "summary": "Voice regeneration: Enables foundational voice reconstruction when incremental repair has failed.",
+  "support_strength": "high"
+}

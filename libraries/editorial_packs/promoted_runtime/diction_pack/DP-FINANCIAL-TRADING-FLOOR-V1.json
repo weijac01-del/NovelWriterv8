@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "financial",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Financial \u2014 trading floor and liquidity pressure",
+  "provenance": {
+    "method": "content_expansion_diction_financial_trading",
+    "notes": "New domain addition filling financial trading gap with real executable-position language distinct from corporate strategy or economic punditry.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-FINANCIAL-TRADING-FLOOR-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "bid-ask",
+    "spread",
+    "trading scenes rely on generic market wisdom while never naming position size, entry price, or stop level",
+    "lean"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/financial/DP-FINANCIAL-TRADING-FLOOR-V1.json",
+  "summary": "Keep trading-floor language specific to liquidity, risk thresholds, and execution timing without collapsing into generic business jargon.",
+  "support_strength": "high"
+}

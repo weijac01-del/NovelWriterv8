@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 aftershock triage",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on allocation decisions in spaces of suspended social order.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-AFTERSHOCK-TRIAGE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The institutional echo of temporary spaces\u2014concrete floors, metal furniture, fluorescent lighting that signals provisionality",
+    "The ambient sound of many people waiting with uncertain duration and outcome",
+    "Open with the disruption and the arrival of persons in need at the transitional facility, establishing the gap between need and capacity.",
+    "Facility authorities hold allocation power but are constrained by capacity, mandate, and the provisionality of their authority; their legitimacy may be contested."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-AFTERSHOCK-TRIAGE-V1.json",
+  "summary": "Liminal aftershock triage is the allocation of attention, resources, and care among disrupted persons in transitional spaces\u2014evacuation centers, processing facilities, quarantine zones\u2014where the normal structures of help are suspended and temporary systems must determine who receives support.",
+  "support_strength": "high"
+}

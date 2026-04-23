@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "combat_zone",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Combat Zone \u2014 false reassurance",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the tactical necessity and ethical complexity of maintained confidence in combat.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CMBT-FALSE-REASSURANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The too-confident tone in voices that have learned to project certainty regardless of assessment",
+    "The physical environment that may contradict the optimism\u2014positions exposed, equipment inadequate, signs of enemy presence",
+    "Open with the knowledge of danger or uncertainty and the decision to project confidence regardless.",
+    "Those projecting confidence hold positional authority but risk credibility when the gap between projection and reality becomes visible."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-FALSE-REASSURANCE-V1.json",
+  "summary": "Combat false reassurance is the maintenance of unit confidence, civilian cooperation, or command authority through optimistic framing of dangerous situations, where the performance of confidence becomes a tactical necessity that may cost those who believe it.",
+  "support_strength": "high"
+}

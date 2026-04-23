@@ -28,7 +28,7 @@
     "Confirm voice references, planning notes, and manuscript execution now agree on the signature set for each major speaker.",
     "Check that no project lane still teaches the flattened voice baseline."
   ],
-  "source_record_path": "libraries\\repair_precedents\\voice_collapse\\PREC-VOICE-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-CRITICAL-GLOBAL-V1.json",
   "summary": "Idiolect trace: Defines how governing-baseline recovery has to restore idiolect markers, cadence, silence behavior, and interiority signature before the project can trust any derived material again.",
   "support_strength": "high"
 }

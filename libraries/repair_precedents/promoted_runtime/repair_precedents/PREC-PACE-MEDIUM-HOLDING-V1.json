@@ -27,7 +27,7 @@
     "Validate that every beat in the holding cluster now shares a coherent cadence relative to stakes.",
     "Check that transitions into and out of the cluster feel intentional after the retiming."
   ],
-  "source_record_path": "libraries\\repair_precedents\\pacing_distortion\\PREC-PACE-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-MEDIUM-HOLDING-V1.json",
   "summary": "Tempo weight: Turns the defect into a cadence-pocket rebalance problem with explicit rush, drag, and aftermath accounting.",
   "support_strength": "medium"
 }

@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "warm_pragmatist",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Warm pragmatist \u2014 conflict mediator",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for warm_pragmatist family. Added to expand downstream usability for mediation and negotiation scenarios requiring conflict resolution distinct from caregiving or crew management contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-WRM-MEDIATOR-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "interest-identification prompts",
+    "perspective-summarizing",
+    "position-symmetry monitoring",
+    "Mediator warm voice: relational preservation through pragmatic reframing."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/warm_pragmatist/VP-WRM-MEDIATOR-V1.json",
+  "summary": "Stress increases neutrality-assertion and process-emphasis to prevent emotional escalation.",
+  "support_strength": "high"
+}

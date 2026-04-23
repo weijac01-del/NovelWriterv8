@@ -28,7 +28,7 @@
     "Open with a command tied to an immediate movement threshold (brace now, exit this door, change platform before closure).",
     "Leverage belongs to whoever can convert instructions into coordinated motion (crew authority, local route expertise, crowd trust)."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\transport_transit\\SLX-TRNS-URGENT-INSTRUCTION-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-URGENT-INSTRUCTION-V1.json",
   "summary": "Transit urgent instruction is split-second routing under moving constraints: commands must account for vehicle state, stop windows, and crowd momentum.",
   "support_strength": "medium"
 }

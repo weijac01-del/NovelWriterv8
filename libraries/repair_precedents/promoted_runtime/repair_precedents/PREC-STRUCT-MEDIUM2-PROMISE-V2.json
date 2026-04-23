@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "structure_beat_mismatch",
+  "downstream_uses": [
+    "promise_audit",
+    "payoff_calibration",
+    "satisfaction_validation"
+  ],
+  "family": "repair_precedents",
+  "label": "Structure Beat Mismatch \u2014 Medium",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Promise integrity variant: Adds coverage for structural beat mismatch in promise-payoff chains at medium severity, addressing timing, weight, and fulfillment balance.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-STRUCT-MEDIUM2-PROMISE-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "adjust_structure",
+    "Verify that promise-payoff timing creates appropriate dramatic rhythm.",
+    "Check that payoff weight matches promise significance."
+  ],
+  "source_record_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-MEDIUM2-PROMISE-V2.json",
+  "summary": "Promise integrity: Enables targeted repair of promise-payoff imbalances while preserving narrative function.",
+  "support_strength": "high"
+}

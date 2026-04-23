@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 appealing to overlapping regulatory bodies, securing written confirmation from each",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-CHECKBACK-V1 expanding pattern family with cross-authority verification mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-CHECKBACK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character appeals to multiple authorities, securing verification mechanisms that create cross-jurisdictional revisitable records",
+    "the multiple authority appeals must produce verification mechanisms that create revisitable cross-jurisdictional constraint",
+    "The checkback can involve written confirmation from each authority, cross-referencing mechanisms, or shared documentation systems."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-CHECKBACK-V1.json",
+  "summary": "A character appeals to overlapping authorities while securing verification mechanisms from each that create revisitable records; the multiple checkbacks produce documentation that constrains all authorities' future interpretations.",
+  "support_strength": "high"
+}

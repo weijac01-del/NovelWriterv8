@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 status negotiation",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on priority and precedence contestation in transit contexts.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-STATUS-NEGOTIATION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The physical markers of status in transit spaces\u2014separate queues, lounge access, priority boarding\u2014that materialize hierarchy",
+    "The sounds of negotiation\u2014raised voices, appeals to authority, phone consultations with distant decision-makers",
+    "Open with the convergence of multiple parties claiming priority and the limited resource or capacity that forces selection, establishing the stakes of negotiation.",
+    "Claimants possess various status markers\u2014documentation, appearance, demeanor, connections\u2014that may or may not be recognized by transit authorities."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-STATUS-NEGOTIATION-V1.json",
+  "summary": "Liminal status negotiation is the contest over authority, priority, and entitlement in transitional spaces where normal status markers may not apply, where multiple jurisdictions or institutional systems create competing claims to precedence, and where the negotiation itself determines transition outcomes.",
+  "support_strength": "high"
+}

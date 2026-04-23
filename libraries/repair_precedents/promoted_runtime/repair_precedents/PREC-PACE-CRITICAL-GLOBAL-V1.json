@@ -27,7 +27,7 @@
     "Confirm chapter-level tempo expectations now agree across planning artifacts, prose, and continuity ledgers.",
     "Check that no baseline document still encodes the broken relationship between escalation and beat length."
   ],
-  "source_record_path": "libraries\\repair_precedents\\pacing_distortion\\PREC-PACE-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-CRITICAL-GLOBAL-V1.json",
   "summary": "Tempo weight: Defines how governing-baseline recovery has to restore tempo, beat spacing, reaction time, and event-weight timing before the project can trust any derived material again.",
   "support_strength": "high"
 }

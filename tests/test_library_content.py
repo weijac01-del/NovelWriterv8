@@ -95,11 +95,11 @@ def test_repo_library_validation_reports_all_target_families() -> None:
         "phrase_pattern_pack",
         "repair_precedents",
     }
-    assert families["scene_lexicon_pack"]["record_count"] == 100
-    assert families["diction_pack"]["record_count"] == 12
-    assert families["voice_pack"]["record_count"] == 24
-    assert families["phrase_pattern_pack"]["record_count"] == 80
-    assert families["repair_precedents"]["record_count"] == 50
+    assert families["scene_lexicon_pack"]["record_count"] == 130
+    assert families["diction_pack"]["record_count"] == 22
+    assert families["voice_pack"]["record_count"] == 36
+    assert families["phrase_pattern_pack"]["record_count"] == 104
+    assert families["repair_precedents"]["record_count"] == 60
     assert all(item["passed"] for item in families.values())
     assert all(item["score"]["total"] == 25 for item in families.values())
 

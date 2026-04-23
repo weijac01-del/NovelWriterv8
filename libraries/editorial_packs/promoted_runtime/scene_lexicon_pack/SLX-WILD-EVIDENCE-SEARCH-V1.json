@@ -28,7 +28,7 @@
     "The opening usable move should decide what to touch, preserve, or risk because distance, weather noise, and terrain misread let a bad call look briefly plausible changes which clue is still usable.",
     "Social leverage here should come from the fact that make status depend on who gets to name the clue's meaning because the person who best reads ground, weather, or route viability controls the pressure."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\wilderness_exposure\\SLX-WILD-EVIDENCE-SEARCH-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-EVIDENCE-SEARCH-V1.json",
   "summary": "Evidence search in wilderness exposure terrain should read as impossible to transplant because terrain, weather, and exposure keep changing what counts as a survivable decision changes the scene from the moment characters must retrieval plus interpretation must retain ambiguity and contamination risk.",
   "support_strength": "medium"
 }

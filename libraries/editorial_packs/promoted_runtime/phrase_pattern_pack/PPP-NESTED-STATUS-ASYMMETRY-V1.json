@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 appealing to local council to pressure state government response",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-STATUS-ASYMMETRY-V1 expanding pattern family with status-constraint mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-STATUS-ASYMMETRY-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character appeals to lower-status authorities to constrain higher-status authority's options and force responsiveness",
+    "the character appeals to lower-status authorities to constrain higher-status authority's options and force responsiveness",
+    "The status asymmetry can involve formal rank, institutional hierarchy, or informal reputation."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-STATUS-ASYMMETRY-V1.json",
+  "summary": "A character exploits status differences between overlapping authorities, appealing to lower-status bodies in ways that constrain higher-status authorities' options or force them to respond to avoid appearing unresponsive to subordinate concerns.",
+  "support_strength": "high"
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "medical_clinical",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting",
+    "voice_pack_archetype_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Medical Clinical \u2014 aftershock triage",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Modeled on ceremonial_formal aftershock_triage but differentiated through medical specificity, clinical terminology, and healthcare institutional dynamics.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md",
+      "existing_scene_lexicon_exemplars/"
+    ]
+  },
+  "record_id": "SLX-MEDC-AFTERSHOCK-TRIAGE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The rhythmic beep of monitors that suddenly flatline, creating acoustic punctuation to decisions made in haste",
+    "The smell of antiseptic failing to cover the metallic scent of blood and the human smell of fear-sweat",
+    "Open with the triage officer making the first impossible choice while a family member watches the decision being recorded.",
+    "Power lies with those authorized to make and document triage decisions; others can only advocate, plead, or subvert."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/medical_clinical/SLX-MEDC-AFTERSHOCK-TRIAGE-V1.json",
+  "summary": "Medical aftershock triage is the forced allocation of limited clinical resources after a mass casualty event, where medical necessity collides with institutional protocol, personal relationships, and hidden agendas among staff and patients.",
+  "support_strength": "high"
+}

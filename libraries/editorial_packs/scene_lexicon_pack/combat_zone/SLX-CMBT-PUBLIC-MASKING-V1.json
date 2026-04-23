@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Combat public masking often involves false alignment between projected and actual conditions; this pattern guides authentic dynamics of maintained narrative."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-MANIPULATIVE-SOFT-CONTROL-V1",
+      "record_id": "VP-MSC-THERAPIST-V1",
       "relation": "voice_support",
       "rationale": "Military public affairs often employs manipulative soft-control voices that project confidence while managing perception."
     }

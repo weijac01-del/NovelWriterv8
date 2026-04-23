@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that repaired rhythmic patterns create appropriate dramatic pressure without monotony or disruption.",
-      "record_id": "SLX-WILD-TEMPO-VARIATION-V1",
+      "record_id": "SLX-WILD-URGENT-INSTRUCTION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
       "rationale": "Supports rhythmic restructuring through templates for action-reflection-transitions sequences.",
-      "record_id": "PPP-TEMPO-MODULATION-V1",
+      "record_id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
       "relation": "repair_alignment_reference"
     }
   ],

@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "concession_under_threat",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Concession Under Threat \u2014 a subordinate concedes to superior's demand in private meeting, extracting mutual silence about superior's vulnerability",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-PRIVATE-LOCK-V1 expanding pattern family with mutual-vulnerability mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-PRIVATE-LOCK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character concedes under threat in a private context, creating mutual vulnerability that constrains the threatening party's future use of the concession",
+    "the yielding party must concede while using the private context to create mutual vulnerability that constrains the threatening party's future options",
+    "The private lock can involve mutual knowledge of sensitive information, shared culpability, or reciprocal vulnerability."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/PPP-CONCEDE-PRIVATE-LOCK-V1.json",
+  "summary": "A character concedes to threat in a private context where no external witnesses exist, extracting binding promises about the scope of concession or creating mutual vulnerability that locks the threatening party into reciprocal discretion; the privacy becomes leverage.",
+  "support_strength": "high"
+}

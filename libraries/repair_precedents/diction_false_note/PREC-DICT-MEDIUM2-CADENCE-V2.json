@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that repaired cadence patterns function correctly under dramatic pressure without losing rhythmic authenticity.",
-      "record_id": "SLX-DECA-RHYTHMIC-TENSION-V1",
+      "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
       "rationale": "Supports identifying and repairing cadence patterns through rhythmic phrase templates.",
-      "record_id": "PPP-CADENCE-STRESS-PATTERN-V1",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
       "relation": "repair_alignment_reference"
     }
   ],

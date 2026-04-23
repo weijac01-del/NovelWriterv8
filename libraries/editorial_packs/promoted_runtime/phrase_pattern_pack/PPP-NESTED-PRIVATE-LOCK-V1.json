@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 privately appealing to oversight bodies, creating confidential mutual exposure",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-PRIVATE-LOCK-V1 expanding pattern family with private-context mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-PRIVATE-LOCK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character appeals privately to multiple authorities, creating mutual vulnerabilities that constrain their future flexibility",
+    "the private appeals to multiple authorities must create mutual vulnerabilities that constrain their future flexibility",
+    "The private lock can involve mutual disclosure of sensitive information, shared vulnerabilities, or confidential commitments."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-PRIVATE-LOCK-V1.json",
+  "summary": "A character appeals to authorities in private contexts, using the absence of cross-jurisdictional communication to create mutual vulnerabilities that constrain each authority's future flexibility regarding the appeal.",
+  "support_strength": "high"
+}

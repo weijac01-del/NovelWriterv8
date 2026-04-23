@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "medical_clinical",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Medical Clinical \u2014 false reassurance",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the performative and ethical complexity of medical reassurance.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-MEDC-FALSE-REASSURANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The too-bright lighting of the patient room where clinicians deliver rehearsed optimism",
+    "The touch that is meant to be reassuring but carries the tension of withheld information",
+    "Open with the clinical team discussing what to tell the patient, establishing the gap between knowledge and disclosure.",
+    "Clinicians control the frame of information and the emotional tone of disclosure; their power is constrained by patient autonomy and professional ethics."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/medical_clinical/SLX-MEDC-FALSE-REASSURANCE-V1.json",
+  "summary": "Medical false reassurance is the clinical performance of confidence and calm when the prognosis is uncertain or poor, when institutional interests favor optimism over accuracy, or when caregivers mistake their own need for hope as therapeutic for patients.",
+  "support_strength": "high"
+}

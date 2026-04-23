@@ -27,7 +27,7 @@
     "Verify the active beat now carries the needed fact without stalling its motion.",
     "Check that the removed or relocated explanation did not leave an immediate comprehension gap."
   ],
-  "source_record_path": "libraries\\repair_precedents\\exposition_overload\\PREC-EXPO-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-LOW-LOCAL-V1.json",
   "summary": "Payload order: Treats the defect as one premature payload burst instead of a general clarity complaint.",
   "support_strength": "medium"
 }

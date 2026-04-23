@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that inference-scaffold removal maintains reader engagement without creating comprehension gaps.",
-      "record_id": "SLX-LUXS-SUBTEXT-READ-V1",
+      "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
       "rationale": "Supports identifying and removing redundant explicit-emotion and explicit-significance markers.",
-      "record_id": "PPP-SHOW-DONT-TELL-V1",
+      "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
       "relation": "repair_alignment_reference"
     }
   ],

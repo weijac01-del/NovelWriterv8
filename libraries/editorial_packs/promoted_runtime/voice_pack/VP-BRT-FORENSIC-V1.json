@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "brittle_intellectual",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Brittle intellectual \u2014 forensic analyst",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for brittle_intellectual family. Added to expand downstream usability for legal/crime genre scenes requiring evidence-chain precision distinct from research or seminar contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-BRT-FORENSIC-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "finding-first hedges",
+    "uncertainty-range caveats",
+    "cross-exposure anxiety",
+    "Forensic-brittle voice: precision as liability shield."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/brittle_intellectual/VP-BRT-FORENSIC-V1.json",
+  "summary": "Stress multiplies qualifier density and introduces evidentiary disclaimers around every conclusion.",
+  "support_strength": "high"
+}

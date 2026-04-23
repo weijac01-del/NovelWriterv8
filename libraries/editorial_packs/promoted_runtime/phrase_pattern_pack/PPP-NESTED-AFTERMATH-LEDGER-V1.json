@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 citizen appeals police misconduct to multiple oversight bodies with conflicting jurisdictions",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-AFTERMATH-LEDGER-V1 expanding pattern family with post-event authority mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-AFTERMATH-LEDGER-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "nested authority appeal dynamic where the key move is post-event accounting of harm and obligations across multiple jurisdictions.",
+    "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing which authority's ledger governs.",
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-AFTERMATH-LEDGER-V1.json",
+  "summary": "A character appeals to overlapping authority figures after a decisive event, using the post-event accounting to find the jurisdiction most favorable to their position while creating confusion about which authority governs the dispute.",
+  "support_strength": "high"
+}

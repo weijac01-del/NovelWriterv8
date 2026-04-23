@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "commanding",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Commanding \u2014 vessel captain",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for commanding family. Added to expand downstream usability for maritime and adventure scenarios requiring vessel-crisis command distinct from field-leader or siege-captain contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-CMD-SHIP-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "weather-state readings",
+    "position-and-bearing commands",
+    "weather-pattern calculation",
+    "Captain command voice: navigational dominion and crew preservation."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/commanding/VP-CMD-SHIP-V1.json",
+  "summary": "Under pressure, compresses to heading corrections, sail changes, and damage-control priorities.",
+  "support_strength": "high"
+}

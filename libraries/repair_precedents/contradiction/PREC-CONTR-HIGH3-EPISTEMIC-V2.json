@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to test whether repaired knowledge states function correctly under dramatic pressure without information leakage.",
-      "record_id": "SLX-INST-INFORMATION-ASYM-V1",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
       "relation": "situational_context"
     },
     {
       "family": "diction_pack",
       "rationale": "Supports encoding knowledge-state signals through linguistic markers of certainty, speculation, and inference.",
-      "record_id": "DP-EPISTEMIC-MODALITY-V1",
+      "record_id": "DP-ACADEMIC-THEORETICAL-V1",
       "relation": "repair_alignment_reference"
     }
   ],
