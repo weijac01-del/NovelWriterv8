@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Branch changes are limited to five repo-side substantive library source records plus one branch-specific additive regression test for repaired cross-family links. No CURRENT_STATE or ACTIVE_ISSUES authority claims changed."
-related_code_paths: ["libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-URGENT-INSTRUCTION-V1.json", "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json", "libraries/editorial_packs/voice_pack/commanding/VP-CMD-FIELD-LEADER-V1.json", "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json", "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH-PUBLIC-V1.json", "tests/test_cross_family_combat_instruction_cleanup_pr69.py"]
-verification_summary: ["python scripts/check_doc_impact.py", "pytest -q tests/test_cross_family_combat_instruction_cleanup_pr69.py", "pytest -q tests/test_scene_lexicon_pack_expansion.py -k family_specific_linked_construct_targets_exist"]
+justification: "Change is a narrow Golden Path AI-drafting mode-detection fix: `_generate_ai_chapter_text` now treats only `GITHUB_MODELS_TOKEN` as the real-mode signal and no longer treats `GITHUB_TOKEN` as GitHub Models access. This does not alter CURRENT_STATE or ACTIVE_ISSUES authority claims."
+related_code_paths: ["src/novelwriter/golden_path.py"]
+verification_summary: ["PYTHONPATH=. pytest -q tests/test_golden_path.py -k ai_drafting_path_produces_real_text", "python scripts/check_doc_impact.py"]
