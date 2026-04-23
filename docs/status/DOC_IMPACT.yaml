@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Pass is limited to contributor guidance documentation and file-header comments in existing entry-point/seam files; no runtime logic, behavior, implementation truth, or open-issue status changed."
-related_code_paths: ["AGENTS.md", "README.md", "frontend/src/App.tsx", "frontend/src/api/client.ts", "src/novelwriter/web/app.py"]
-verification_summary: ["python -m py_compile src/novelwriter/web/app.py", "cd frontend && npx tsc -b --noEmit", "python scripts/check_doc_impact.py"]
+justification: "Pass changes frontend shared-state UX behavior and tests only; architecture canon/current-state/active-issues docs remain accurate and required no updates."
+related_code_paths: ["frontend/src/components/shared/EmptyState.tsx", "frontend/src/components/shared/ProjectContextGate.tsx", "frontend/src/pages/SearchPage.tsx", "frontend/src/pages/EditorPage.tsx", "frontend/src/pages/AnalyticsPage.tsx", "frontend/src/test/search-page.test.tsx", "frontend/src/test/editor-page.test.tsx", "frontend/src/test/analytics-truth.test.tsx", "frontend/src/lib/icons/uiIcons.ts"]
+verification_summary: ["npm test --prefix frontend -- search-page.test.tsx analytics-truth.test.tsx project-context-gates.test.tsx", "npm test --prefix frontend -- search-page.test.tsx editor-page.test.tsx analytics-truth.test.tsx project-context-gates.test.tsx", "cd frontend && npx tsc -b --noEmit", "cd frontend && npx vite build", "python scripts/check_doc_impact.py"]

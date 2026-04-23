@@ -232,6 +232,8 @@ describe('editor page', () => {
   beforeEach(() => {
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: novelSpecArtifact,
+      project_id: 'TEST-EDITOR',
+      project_title: 'Editor Project',
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
     // Use a real structured contract so tests do not bless schema-less fallback.
@@ -274,6 +276,8 @@ describe('editor page', () => {
         metadata: { ...novelSpecArtifact.metadata, id: 'MANU-001', type: 'manuscript' },
         manuscript_html: '<p>Opening line.</p>',
       },
+      project_id: 'TEST-EDITOR',
+      project_title: 'Editor Project',
     } as never);
     vi.mocked(getArtifactEditorProfile).mockResolvedValue({
       artifact_id: 'MANU-001',
@@ -292,6 +296,41 @@ describe('editor page', () => {
     expect(screen.getByRole('toolbar', { name: /manuscript formatting controls/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Bullet list' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument();
+  });
+
+  it('shows explicit manuscript blocked state when source payload is invalid', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        ...novelSpecArtifact,
+        metadata: { ...novelSpecArtifact.metadata, id: 'MANU-ERR', type: 'manuscript' },
+        manuscript_html: '<p>Opening line.</p>',
+      },
+      project_id: 'TEST-EDITOR',
+      project_title: 'Editor Project',
+    } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue({
+      artifact_id: 'MANU-ERR',
+      artifact_type: 'manuscript',
+      canonical_mode: 'manuscript',
+      supported_modes: ['manuscript', 'raw'],
+      guided_label: 'Manuscript Editor',
+      manuscript_field: 'manuscript_html',
+      json_schema: null,
+      ui_schema: null,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/MANU-ERR');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show advanced source' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Advanced Source' }));
+
+    const sourceEditor = await screen.findByRole('textbox');
+    await userEvent.clear(sourceEditor);
+    await userEvent.type(sourceEditor, '{"broken": ');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Manuscript' }));
+    expect(await screen.findByText('Manuscript editor blocked')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
   });
 
   it('keeps guided and raw views synchronized over one payload', async () => {
@@ -367,6 +406,8 @@ describe('editor page', () => {
           },
         ],
       },
+      project_id: 'TEST-EDITOR',
+      project_title: 'Editor Project',
     } as never);
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
     const summaryInput = await screen.findByLabelText('Blueprint Summary');
@@ -416,6 +457,8 @@ describe('editor page — demolition guardrails', () => {
 
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: novelSpecArtifact,
+      project_id: 'TEST-EDITOR',
+      project_title: 'Editor Project',
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
     vi.mocked(validateAndLockArtifact).mockResolvedValue({

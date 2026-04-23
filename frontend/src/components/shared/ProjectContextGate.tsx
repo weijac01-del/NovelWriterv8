@@ -1,4 +1,6 @@
 import { useNavigate } from 'react-router-dom';
+import { AlertTriangle, BookOpen } from 'lucide-react';
+import { EmptyState } from './EmptyState';
 
 interface ProjectContextGateProps {
   surfaceLabel: string;
@@ -17,6 +19,7 @@ export function ProjectContextGate({
   secondaryAction,
 }: ProjectContextGateProps) {
   const navigate = useNavigate();
+  const Icon = invalidProjectId ? AlertTriangle : BookOpen;
   const title = invalidProjectId
     ? 'That project link is no longer available.'
     : `Choose a project to continue in ${surfaceLabel}.`;
@@ -28,25 +31,23 @@ export function ProjectContextGate({
   return (
     <div className="card">
       <div className="card-body">
-        <div className="empty-state">
-          <div className="empty-state-icon">{invalidProjectId ? '⚠️' : '📚'}</div>
-          <p className="empty-state-message" style={{ marginBottom: '0.5rem' }}>
-            {title}
-          </p>
-          <p className="text-sm text-muted" style={{ marginBottom: '1rem', textAlign: 'center', maxWidth: 520 }}>
-            {detail}
-          </p>
-          <div className="flex gap-2" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn btn-primary" onClick={() => navigate('/projects')}>
-              Choose a project
+        <EmptyState
+          variant={invalidProjectId ? 'error' : 'empty'}
+          icon={Icon}
+          title={title}
+          detail={detail}
+          action={{
+            label: 'Choose a project',
+            onClick: () => navigate('/projects'),
+          }}
+        />
+        {secondaryAction && (
+          <div className="flex" style={{ justifyContent: 'center', marginTop: '0.75rem' }}>
+            <button className="btn btn-secondary" onClick={secondaryAction.onClick}>
+              {secondaryAction.label}
             </button>
-            {secondaryAction && (
-              <button className="btn btn-secondary" onClick={secondaryAction.onClick}>
-                {secondaryAction.label}
-              </button>
-            )}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

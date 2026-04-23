@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { globalSearch } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
+import { EmptyState } from '../components/shared/EmptyState';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatSearchResultKind, formatSearchResultFallbackTitle } from '../utils/displayLabels';
 
@@ -146,6 +147,19 @@ export function SearchPage() {
             </div>
           ) : searchQuery.isLoading ? (
             <LoadingSpinner message="Searching..." />
+          ) : searchQuery.isError ? (
+            <section className="search-results">
+              <div className="search-results-header">
+                <h3 className="card-title">Search unavailable</h3>
+              </div>
+              <EmptyState
+                variant="error"
+                title="Couldn’t load search results"
+                message="Search is temporarily unavailable."
+                detail="Retry to restore document and workflow search results."
+                action={{ label: 'Retry search', onClick: () => searchQuery.refetch() }}
+              />
+            </section>
           ) : (
             <section className="search-results">
               <div className="search-results-header">

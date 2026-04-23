@@ -104,4 +104,16 @@ describe('SearchPage', () => {
     expect(screen.queryByText('Workflow run result')).not.toBeInTheDocument();
     expect(screen.queryByText('Document result')).not.toBeInTheDocument();
   });
+
+  it('renders explicit error state instead of no-results when search fails', async () => {
+    vi.mocked(globalSearch).mockRejectedValue(new Error('network unavailable'));
+
+    const user = userEvent.setup();
+    renderWithRoute(<SearchPage />, '/search', '/search');
+    await user.type(screen.getByLabelText('Project, workflow, and document search'), 'workflow');
+
+    expect(await screen.findByText('Couldn’t load search results')).toBeInTheDocument();
+    expect(screen.queryByText(/No matches found/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Retry search' })).toBeInTheDocument();
+  });
 });

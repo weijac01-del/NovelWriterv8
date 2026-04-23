@@ -124,4 +124,29 @@ describe('analytics page truth', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Show Stage Details' }));
     expect(screen.getByText('Stage Progress')).toBeInTheDocument();
   });
+
+  it('shows one partial-state callout when one analytics source fails', async () => {
+    vi.mocked(getProjectPipelineAnalytics).mockRejectedValue(new Error('analytics unavailable'));
+    vi.mocked(getProjectQATrends).mockResolvedValue({
+      trends: [
+        {
+          run_id: 'GPRUN-007',
+          recorded_at: '2026-01-20',
+          overall_status: 'pass',
+          checks_passed: 4,
+          checks_total: 5,
+          pass_rate: 0.8,
+          narrative_score: 0.7,
+          revision_applied: false,
+        },
+      ],
+      overall_pass_rate: 0.8,
+      revision_rate: 0.2,
+    } as never);
+
+    renderWithProviders(<AnalyticsPage />, ['/analytics'], { project: DEFAULT_TEST_PROJECT });
+
+    expect(await screen.findByText('Some progress panels are unavailable')).toBeInTheDocument();
+    expect(screen.queryByText('Some sections could not be refreshed. Showing the latest available results.')).not.toBeInTheDocument();
+  });
 });
