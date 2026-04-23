@@ -1272,6 +1272,7 @@ class DraftingEngine:
             AILayerConfig(
                 mode=mode,
                 persist_records=False,
+                github_token_env="GITHUB_MODELS_TOKEN",
             )
         )
         stage_config = StageConfig(

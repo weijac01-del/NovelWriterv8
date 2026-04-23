@@ -522,6 +522,44 @@ class TestDrafting:
         assert drafter.last_generation_mode == "ai"
         assert all(len(chapter.draft_text.strip()) > 50 for chapter in draft.chapters)
 
+    def test_real_mode_config_binds_github_models_token(
+        self, locked_spec: NovelSpec, planning: PlanningArtifact, monkeypatch
+    ):
+        """When GITHUB_MODELS_TOKEN is set, the AILayerConfig must bind to that env var, not GITHUB_TOKEN."""
+        from novelwriter.ai.executor import AIExecutor
+        from novelwriter.ai.models import AILayerConfig, InferenceRecord, InferenceStatus
+
+        captured_configs: list[AILayerConfig] = []
+        original_init = AIExecutor.__init__
+
+        def capturing_init(self_exec, config=None, **kwargs):
+            if config is not None:
+                captured_configs.append(config)
+            original_init(self_exec, config, **kwargs)
+
+        def stub_run_stage(self_exec, stage_config, variables, *, run_id=""):
+            return InferenceRecord(
+                record_id="test-record",
+                stage_name=stage_config.stage_name,
+                provider_id="github-models",
+                model_name=stage_config.model_id,
+                input_payload="test",
+                output_payload="Stub chapter text for token contract test.",
+                status=InferenceStatus.success,
+            )
+
+        monkeypatch.setenv("GITHUB_MODELS_TOKEN", "fake-token-for-test")
+        monkeypatch.setattr(AIExecutor, "__init__", capturing_init)
+        monkeypatch.setattr(AIExecutor, "run_stage", stub_run_stage)
+
+        DraftingEngine().draft(locked_spec, planning, use_ai_drafting=True, run_id="RUN-TOKEN-TEST-001")
+
+        assert len(captured_configs) > 0, "AIExecutor must be instantiated during AI drafting"
+        config = captured_configs[0]
+        assert config.github_token_env == "GITHUB_MODELS_TOKEN", (
+            f"Expected github_token_env='GITHUB_MODELS_TOKEN', got '{config.github_token_env}'"
+        )
+
 
 # ---------------------------------------------------------------------------
 # Continuity update tests
