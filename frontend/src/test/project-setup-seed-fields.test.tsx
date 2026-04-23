@@ -71,6 +71,14 @@ describe('ProjectSetupPage seed fields', () => {
     expect(screen.getByText(/Best when you already know your story/i)).toBeInTheDocument();
   });
 
+  it('renders each mode card exactly once — no duplicate render loop', () => {
+    renderWithProviders(<ProjectSetupPage />);
+    // Pre-fix: two MODE_OPTIONS.map() blocks produced 4 cards (Hybrid × 2, Quick Draft × 2).
+    // Post-fix: a single map produces exactly one card per mode.
+    expect(screen.getAllByText('Hybrid')).toHaveLength(1);
+    expect(screen.getAllByText('Quick Draft')).toHaveLength(1);
+  });
+
   it('navigates to /blueprint after project creation (not /new-run)', async () => {
     vi.mocked(createProject).mockResolvedValue({
       project_id: 'PROJ-001',

@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Change completes the PR #70 fix: `_generate_ai_chapter_text` now also sets `github_token_env='GITHUB_MODELS_TOKEN'` in the `AILayerConfig` it passes to `AIExecutor`, so the provider layer reads from the same env var as the mode gate. A targeted unit test (`test_real_mode_config_binds_github_models_token`) is added to prove the binding. No CURRENT_STATE or ACTIVE_ISSUES authority claims are altered."
-related_code_paths: ["src/novelwriter/golden_path.py", "tests/test_golden_path.py"]
-verification_summary: ["PYTHONPATH=. python -m pytest -q tests/test_golden_path.py -k ai_drafting -v → 2 passed", "python scripts/check_doc_impact.py → PASS"]
+justification: "Changes are limited to a parser correctness fix in scripts/check_doc_impact.py, duplicate mode-card render cleanup in ProjectSetupPage, and a focused test assertion proving each mode card renders exactly once; no current-state behavior claims or issue-ledger entries changed."
+related_code_paths: ["scripts/check_doc_impact.py", "frontend/src/pages/ProjectSetupPage.tsx", "frontend/src/test/project-setup-seed-fields.test.tsx"]
+verification_summary: ["python - <<'PY' ... _parse_receipt block-style list assertion ... PY", "npm test --prefix frontend -- project-setup-seed-fields.test.tsx (5 tests passed including duplicate-card count assertion)", "python scripts/check_doc_impact.py"]
