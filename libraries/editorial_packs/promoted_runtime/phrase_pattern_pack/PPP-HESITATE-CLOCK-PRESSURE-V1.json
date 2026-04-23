@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "strategic_hesitation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Strategic Hesitation \u2014 bidding strategist waits until final seconds to force competitor's hand",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-CLOCK-PRESSURE-V1 expanding pattern family with deadline mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-CLOCK-PRESSURE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "strategic hesitation dynamic where deadline compression forces hasty revelation or concession from other party.",
+    "the key move is deadline compression that punishes delay acts as the active pressure source; the scene cannot progress without choosing how time pressure forces other party revelation.",
+    "Adapt setting, but keep the clock pressure trigger as the decisive pressure driver."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/PPP-HESITATE-CLOCK-PRESSURE-V1.json",
+  "summary": "A character deliberately delays response as deadline approaches, using time compression to force the other party into hasty concessions or self-revealing statements that would not emerge in unhurried exchange.",
+  "support_strength": "high"
+}

@@ -53,7 +53,7 @@
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-COMMANDING-V1",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
       "relation": "voice_support",
       "rationale": "Combat triage often involves commanding voices asserting authority under fire to direct resources and personnel."
     },

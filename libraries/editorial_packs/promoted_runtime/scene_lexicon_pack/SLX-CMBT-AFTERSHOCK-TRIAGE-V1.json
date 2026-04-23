@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "combat_zone",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Combat Zone \u2014 aftershock triage",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the collision of medical ethics and military necessity in battlefield triage.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CMBT-AFTERSHOCK-TRIAGE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The sound of outgoing and incoming fire that creates the acoustic environment of decision-making",
+    "The smell of blood, propellant, and burned material that distinguishes combat medicine from civilian",
+    "Open with the arrival of casualties or the discovery of a mass casualty situation under tactical pressure.",
+    "Medical personnel hold expertise but are subordinate to tactical authority; they must negotiate or defy command to follow medical ethics."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-AFTERSHOCK-TRIAGE-V1.json",
+  "summary": "Combat aftershock triage is the allocation of scarce medical resources on the battlefield or in conflict zones, where military necessity, medical ethics, and the tactical situation create impossible choices about who receives care, who is stabilized for transport, and who is left.",
+  "support_strength": "high"
+}

@@ -28,7 +28,7 @@
     "Validate that each line in the holding cluster now belongs to the correct speaker or narrator layer.",
     "Check that cadence, preferred terms, and interiority patterns no longer collapse into the same neutral prose."
   ],
-  "source_record_path": "libraries\\repair_precedents\\voice_collapse\\PREC-VOICE-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-MEDIUM-HOLDING-V1.json",
   "summary": "Idiolect trace: Turns idiolect markers, cadence, silence behavior, and interiority signature into a bounded containment problem instead of a diffuse intuition call.",
   "support_strength": "medium"
 }

@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "combat_zone",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Combat Zone \u2014 surveillance handoff",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the vulnerability of situational awareness transfer in contested environments.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CMBT-SURVEILLANCE-HANDOFF-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The ambient sounds of the observation environment\u2014wind, distant activity, equipment hum\u2014that incoming personnel must learn to interpret",
+    "The visual landscape that outgoing personnel have learned to read and incoming personnel must rapidly understand",
+    "Open with the preparation for handoff, establishing the accumulated observations and the constraints on their transmission.",
+    "Outgoing personnel possess accumulated observation and interpretation but are losing authority; they may transmit comprehensively, selectively, or incompletely."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-SURVEILLANCE-HANDOFF-V1.json",
+  "summary": "Combat surveillance handoff is the transfer of observation responsibility across units, shifts, or national contingents in contested environments, where the exchange of situational awareness becomes vulnerable to information loss, miscommunication, and enemy exploitation of the transition moment.",
+  "support_strength": "high"
+}

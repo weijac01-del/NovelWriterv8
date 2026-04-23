@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "concession_under_threat",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Concession Under Threat \u2014 a resistance leader publicly disbands organization while preserving cell network",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-HIDDEN-RESISTANCE-V1 expanding pattern family with concealed-autonomy mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-HIDDEN-RESISTANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character yields visible compliance while preserving concealed autonomy that maintains actual resistance capacity",
+    "the character must yield visible compliance while preserving concealed autonomy that the threatening party cannot access or neutralize",
+    "The hidden resistance can involve undisclosed resources, concealed relationships, or unacknowledged knowledge."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/PPP-CONCEDE-HIDDEN-RESISTANCE-V1.json",
+  "summary": "A character makes visible concession to explicit threat while maintaining invisible resistance through concealed capabilities, hidden alliances, or undisclosed knowledge that preserves actual autonomy beneath the appearance of submission.",
+  "support_strength": "high"
+}

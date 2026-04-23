@@ -28,7 +28,7 @@
     "Test the repaired section with reader-first logic: one branch should now read as obviously true.",
     "Check that public-facing reveals, reactions, and stakes all align with the surviving fact."
   ],
-  "source_record_path": "libraries\\repair_precedents\\contradiction\\PREC-CONTR-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries/repair_precedents/contradiction/PREC-CONTR-HIGH-PUBLIC-V1.json",
   "summary": "Canon split: Treats the defect as public truth-order repair, where one fact must visibly win on page.",
   "support_strength": "high"
 }

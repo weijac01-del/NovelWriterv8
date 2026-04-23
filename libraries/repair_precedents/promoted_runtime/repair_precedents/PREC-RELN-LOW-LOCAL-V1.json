@@ -28,7 +28,7 @@
     "Verify the repaired response now follows from the characters\u2019 recent history and current pressure.",
     "Check that eye-line, silence, and spoken language all point to the same trust level."
   ],
-  "source_record_path": "libraries\\repair_precedents\\relational_incoherence\\PREC-RELN-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-LOW-LOCAL-V1.json",
   "summary": "Bond logic: Treats the defect as one mispriced social move with attached gesture and motive cleanup.",
   "support_strength": "medium"
 }

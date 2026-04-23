@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "scene_pressure_failure",
+  "downstream_uses": [
+    "stakes_legibility_audit",
+    "stakes_rendering",
+    "legibility_validation"
+  ],
+  "family": "repair_precedents",
+  "label": "Scene Pressure Failure \u2014 Low",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Stakes clarity variant: Adds coverage for subtle scene pressure failure through stakes communication problems at low severity, addressing legibility and emotional resonance of existing stakes.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-SCENE-LOW2-STAKES-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "rebuild_scene_pressure",
+    "Verify that readers can articulate scene stakes without external knowledge.",
+    "Check that stakes generate appropriate emotional engagement."
+  ],
+  "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-LOW2-STAKES-V2.json",
+  "summary": "Stakes clarity: Enables targeted enhancement of stakes communication without requiring fundamental consequence restructuring.",
+  "support_strength": "medium"
+}

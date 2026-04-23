@@ -37,13 +37,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that regenerated voice expresses authentic character psychology under dramatic pressure.",
-      "record_id": "SLX-INST-VOICE-PRESSURE-V1",
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
       "relation": "situational_context"
     },
     {
       "family": "diction_pack",
       "rationale": "Supports voice regeneration through vocabulary and register patterns derived from character psychology.",
-      "record_id": "DP-CHARACTER-COGNITION-V1",
+      "record_id": "DP-ACADEMIC-THEORETICAL-V1",
       "relation": "repair_alignment_reference"
     }
   ],

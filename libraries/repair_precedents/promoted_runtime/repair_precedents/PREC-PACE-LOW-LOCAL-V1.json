@@ -27,7 +27,7 @@
     "Verify the repaired beat now grants consequence exactly as much page time as the moment needs.",
     "Check that adjacent beats no longer feel like abrupt whiplash or dead air because of the local retiming."
   ],
-  "source_record_path": "libraries\\repair_precedents\\pacing_distortion\\PREC-PACE-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-LOW-LOCAL-V1.json",
   "summary": "Tempo weight: Keeps a tiny break in tempo, beat spacing, reaction time, and event-weight timing from being mistaken for a whole-chapter rewrite problem.",
   "support_strength": "medium"
 }

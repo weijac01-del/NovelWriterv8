@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "manipulative_soft-control",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Manipulative soft-control \u2014 therapeutic counselor",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for manipulative_soft_control family. Added to expand downstream usability for therapeutic and psychological scenarios requiring guided revelation distinct from cult or patronage contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-MSC-THERAPIST-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "insight-seeding questions",
+    "breakthrough-waiting silences",
+    "client-resistance pattern mapping",
+    "Therapist manipulative voice: guided self-discovery as control mechanism."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/manipulative_soft_control/VP-MSC-THERAPIST-V1.json",
+  "summary": "Stress tightens to interpretive closure and premature insight-labeling.",
+  "support_strength": "high"
+}

@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that repaired rule interactions function correctly under dramatic pressure.",
-      "record_id": "SLX-SUBE-RULE-PRESSURE-V1",
+      "record_id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
       "relation": "situational_context"
     },
     {
       "family": "diction_pack",
       "rationale": "Supports rule consistency through vocabulary encoding system logic and constraint expression.",
-      "record_id": "DP-SYSTEM-LOGIC-V1",
+      "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
       "relation": "repair_alignment_reference"
     }
   ],

@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 evidence search",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on documentation and verification in disrupted transit contexts.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-EVIDENCE-SEARCH-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The institutional aesthetic of processing spaces\u2014counter heights, queue barriers, document scanners\u2014that materialize bureaucratic power",
+    "The sounds of processing\u2014stamping, keyboard entry, consultation with supervisors\u2014that mark the rhythm of verification",
+    "Open with the documentation requirement and the gap between what is required and what is available, establishing the stakes of the search.",
+    "Processing authorities hold the power to accept or reject evidence and the discretion to apply or waive requirements; their decisions shape transition outcomes."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-EVIDENCE-SEARCH-V1.json",
+  "summary": "Liminal evidence search is the pursuit of documentation, proof, or verification in transitional spaces where normal record-keeping is disrupted, where persons may lack standard identity markers, and where the search itself may determine whether transition can proceed or must halt.",
+  "support_strength": "high"
+}

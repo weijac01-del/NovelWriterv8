@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "medical_clinical",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Medical Clinical \u2014 urgent instruction",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the communication dynamics of urgent clinical direction.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-MEDC-URGENT-INSTRUCTION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The competing sounds of alarms, voices, and equipment that make auditory communication difficult",
+    "The physical compression of code situations where bodies crowd around a patient and movement is constrained",
+    "Open with the recognition of critical need and the formulation of instruction, establishing what must be communicated.",
+    "Instruction givers hold expertise and authority but are constrained by the receiver's capacity and the communication channel's clarity."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/medical_clinical/SLX-MEDC-URGENT-INSTRUCTION-V1.json",
+  "summary": "Medical urgent instruction is the transmission of critical clinical direction under time pressure, where the clarity of the message, the authority of the speaker, and the capacity of the receiver to understand and execute become matters of life and death.",
+  "support_strength": "high"
+}

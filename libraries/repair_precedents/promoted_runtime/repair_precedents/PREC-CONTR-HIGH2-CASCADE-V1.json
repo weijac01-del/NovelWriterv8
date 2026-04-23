@@ -28,7 +28,7 @@
     "Walk the contradiction ledger and confirm every downstream beat now inherits the surviving fact.",
     "Check that no cascade branch preserves consequences that belong only to the discarded version."
   ],
-  "source_record_path": "libraries\\repair_precedents\\contradiction\\PREC-CONTR-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries/repair_precedents/contradiction/PREC-CONTR-HIGH2-CASCADE-V1.json",
   "summary": "Canon split: Frames the defect as truth-propagation through dependent reveals and reactions, not as a generic cascade template.",
   "support_strength": "high"
 }

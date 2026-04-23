@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 bad news wait",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on status communication in constrained transit environments.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-BAD-NEWS-WAIT-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The ambient sounds of transit\u2014announcements, movement, equipment\u2014that create acoustic competition for the disclosure moment",
+    "The visual markers of suspended status\u2014seating areas, cordoned zones, processing counters\u2014that materialize the condition of being between states",
+    "Open with the determination and the constraint, establishing the gap between knowledge and the circumstances for its transmission.",
+    "Disclosure authorities hold knowledge and the power to transmit it, but are constrained by environment, protocol, and competing demands."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-BAD-NEWS-WAIT-V1.json",
+  "summary": "Liminal bad-news wait is the interval between awareness of a threshold passage\u2014border denial, deportation, medical result, legal verdict\u2014and its communication to the person whose status will change, where the transit environment creates both urgency and obstruction to disclosure.",
+  "support_strength": "high"
+}

@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "strategic_hesitation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Strategic Hesitation \u2014 a diplomat delays response to treaty breach while allies tally costs",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-AFTERMATH-LEDGER-V1 expanding pattern family with post-event hesitation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-AFTERMATH-LEDGER-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "strategic hesitation dynamic where the key move is post-event accounting of harm and obligations.",
+    "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing how silence forces other party revelation.",
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/PPP-HESITATE-AFTERMATH-LEDGER-V1.json",
+  "summary": "A character employs deliberate hesitation after a decisive event to shift power dynamics; the key move is post-event accounting of harms and obligations; this record is situated in a diplomat delays response to treaty breach while allies tally costs and realign commitments.",
+  "support_strength": "high"
+}

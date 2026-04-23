@@ -28,7 +28,7 @@
     "Start with explicit designation of watcher authority before any transfer occurs.",
     "Control sits with those who can certify legitimacy of transfer, including scribes and ritual officers."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-SURVEILLANCE-HANDOFF-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-SURVEILLANCE-HANDOFF-V1.json",
   "summary": "Ceremonial surveillance handoff is custodial transfer under protocol: oversight shifts through formal authority channels where chain-of-custody legitimacy matters as much as evidence itself.",
   "support_strength": "medium"
 }

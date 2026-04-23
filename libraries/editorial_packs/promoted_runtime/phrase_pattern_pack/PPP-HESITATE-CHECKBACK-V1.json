@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "strategic_hesitation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Strategic Hesitation \u2014 negotiator pauses before signing to confirm interpretation of key clause",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-CHECKBACK-V1 expanding pattern family with verification mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-CHECKBACK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character hesitates tactically to secure verification mechanisms that constrain future reinterpretation",
+    "the hesitation must secure specific verification that prevents future reinterpretation while appearing as natural deliberation",
+    "The checkback can involve written confirmation, witness verification, or explicit restatement of terms."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/PPP-HESITATE-CHECKBACK-V1.json",
+  "summary": "A character pauses before commitment to force the other party to verify or confirm previous understandings; the hesitation creates space for checkback mechanisms that prevent later reinterpretation of agreements.",
+  "support_strength": "high"
+}

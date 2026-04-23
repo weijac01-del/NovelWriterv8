@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "strategic_hesitation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Strategic Hesitation \u2014 diplomatic pause in private meeting to test counterpart's genuine position",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-PRIVATE-LOCK-V1 expanding pattern family with private-context mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-PRIVATE-LOCK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character hesitates in private context to create mutual vulnerability and test authentic positions",
+    "the hesitation in private context must produce mutual vulnerability or authentic position-testing unavailable in public",
+    "The private lock can involve mutual disclosure, testing authenticity, or creating shared exposure."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/PPP-HESITATE-PRIVATE-LOCK-V1.json",
+  "summary": "A character hesitates in a private context, using the enclosed space and absence of witnesses to create mutual vulnerability or test the other party's genuine position without public performance constraints.",
+  "support_strength": "high"
+}

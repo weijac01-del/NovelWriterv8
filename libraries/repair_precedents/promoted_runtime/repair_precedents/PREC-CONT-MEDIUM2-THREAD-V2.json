@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "continuity_drift",
+  "downstream_uses": [
+    "thread_convergence_map",
+    "anchor_thread_selection",
+    "affect_preservation_check"
+  ],
+  "family": "repair_precedents",
+  "label": "Continuity Drift \u2014 Medium",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Thread coherence variant: Adds coverage for cross-thread continuity drift at medium severity with emphasis on parallel narrative line reconciliation.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-CONT-MEDIUM2-THREAD-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "adjust_continuity",
+    "Verify that all shared events present consistent facts across thread descriptions.",
+    "Check that environmental conditions and character states align at thread touchpoints."
+  ],
+  "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-MEDIUM2-THREAD-V2.json",
+  "summary": "Thread coherence: Enables surgical thread reconciliation without requiring full chronology regeneration.",
+  "support_strength": "high"
+}

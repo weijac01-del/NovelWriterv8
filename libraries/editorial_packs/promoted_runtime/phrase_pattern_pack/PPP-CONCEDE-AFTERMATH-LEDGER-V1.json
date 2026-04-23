@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "concession_under_threat",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Concession Under Threat \u2014 a whistleblower accepts disciplinary transfer while negotiating document retention rights",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-AFTERMATH-LEDGER-V1 expanding pattern family breadth with explicit threat-plus-hidden-leverage mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-AFTERMATH-LEDGER-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "concession under threat dynamic where the key move is post-event accounting of harm and obligations.",
+    "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a whistleblower accepts disciplinary transfer while negotiating document retention rights.",
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/PPP-CONCEDE-AFTERMATH-LEDGER-V1.json",
+  "summary": "A character concedes ground under explicit threat while extracting a concealed concession or planting future leverage; the key move is post-event accounting of harms and obligations; this record is situated in a whistleblower accepts disciplinary transfer while negotiating document retention rights.",
+  "support_strength": "high"
+}

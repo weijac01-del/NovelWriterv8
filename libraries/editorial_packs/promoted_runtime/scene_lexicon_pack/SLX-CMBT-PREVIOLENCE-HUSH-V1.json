@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "combat_zone",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Combat Zone \u2014 previolence hush",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on operational security and information ethics in military contexts.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CMBT-PREVIOLENCE-HUSH-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The controlled environment of classified spaces\u2014badge readers, secure phones, shredders\u2014that materializes information security",
+    "The visual separation between those with access and those without\u2014classified briefings, cleared personnel only",
+    "Open with the knowledge and the decision to contain it, establishing the stakes of the hush.",
+    "Those with clearance hold knowledge and the power to share or constrain it; their decisions shape who can prepare and respond."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-PREVIOLENCE-HUSH-V1.json",
+  "summary": "Combat previolence hush is the military institutional suppression of information about imminent operations, emerging threats, or misconduct that could compromise operational security, unit morale, or command legitimacy before action is taken.",
+  "support_strength": "high"
+}

@@ -28,7 +28,7 @@
     "Open at boundary crossing (station handoff, vehicle swap, tunnel dead zone) where surveillance ownership changes.",
     "Leverage belongs to whoever can shorten or widen blind intervals (dispatch, driver, control room, platform marshals)."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\transport_transit\\SLX-TRNS-SURVEILLANCE-HANDOFF-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-SURVEILLANCE-HANDOFF-V1.json",
   "summary": "Transit surveillance handoff is tracking continuity across moving zones: watch responsibility transfers at route boundaries where blind intervals and jurisdiction changes create exploitable gaps.",
   "support_strength": "medium"
 }

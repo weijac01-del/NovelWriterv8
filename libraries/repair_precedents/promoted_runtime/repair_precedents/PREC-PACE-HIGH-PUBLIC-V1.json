@@ -27,7 +27,7 @@
     "Test the repaired section for reader-visible momentum: the scene should neither sprint past impact nor wallow after it lands.",
     "Check that public-facing reveals and reversals now arrive with proportionate tempo."
   ],
-  "source_record_path": "libraries\\repair_precedents\\pacing_distortion\\PREC-PACE-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-HIGH-PUBLIC-V1.json",
   "summary": "Tempo weight: Treats the defect as public breath-budget repair rather than as invisible rhythm tuning.",
   "support_strength": "high"
 }

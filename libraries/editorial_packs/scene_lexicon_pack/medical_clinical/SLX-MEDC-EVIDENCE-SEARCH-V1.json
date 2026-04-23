@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-TRAP-V1",
+      "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Medical questioning often functions as traps where patients reveal information they intended to conceal; this pattern guides authentic clinical inquiry dialogue."
     },
     {
       "family": "diction_pack",
-      "record_id": "DP-MEDICAL-COMMAND-BRIEF-V1",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
       "relation": "terminology_support",
       "rationale": "Medical evidence search requires authentic terminology to distinguish genuine clinical investigation from generic mystery tropes."
     },

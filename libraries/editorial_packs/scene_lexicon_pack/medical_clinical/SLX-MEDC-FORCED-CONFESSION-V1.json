@@ -47,19 +47,19 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-DERAIL-V1",
+      "record_id": "PPP-CONFESS-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Medical forced confession often follows patterns of confession derailment where the patient resists disclosure; this pattern guides authentic resistance dynamics."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
       "relation": "failure_repair",
       "rationale": "When coercive medical inquiry is portrayed without relational consequences, this precedent guides repair toward authentic therapeutic alliance impact."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-CLIPPED-PROCEDURAL-V1",
+      "record_id": "VP-CLP-DETECTIVE-V1",
       "relation": "voice_support",
       "rationale": "Clinicians conducting coercive inquiry often adopt clipped procedural voices that emphasize authority and limit emotional engagement."
     }

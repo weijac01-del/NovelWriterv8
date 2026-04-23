@@ -28,7 +28,7 @@
     "First move: stake status on control of a departure artifact (ticket, boarding code, platform access).",
     "Leverage model: control of timing windows and movement permissions across thresholds."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\transport_transit\\SLX-TRNS-STATUS-NEGOTIATION-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-STATUS-NEGOTIATION-V1.json",
   "summary": "Transit status negotiation is schedule leverage bargaining where rank is won by controlling transfer timing, tickets, and witness flow.",
   "support_strength": "medium"
 }

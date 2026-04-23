@@ -59,7 +59,7 @@
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-COMMANDING-V1",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
       "relation": "voice_support",
       "rationale": "Combat status is often asserted and contested through commanding voice archetypes that carry authority and resist challenge."
     }

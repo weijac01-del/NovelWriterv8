@@ -47,7 +47,7 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Combat information containment often involves disclosure resistance patterns where institutional actors prevent information flow; this pattern guides authentic dynamics."
     },

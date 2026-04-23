@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that enhanced stakes communication generates appropriate reader response under dramatic conditions.",
-      "record_id": "SLX-TRNS-STAKES-RENDER-V1",
+      "record_id": "SLX-LIML-URGENT-INSTRUCTION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
       "rationale": "Supports stakes communication through templates for consequence foreshadowing and risk realization.",
-      "record_id": "PPP-STAKES-CONCRETIZATION-V1",
+      "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
       "relation": "repair_alignment_reference"
     }
   ],

@@ -28,7 +28,7 @@
     "Open with competing casualty/asset priorities requiring formal triage declaration.",
     "Leverage lies with those empowered to define triage criteria in public view."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
   "summary": "Ceremonial aftershock triage is priority assignment after a public disruption where aid order must respect legitimacy hierarchy and collective optics.",
   "support_strength": "medium"
 }

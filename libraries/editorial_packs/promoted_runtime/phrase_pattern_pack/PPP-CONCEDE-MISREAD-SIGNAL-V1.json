@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "concession_under_threat",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Concession Under Threat \u2014 a negotiator concedes territorial claims misunderstanding opponent's economic priorities",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-MISREAD-SIGNAL-V1 expanding pattern family with misaligned-interpretation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-MISREAD-SIGNAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character concedes under threat while misreading the threatener's actual priorities, producing concession terms based on false assumptions",
+    "the yielding party must concede while operating under false assumptions about the threatening party's actual priorities and vulnerabilities",
+    "The misread can involve overestimating or underestimating what the threatening party actually demands."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/PPP-CONCEDE-MISREAD-SIGNAL-V1.json",
+  "summary": "A character concedes under threat but misreads the threatening party's actual priorities, extracting or offering terms that miss the real vulnerability; the concession proceeds on false assumptions about what would actually satisfy the threatener.",
+  "support_strength": "high"
+}

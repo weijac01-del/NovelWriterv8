@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "journalistic",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Journalistic \u2014 investigative source cultivation and verification",
+  "provenance": {
+    "method": "content_expansion_diction_journalistic_investigation",
+    "notes": "New domain addition filling journalistic investigation gap with real source-cultivation and verification methodology distinct from legal or conspiracy registers.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-JOURNALISTIC-SOURCE-CULTIVATION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "on background",
+    "on record",
+    "investigative scenes rely on dramatic confrontation while never showing the patient source cultivation and verification steps",
+    "balanced"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/journalistic/DP-JOURNALISTIC-SOURCE-CULTIVATION-V1.json",
+  "summary": "Keep journalistic process legible through source relationship, verification steps, and editorial gatekeeping rather than heroic reporter myth.",
+  "support_strength": "high"
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "maritime",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Maritime \u2014 bridge watch and navigation safety",
+  "provenance": {
+    "method": "content_expansion_diction_maritime_bridge",
+    "notes": "New domain addition filling maritime bridge-watch gap with real position-fixing and collision-avoidance language distinct from romantic sailing or sea adventure.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-MARITIME-BRIDGE-WATCH-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "bearing",
+    "range",
+    "maritime scenes rely on romantic sea description while never showing position fixing and CPA calculation",
+    "lean"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/maritime/DP-MARITIME-BRIDGE-WATCH-V1.json",
+  "summary": "Keep bridge-watch language specific to position, CPA, and navigation-rule compliance without collapsing into generic nautical romance.",
+  "support_strength": "high"
+}

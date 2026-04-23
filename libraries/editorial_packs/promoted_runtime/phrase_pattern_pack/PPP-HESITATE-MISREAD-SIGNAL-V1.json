@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "strategic_hesitation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Strategic Hesitation \u2014 negotiator delays responding to opponent's bluff, mistaking it for strength",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-MISREAD-SIGNAL-V1 expanding pattern family with misinterpretation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-MISREAD-SIGNAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character hesitates based on misinterpretation of signals, producing unintended consequences from false premises",
+    "the hesitation is based on misinterpretation of the other party's signals that produces unintended strategic consequences",
+    "The misread can involve overestimating or underestimating the other party's position."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/PPP-HESITATE-MISREAD-SIGNAL-V1.json",
+  "summary": "A character hesitates based on misinterpretation of the other party's signals, either overestimating their strength or missing their vulnerability; the hesitation produces unintended consequences from false premises.",
+  "support_strength": "high"
+}

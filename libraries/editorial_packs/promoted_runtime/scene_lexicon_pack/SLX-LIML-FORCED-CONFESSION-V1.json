@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 forced confession",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on coercive admission in extra-territorial inspection contexts.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-FORCED-CONFESSION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The stripped institutional environment of secondary inspection\u2014bare walls, minimal furniture, one-way glass\u2014that materializes power and isolation",
+    "The temporal disorientation of liminal detention\u2014no clocks, no windows, uncertain duration\u2014that undermines resistance",
+    "Open with the inspection and the demand for admission, establishing the power asymmetry and the stakes of confession.",
+    "Inspection authorities hold the power to permit or deny transition and the control of the liminal space; their inquiry may be legitimate security screening or improper coercion."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-FORCED-CONFESSION-V1.json",
+  "summary": "Liminal forced confession is the extraction of admission\u2014of intent, of identity, of past action\u2014in transitional spaces where persons are suspended between jurisdictions, where the normal protections of home legal systems do not apply, and where the power imbalance of transit creates conditions for coercive inquiry.",
+  "support_strength": "high"
+}

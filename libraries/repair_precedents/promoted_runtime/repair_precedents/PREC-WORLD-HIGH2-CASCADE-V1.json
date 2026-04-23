@@ -27,7 +27,7 @@
     "Walk the rule-breach cascade map and confirm every dependent beat now inherits the restored limit and cost logic.",
     "Check for silent leftovers such as invalid strategy choices, impossible recoveries, or missing sanctions."
   ],
-  "source_record_path": "libraries\\repair_precedents\\world_rule_breach\\PREC-WORLD-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-HIGH2-CASCADE-V1.json",
   "summary": "Cost law: Frames the defect as waiver propagation through dependent costs, sanctions, and capability claims rather than as generic branch cleanup.",
   "support_strength": "high"
 }

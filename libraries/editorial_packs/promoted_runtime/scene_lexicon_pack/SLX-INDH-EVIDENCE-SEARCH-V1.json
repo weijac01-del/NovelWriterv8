@@ -28,7 +28,7 @@
     "First move: freeze relevant machine state and contamination boundaries before collecting trace.",
     "Leverage model: control over sensors, access zones, and forensic protocol compliance."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\industrial_hazardous\\SLX-INDH-EVIDENCE-SEARCH-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-EVIDENCE-SEARCH-V1.json",
   "summary": "Industrial-hazardous evidence search is incident reconstruction under active risk, where clues are entangled with contamination and machine state.",
   "support_strength": "medium"
 }

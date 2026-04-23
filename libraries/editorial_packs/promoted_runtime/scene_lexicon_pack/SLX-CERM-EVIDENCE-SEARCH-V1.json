@@ -28,7 +28,7 @@
     "First move: secure admissibility channel (recognized speaker, sanctioned object handling, sequence right) before presenting clue.",
     "Leverage model: control of admissibility gates and narrative framing before witnesses."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-EVIDENCE-SEARCH-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-EVIDENCE-SEARCH-V1.json",
   "summary": "Ceremonial evidence search is admissibility choreography: evidence matters only when introduced through sanctioned order and witness protocol.",
   "support_strength": "medium"
 }

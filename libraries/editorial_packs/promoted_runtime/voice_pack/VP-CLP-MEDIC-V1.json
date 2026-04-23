@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "clipped_procedural",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Clipped procedural \u2014 field medic",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for clipped_procedural family. Added to expand downstream usability for medical and disaster scenarios requiring triage discipline distinct from investigative or dispatch contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-CLP-MEDIC-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "priority-number tagging",
+    "vitals-only followups",
+    "survival-probability scoring",
+    "Medic clipped voice: survival-sequence dominance."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/clipped_procedural/VP-CLP-MEDIC-V1.json",
+  "summary": "Stress compresses to color codes, vital thresholds, and transport windows.",
+  "support_strength": "high"
+}

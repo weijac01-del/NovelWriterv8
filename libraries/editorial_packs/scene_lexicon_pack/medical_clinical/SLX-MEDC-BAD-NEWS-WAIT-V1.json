@@ -47,19 +47,19 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Bad news delivery often meets resistance from recipients who do not want to hear; this pattern captures the dialogue dynamics of disclosure and denial."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-EXHAUSTED-CARETAKER-V1",
+      "record_id": "VP-EXH-MEDIC-V1",
       "relation": "voice_support",
       "rationale": "Clinicians who regularly deliver bad news carry cumulative burden; the exhausted caretaker archetype provides voice guidance for this emotional labor."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
       "relation": "failure_repair",
       "rationale": "When bad news delivery reads as purely clinical without relational consequences, this precedent guides repair toward authentic emotional and relational impact."
     }

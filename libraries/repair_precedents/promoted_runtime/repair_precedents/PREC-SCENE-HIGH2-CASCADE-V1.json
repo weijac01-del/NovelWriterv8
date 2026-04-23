@@ -27,7 +27,7 @@
     "Walk the pressure cascade map and confirm every downstream beat now inherits the restored squeeze.",
     "Check for lingering hollow urgency where language claims danger but mechanics still fail to enforce it."
   ],
-  "source_record_path": "libraries\\repair_precedents\\scene_pressure_failure\\PREC-SCENE-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH2-CASCADE-V1.json",
   "summary": "Pressure engine: Frames the defect as soft-cost propagation through dependent choices, not as generic cascade rhetoric.",
   "support_strength": "high"
 }

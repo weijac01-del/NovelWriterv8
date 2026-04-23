@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Liminal bad-news transmission often meets resistance from recipients who cannot fully process in the constrained environment; this pattern guides authentic dynamics."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-CLIPPED-PROCEDURAL-V1",
+      "record_id": "VP-CLP-DETECTIVE-V1",
       "relation": "voice_support",
       "rationale": "Liminal disclosure authorities often adopt clipped procedural voices that manage emotional labor in high-volume environments."
     }

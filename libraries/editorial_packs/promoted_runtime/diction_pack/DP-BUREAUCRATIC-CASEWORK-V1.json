@@ -30,7 +30,7 @@
     "caseworkers argue like litigators or theorists instead of speaking in file movement and notice language",
     "balanced"
   ],
-  "source_record_path": "libraries\\editorial_packs\\diction_pack\\bureaucratic\\DP-BUREAUCRATIC-CASEWORK-V1.json",
+  "source_record_path": "libraries/editorial_packs/diction_pack/bureaucratic/DP-BUREAUCRATIC-CASEWORK-V1.json",
   "summary": "Capture administrative casework language that governs eligibility, notice, and delay without drifting into legal doctrine or academic abstraction.",
   "support_strength": "high"
 }

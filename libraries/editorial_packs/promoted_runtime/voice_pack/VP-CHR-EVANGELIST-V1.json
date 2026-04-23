@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "charismatic_performer",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Charismatic performer \u2014 movement evangelist",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for charismatic_performer family. Added to expand downstream usability for religious and community-organizing scenes requiring lived-transformation narrative distinct from political or entertainment contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-CHR-EVANGELIST-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "before/after contrasts",
+    "collective possibility prompts",
+    "conversion-rate scanning",
+    "Evangelist charisma voice: personal transformation as collective mandate."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/charismatic_performer/VP-CHR-EVANGELIST-V1.json",
+  "summary": "Stress intensifies testimony solicitations and converts doubt into shared confession.",
+  "support_strength": "high"
+}

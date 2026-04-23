@@ -28,7 +28,7 @@
     "burnout self-monitoring",
     "Household exhausted voice: care through routine under depletion."
   ],
-  "source_record_path": "libraries\\editorial_packs\\voice_pack\\exhausted_caretaker\\VP-EXH-HOUSEHOLD-V1.json",
+  "source_record_path": "libraries/editorial_packs/voice_pack/exhausted_caretaker/VP-EXH-HOUSEHOLD-V1.json",
   "summary": "Stress shortens patience into task lists, clipped reminders, and guilt flashes.",
   "support_strength": "high"
 }

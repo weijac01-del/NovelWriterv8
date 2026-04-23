@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-DERAIL-V1",
+      "record_id": "PPP-CONFESS-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
       "rationale": "Liminal forced confession often involves confession derailment patterns where persons resist or strategically respond to demands; this pattern guides authentic dynamics."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
       "relation": "failure_repair",
       "rationale": "When coercive liminal confession is portrayed without consequences for trust, legal status, or authority legitimacy, this precedent guides repair."
     }

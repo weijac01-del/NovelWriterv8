@@ -30,7 +30,7 @@
     "everyone speaks like a modern executive with titles pasted on top",
     "layered"
   ],
-  "source_record_path": "libraries\\editorial_packs\\diction_pack\\aristocratic\\DP-ARISTOCRATIC-COURTLY-V1.json",
+  "source_record_path": "libraries/editorial_packs/diction_pack/aristocratic/DP-ARISTOCRATIC-COURTLY-V1.json",
   "summary": "Preserve courtly status choreography so politeness, ornament, and precedence signal coercion rather than generic formality.",
   "support_strength": "high"
 }

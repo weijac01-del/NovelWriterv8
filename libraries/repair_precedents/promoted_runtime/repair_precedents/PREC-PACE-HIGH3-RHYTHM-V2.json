@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "pacing_distortion",
+  "downstream_uses": [
+    "rhythm_pattern_audit",
+    "rhythm_rebuild",
+    "engagement_validation"
+  ],
+  "family": "repair_precedents",
+  "label": "Pacing Distortion \u2014 High",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Rhythmic integrity variant: Adds coverage for micro-temporal pacing distortion at high severity, addressing beat-level rhythmic organization and temporal texture.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-PACE-HIGH3-RHYTHM-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "retime_beats",
+    "Verify that repaired sequences exhibit responsive rhythmic variation.",
+    "Check that action and reflection beats are distributed to serve dramatic purposes."
+  ],
+  "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-HIGH3-RHYTHM-V2.json",
+  "summary": "Rhythmic integrity: Enables targeted repair of beat-level rhythmic organization while preserving sequence logic.",
+  "support_strength": "high"
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "therapeutic",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Therapeutic \u2014 clinical assessment and intervention",
+  "provenance": {
+    "method": "content_expansion_diction_therapeutic_clinical",
+    "notes": "New domain addition filling therapeutic clinical gap with real symptom-assessment and pattern-exploration language distinct from self-help advice or diagnostic spectacle.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-THERAPEUTIC-CLINICAL-SESSION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "presenting",
+    "pattern",
+    "therapeutic scenes rely on generic self-help advice while never showing symptom inquiry and pattern exploration",
+    "balanced"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/therapeutic/DP-THERAPEUTIC-CLINICAL-SESSION-V1.json",
+  "summary": "Keep therapeutic language specific to symptom inquiry, pattern recognition, and boundary containment without collapsing into generic self-help or psychiatric jargon.",
+  "support_strength": "high"
+}

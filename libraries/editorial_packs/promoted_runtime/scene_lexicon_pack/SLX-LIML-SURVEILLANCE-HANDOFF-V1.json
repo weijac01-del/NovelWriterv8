@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 surveillance handoff",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on the vulnerability of surveillance transfer across jurisdictional boundaries.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-SURVEILLANCE-HANDOFF-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The institutional environment of transfer spaces\u2014border checkpoints, custody suites, transport vehicles\u2014that materialize jurisdictional boundaries",
+    "The documentation being exchanged\u2014files, electronic records, verbal briefings\u2014that carry the weight of transferred responsibility",
+    "Open with the preparation for handoff, establishing the surveillance history and the constraints on its transmission.",
+    "Outgoing authorities possess surveillance history and established procedures but are losing jurisdiction; they may transmit comprehensively, selectively, or incompletely."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-SURVEILLANCE-HANDOFF-V1.json",
+  "summary": "Liminal surveillance handoff is the transfer of monitoring responsibility for persons in transit across jurisdictions, shifts, or institutional boundaries, where the exchange of watch information becomes vulnerable to gaps, and where the liminal status of the watched person complicates accountability.",
+  "support_strength": "high"
+}

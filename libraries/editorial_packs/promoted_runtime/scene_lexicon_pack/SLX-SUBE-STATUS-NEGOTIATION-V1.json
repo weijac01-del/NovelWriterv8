@@ -28,7 +28,7 @@
     "First move: exchange route rights (map fragment, light battery, rope lead) as the status token.",
     "Leverage model: control of orientation tools and exit knowledge."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\subterranean_enclosed\\SLX-SUBE-STATUS-NEGOTIATION-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-STATUS-NEGOTIATION-V1.json",
   "summary": "Subterranean status negotiation is an access-and-orientation bargain where rank is traded for route authority and light custody.",
   "support_strength": "medium"
 }
