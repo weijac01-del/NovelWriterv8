@@ -312,6 +312,5 @@ describe('run detail page truth', () => {
     expect(screen.getByText('Chapter 1 Draft')).toBeInTheDocument();
     expect(screen.getByText('Export Checkpoint Record')).toBeInTheDocument();
     expect(screen.queryByText(/Status unavailable/i)).not.toBeInTheDocument();
-    expect(screen.getByText('Chapter 1 Draft')).toBeInTheDocument();
   });
 });

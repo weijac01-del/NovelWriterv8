@@ -249,24 +249,10 @@ export function ProjectSetupPage() {
                       {option.badge && <span className="mode-card-badge">{option.badge}</span>}
                     </div>
                     <div className="mode-card-desc">{option.description}</div>
+                    <div className="mode-card-detail">{option.detail}</div>
                   </button>
                 );
               })}
-              {MODE_OPTIONS.map((option) => (
-                <button
-                  key={option.key}
-                  type="button"
-                  className={`mode-card ${workflowMode === option.key ? 'mode-card--selected' : ''}`}
-                  onClick={() => setWorkflowMode(option.key)}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <div className="mode-card-title">{option.title}</div>
-                    {option.badge && <span className="mode-card-badge">{option.badge}</span>}
-                  </div>
-                  <div className="mode-card-desc">{option.description}</div>
-                  <div className="mode-card-detail">{option.detail}</div>
-                </button>
-              ))}
             </div>
           </div>
 

@@ -45,8 +45,8 @@ describe('ProjectSetupPage seed fields', () => {
     // Short premise textarea
     expect(screen.getByPlaceholderText(/One sentence about your novel's core conflict/)).toBeInTheDocument();
     // Mode cards
-    expect(screen.getAllByText('Hybrid').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Quick Draft').length).toBeGreaterThan(0);
+    expect(screen.getByText('Hybrid')).toBeInTheDocument();
+    expect(screen.getByText('Quick Draft')).toBeInTheDocument();
   });
 
   it('disables submit until title is entered', async () => {
@@ -64,8 +64,8 @@ describe('ProjectSetupPage seed fields', () => {
   it('shows practical mode descriptions for Hybrid and Quick Draft', async () => {
     renderWithProviders(<ProjectSetupPage />);
 
-    expect(screen.getAllByText(/Work through each stage with structured guidance/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/After Blueprint setup, go straight to chapter drafting/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Work through each stage with structured guidance/i)).toBeInTheDocument();
+    expect(screen.getByText(/After Blueprint setup, go straight to chapter drafting/i)).toBeInTheDocument();
     // Detail lines
     expect(screen.getByText(/Best when you want full structure/i)).toBeInTheDocument();
     expect(screen.getByText(/Best when you already know your story/i)).toBeInTheDocument();

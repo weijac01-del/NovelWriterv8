@@ -109,7 +109,7 @@ export function buildPlanningDocumentItems(
   const rows = planning?.rows ?? [];
   const sequenceNotes = typeof planning?.sequence_notes === 'string' ? planning.sequence_notes : '';
   const planningNotes = typeof planning?.planning_notes === 'string' ? planning.planning_notes : '';
-  if (!planning && !rows.length && !packets.length) {
+  if (planning == null && !rows.length && !packets.length) {
     return [];
   }
 

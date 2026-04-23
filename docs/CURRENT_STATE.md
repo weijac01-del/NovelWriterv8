@@ -12,7 +12,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 ## Last verified
 
 - Branch: work
-- Verified on: 2026-04-22
+- Verified on: 2026-04-23
 - Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/models.py`, `src/novelwriter/web/app.py`, `tests/test_web_app.py`, and active docs.
 - Includes: batch refresh (multi-chapter Flow Through) milestone implementation
 
