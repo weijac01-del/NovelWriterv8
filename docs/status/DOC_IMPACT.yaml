@@ -1,8 +1,17 @@
-result: no_doc_impact
+result: active_issues_updated
 current_state_updated: false
-active_issues_updated: false
+active_issues_updated: true
 current_state_sections: []
-active_issues_changes: []
-justification: "Changes are limited to frontend V2 import modal: added commit-error state to preserve review context on commit failure, normalizeErrorMessage helper, explicit target-context rendering, and 19 focused V2ImportModal tests; no implementation-truth or open-issue authority statements changed."
-related_code_paths: ["frontend/src/features/imports/v2/V2ImportModal.tsx", "frontend/src/test/v2-import-modal.test.tsx"]
-verification_summary: ["npm test --prefix frontend -- v2-import-modal.test.tsx (19/19 passed)", "npm test --prefix frontend (682 passed / 57 pre-existing failures in 10 unrelated files)", "cd frontend && node_modules/.bin/tsc -b --noEmit (succeeded)", "cd frontend && node_modules/.bin/vite build (succeeded)", "python scripts/check_doc_impact.py (passed after DOC_IMPACT.yaml staged)"]
+active_issues_changes:
+  - "Refined backend repo-health blocker with 2026-04-23 verification evidence: truth-guardrail seam passes, full backend suite still blocked by phrase-pattern and repair-precedent validator failures."
+  - "Refined frontend repo-health blocker with 2026-04-23 verification evidence: type-check/build pass, vitest baseline still failing across 55 contract tests in known clusters."
+justification: "Live verification on 2026-04-23 showed blocker status changed in detail but not closure status; ACTIVE_ISSUES was updated to reflect exact failing gate evidence instead of prior generic wording."
+related_code_paths:
+  - "docs/ACTIVE_ISSUES.md"
+verification_summary:
+  - "python -m pip install -r requirements-dev.txt (passed)"
+  - "pytest -q tests/test_truth_guardrails_backend.py (27 passed)"
+  - "scripts/test/python.sh (failed: 2 tests in phrase-pattern/repair-precedent validator lanes)"
+  - "npm test --prefix frontend (failed: 55 tests across contract clusters)"
+  - "cd frontend && npx tsc -b --noEmit (passed)"
+  - "cd frontend && npx vite build (passed)"
