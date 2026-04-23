@@ -1264,7 +1264,7 @@ class DraftingEngine:
         )
         mode = (
             AIMode.real
-            if os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN")
+            if os.getenv("GITHUB_MODELS_TOKEN")
             else AIMode.mock
         )
         self.last_provider_mode = mode.value
