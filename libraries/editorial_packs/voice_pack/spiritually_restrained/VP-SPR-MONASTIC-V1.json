@@ -1,0 +1,118 @@
+{
+  "archetype_label": "Spiritually restrained — cloistered adherent",
+  "cadence_profile": {
+    "interruption_style": "vow-bound redirects interruptions under pressure",
+    "pause_style": "contemplative interval pauses when recalibrating",
+    "sentence_shape": "liturgical rhythm fragments with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Spiritually restrained — cloistered adherent is a reusable voice-control record for managing worldly intrusion while maintaining contemplative discipline with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "liturgical rhythm fragments",
+    "contemplative interval",
+    "vow-bound redirects"
+  ],
+  "directness_profile": "Monastic restrained voice: sacred silence as protective vessel.",
+  "downstream_uses": [
+    {
+      "guidance": "Anchor controlled generation in liturgical rhythm fragments and contemplative interval, then let vow-bound redirects surface as the scene tightens. That mix keeps VP-SPR-MONASTIC-V1 specific to managing worldly intrusion while maintaining contemplative discipline instead of collapsing into the paired record's confessional or vowed-secular reflex.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "The review pass should fail lines that skip vow-bound redirects, ignore the status behavior 'Maintains status through observance fidelity and withdrawal dignity', or swap this record's pressure behavior for the sibling's confessional or vowed-secular-driven version.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Fix drift by replanting contemplative interval and vow-bound redirects, then check whether the speaker still behaves according to 'Maintains status through observance fidelity and withdrawal dignity'. If not, keep revising before touching plot exposition.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "eager worldly engagement breaking cloister",
+    "spiritual pride in restraint visible"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "historical",
+    "religious",
+    "literary"
+  ],
+  "hedging_profile": "mid",
+  "humor_profile": "Humor here comes out as dry monastic observation that acknowledges human folly without attachment. It works only when the speaker can keep control of managing worldly intrusion while maintaining contemplative discipline; once pressure rises into 'Stress compresses to rule-citation and withdrawal to cell/sanctuary', the humor tightens or vanishes.",
+  "idiolect": {
+    "directness": "mid",
+    "formality": "high",
+    "hedging_rate": "mid",
+    "metaphor_tendency": "mid",
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "world-temptation resistance",
+    "observance-fidelity testing",
+    "spiritual-pride vigilance"
+  ],
+  "interruption_behavior": "vow-bound redirects interruptions under pressure",
+  "intimacy_behavior": "Offers closeness through shared silence and parallel contemplation, not disclosure.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never",
+      "mine"
+    ],
+    "preferred_terms": [
+      "observance",
+      "interval",
+      "withdraw",
+      "vow",
+      "silence"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "DP-RELIGIOUS-DEVOTIONAL-V1 is the right register anchor because scenes in managing worldly intrusion while maintaining contemplative discipline call for a lexicon that can carry terms like observance, interval, and vow without sounding imported from another family.",
+      "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "PREC-VOICE-LOW-LOCAL-V1 is the repair route because when this voice breaks, the failure shows up as stress compresses to rule-citation and withdrawal to cell/sanctuary; that precedent already models how to diagnose the resulting drift in managing worldly intrusion while maintaining contemplative discipline scenes.",
+      "record_id": "PREC-VOICE-LOW-LOCAL-V1",
+      "relation": "repair_route"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "DP-ARISTOCRATIC-COURTLY-V1 provides supporting terminology for dignity and withdrawal protocol language that helps this monastic voice maintain composed distance.",
+      "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
+      "relation": "supports_register"
+    }
+  ],
+  "metaphor_tendency": "mid",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for spiritually_restrained family. Added to expand downstream usability for monastic and cloistered scenarios requiring contemplative discipline distinct from confessor or secular-vowed contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-SPR-MONASTIC-V1",
+  "repair_implication": {
+    "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under managing worldly intrusion while maintaining contemplative discipline; it is most useful once generic family language has started erasing liturgical rhythm fragments and contemplative interval.",
+    "failure_if_ignored": "If this record is ignored, scenes set in managing worldly intrusion while maintaining contemplative discipline stop feeling governed by the right speaker logic; liturgical rhythm fragments and contemplative interval fall away, the pressure move 'Stress compresses to rule-citation and withdrawal to cell/sanctuary' thins out, and the line can be mistaken for the sibling variant built on confessional or vowed-secular.",
+    "repair_guidance": "Rebuild the passage around how this speaker handles pressure: vow-bound redirects should narrow the line, 'Maintains status through observance fidelity and withdrawal dignity' should shape authority, and 'Offers closeness through shared silence and parallel contemplation, not disclosure' should keep closeness from turning generic."
+  },
+  "role_context": "managing worldly intrusion while maintaining contemplative discipline",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence in this record works as a way to maintain contemplative boundaries while remaining present. The pause should prepare liturgical rhythm fragments or contemplative interval, and under stress it needs to turn toward 'Stress compresses to rule-citation and withdrawal to cell/sanctuary' rather than the sibling's confessional or vowed-secular pattern.",
+  "status_behavior": "Maintains status through observance fidelity and withdrawal dignity.",
+  "stress_shift": "Stress compresses to rule-citation and withdrawal to cell/sanctuary.",
+  "support_strength": "high"
+}

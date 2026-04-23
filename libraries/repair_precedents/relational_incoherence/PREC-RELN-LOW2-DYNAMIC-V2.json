@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Dynamic relationship repair can force premature resolution before narrative payoff is earned.",
+    "Relational adjustment may flatten complex emotional gradients into simple binary states."
+  ],
+  "defect_category": "relational_incoherence",
+  "definition": "Relational dynamics: This LOW2-DYNAMIC variant addresses subtle relational incoherence in the evolution of character relationships—when relationship state changes feel unearned, abrupt, or mechanically plotted rather than organically developed through demonstrated interaction.",
+  "detection_signals": [
+    "Relational dynamics: Character relationships shift between states without sufficient demonstrated interaction to support the transition.",
+    "Trust, intimacy, or antagonism levels change more rapidly than established relational velocity would support.",
+    "Relationship milestones feel plotted rather than grown—achieved through authorial assertion rather than reader-witnessed development."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Relational dynamics: Map relationship state transitions against demonstrated interaction history to identify unearned shifts.",
+      "use_case": "dynamic_audit"
+    },
+    {
+      "guidance": "Repair by inserting or strengthening interaction beats that credibly support required state transitions.",
+      "use_case": "transition_support"
+    },
+    {
+      "guidance": "Validate that repaired relationships exhibit organic development velocity appropriate to character psychology.",
+      "use_case": "organic_validation"
+    }
+  ],
+  "escalation_rule": "Relational dynamics: Escalate to MEDIUM-HOLDING when relationship repair requires adjusting multiple interacting relationship networks or when core plot logic depends on unearned relational states.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Romance and relationship-focused genres require careful attention to relational development pacing.",
+    "Ensemble narratives with multiple relationship threads are especially vulnerable to dynamic incoherence."
+  ],
+  "human_review_trigger": null,
+  "likely_cause": "plot requirements driving relationship state changes faster than organic development would support",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that repaired relational dynamics play out authentically under dramatic pressure.",
+      "record_id": "SLX-DOMP-BOND-TRANSITION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Supports encoding relational state changes through interaction patterns and behavioral micro-signals.",
+      "record_id": "PPP-RELATIONAL-MICROSIGNAL-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Relational dynamics variant: Adds coverage for subtle relationship evolution incoherence at low severity, addressing organic relationship development and transition support.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-RELN-LOW2-DYNAMIC-V2",
+  "repair_implication": {
+    "downstream_use": "Relational dynamics: Enables targeted repair of unearned relationship transitions through interaction enhancement rather than state assertion.",
+    "failure_if_ignored": "Relationships will feel mechanical and plotted rather than organic, undermining reader investment in character bonds.",
+    "repair_guidance": "Relational dynamics: Demonstrate relationship change through interaction rather than asserting it through narration or summary."
+  },
+  "repair_steps": [
+    "Map current relationship states and their narrative functions.",
+    "Trace demonstrated interaction history supporting each state transition.",
+    "Identify transitions that lack sufficient developmental support.",
+    "Insert or strengthen interaction beats that credibly earn required transitions.",
+    "Validate that repaired relational dynamics exhibit organic development velocity."
+  ],
+  "repair_strategy": "patch_text",
+  "scene_specific_notes": [
+    "Relationship transitions should be demonstrated in scenes rather than summarized between them.",
+    "Emotional gradients should be gradual enough to feel psychologically credible."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "relationship development authenticity affecting reader investment in character bonds with category emphasis on organic transition support, relational velocity, and demonstrated vs asserted development.",
+  "severity": "low",
+  "support_strength": "medium",
+  "validation_checks": [
+    "Verify that each relationship state transition is supported by demonstrated interaction.",
+    "Check that relational development velocity matches established character psychology.",
+    "Confirm that repaired relationships feel organic rather than mechanically plotted."
+  ],
+  "voice_specific_notes": [
+    "Different narrative voices may employ different relational development rhythms; repair should respect voice-established patterns."
+  ],
+  "when_regeneration_is_required": "Relational dynamics: Regeneration is rarely required for this variant; surgical fixes are usually sufficient.",
+  "when_surgical_fix_is_enough": "Relational dynamics: Surgical fix is sufficient when individual relationship transitions can be supported through added or strengthened interaction beats without major structural changes."
+}

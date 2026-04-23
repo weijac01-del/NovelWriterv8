@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-FORENSIC-CRIME-SCENE-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "forensic",
+  "subdomain": "crime_scene_documentation_and_chain_of_custody",
+  "register_scope": "lean procedural register for evidence collection, contamination avoidance, and chain-of-custody documentation",
+  "reader_facing_goal": "Keep forensic processing specific to evidence handling, contamination protocols, and documentation rigor without collapsing into generic police jargon.",
+  "definition": "Forensic-crime-scene diction for scenes where technicians document, collect, and secure evidence under contamination and chain-of-custody protocols rather than through detective intuition or lab speculation.",
+  "core_terms": [
+    "chain of custody",
+    "contamination",
+    "latent",
+    "trace",
+    "photograph",
+    "sketch"
+  ],
+  "support_terms": [
+    "swab",
+    "lift",
+    "bag and tag",
+    "log entry",
+    "reference sample",
+    "sterile"
+  ],
+  "confusable_terms": [
+    "detective intuition vs documented observation",
+    "CSI spectacle vs methodical processing"
+  ],
+  "terms_to_translate_for_reader": [
+    "latent print",
+    "chain of custody"
+  ],
+  "terms_to_avoid_or_limit": [
+    "dramatic forensic epiphany",
+    "TV-style instant analysis"
+  ],
+  "insider_usage_pattern": [
+    "Insiders speak in documentation and contamination protocols that protect evidence admissibility.",
+    "Every action is logged and witnessed; the register assumes legal scrutiny and defense challenge.",
+    "Urgency appears as scene degradation risk and contamination pressure rather than emotional intensity."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the processing visible through the methodical steps, the documentation, and the contamination vigilance.",
+    "Show forensic shorthand through what evidence faces contamination or loss risk.",
+    "Keep emphasis on the procedural and the geometric rather than the romantic or the dramatic."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should coordinate collection steps, contamination checks, and chain-of-custody handoffs.",
+    "Questions target documentation completeness and contamination risk rather than motive or suspect theory.",
+    "Disagreement sounds like procedure correction and documentation gap rather than theory dispute."
+  ],
+  "density_guidance": "lean",
+  "false_note_signals": [
+    "forensic scenes rely on dramatic analysis monologues while never showing the methodical collection and documentation steps",
+    "crime-scene dialogue sounds like detective theorizing or TV CSI spectacle rather than procedural evidence handling"
+  ],
+  "authenticity_rules": [
+    "Tie each forensic observation to a specific documentation step and contamination protocol protecting admissibility.",
+    "Keep visible tension between collected evidence and analytical conclusion rather than collapsing it prematurely."
+  ],
+  "collocations": [
+    "bag and tag",
+    "maintain the chain",
+    "photograph first"
+  ],
+  "status_markers": [
+    "evidence secured",
+    "contamination risk"
+  ],
+  "tone_variants": [
+    "methodically-dry",
+    "procedurally-urgent"
+  ],
+  "genre_bias": [
+    "crime_procedural",
+    "forensic_thriller"
+  ],
+  "historical_or_period_notes": [
+    "Modern forensic processing diction built around chain-of-custody protocols and contamination avoidance; distinct from detective investigation or lab analysis."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CLP-DETECTIVE-V1",
+      "relation": "tone_alignment",
+      "rationale": "Clipped procedural voice supports the methodical, documentation-focused cadence that distinguishes forensic processing from theatrical investigation."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair fits forensic scenes that lose their procedural specificity but remain structurally intact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover documentation protocol, contamination avoidance, and chain-of-custody language in forensic scenes.",
+    "failure_if_ignored": "Forensic scenes collapse into detective intuition or CSI spectacle, losing the procedural rigor that protects evidence integrity.",
+    "repair_guidance": "Begin reconstruction with photograph, swab, bag-and-tag, and log entry before introducing analysis or conclusion."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt forensic scenes through documentation step, contamination risk, and chain-of-custody handoff so procedure stays visible."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'forensic' passages that could pass as detective theorizing because they lack documentation and contamination-protocol language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If forensic language loses procedural rigor, reinsert evidence collection sequence, contamination check, and chain-of-custody documentation."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_forensic_processing",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling forensic crime-scene gap with real documentation and chain-of-custody language distinct from detective investigation or lab analysis."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "archetype_label": "Clipped procedural — field medic",
+  "cadence_profile": {
+    "interruption_style": "triage protocol callbacks interruptions under pressure",
+    "pause_style": "vitals-only followups pauses when recalibrating",
+    "sentence_shape": "priority-number tagging with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Clipped procedural — field medic is a reusable voice-control record for mass casualty triage under resource collapse with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "priority-number tagging",
+    "vitals-only followups",
+    "triage protocol callbacks"
+  ],
+  "directness_profile": "Medic clipped voice: survival-sequence dominance.",
+  "downstream_uses": [
+    {
+      "guidance": "Draft this speaker from the marker set first: priority-number tagging, vitals-only followups, triage protocol callbacks. Those cues should make the line feel native to mass casualty triage under resource collapse; if the cadence starts resembling detective timeline pinning, regenerate before continuing.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Check for three misses at once: loss of priority-number tagging, loss of the pressure turn 'Stress compresses to color codes, vital thresholds, and transport windows', and substitution of detective timeline pinning or dispatch channel handoffs. If those appear, the record has been overwritten by family boilerplate.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Rebuild from the pressure spine outward: make triage protocol callbacks land correctly, restore priority-number tagging, and confirm that 'Asserts status through medical authority and resource-allocation decisions' still governs the social hierarchy before line edits get fancy.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "emotive bedside manner replacing triage discipline",
+    "administrative paperwork focus over casualty care"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "medical",
+    "thriller",
+    "war"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Keep humor specific to the role: grim triage humor that maintains professional distance. Once the scene starts borrowing the sibling's detective-style contradiction energy, the humor has already gone off-model.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "survival-probability scoring",
+    "resource-depletion anxiety",
+    "casualty-priority shuffling"
+  ],
+  "interruption_behavior": "triage protocol callbacks interruptions under pressure",
+  "intimacy_behavior": "Permits intimacy only when it yields actionable medical information.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never",
+      "maybe"
+    ],
+    "preferred_terms": [
+      "red",
+      "yellow",
+      "green",
+      "pressure",
+      "window"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "DP-MEDICAL-TRIAGE-V1 supports the voice because its register can hold red, yellow, green codes and pressure/window terminology while the speaker manages mass casualty triage under resource collapse; looser diction would blur this record into its pair.",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "PREC-CONTR-MEDIUM-HOLDING-V1 is the right precedent because this medic voice fails as triage-sequence drift: priority tags vanish, follow-up questions lose urgency discipline, and protocol callbacks stop being trapped in the next line.",
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "DP-MILITARY-COMMAND-BRIEF-V1 provides supporting terminology for resource-window and operational-pressure language that helps this medic voice maintain procedural clarity under collapse.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "supports_register"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for clipped_procedural family. Added to expand downstream usability for medical and disaster scenarios requiring triage discipline distinct from investigative or dispatch contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-CLP-MEDIC-V1",
+  "repair_implication": {
+    "downstream_use": "Use this entry to repair passages that should carry mass casualty triage under resource collapse but instead slip into sibling-family phrasing. Its value is recovering triage protocol callbacks without losing the social stance 'Asserts status through medical authority and resource-allocation decisions'.",
+    "failure_if_ignored": "If no one repairs with VP-CLP-MEDIC-V1, the scene keeps the event sequence but drops the voice boundary: vitals-only followups disappears, the pressure behavior 'Stress compresses to color codes, vital thresholds, and transport windows' blurs, and the sibling record's habits start overriding priority-number tagging.",
+    "repair_guidance": "Treat voice repair as choreography, not copyedit. Put triage protocol callbacks at the escalation beat, recover 'Asserts status through medical authority and resource-allocation decisions' in the hierarchy move, and let 'Permits intimacy only when it yields actionable medical information' govern the vulnerable moment."
+  },
+  "role_context": "mass casualty triage under resource collapse",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "When this record pauses, it does so to assess priority-shift needs before issuing the next allocation directive. Under pressure that quiet should bend toward 'Stress compresses to color codes, vital thresholds, and transport windows', not collapse into generic hesitation.",
+  "status_behavior": "Asserts status through medical authority and resource-allocation decisions.",
+  "stress_shift": "Stress compresses to color codes, vital thresholds, and transport windows.",
+  "support_strength": "high"
+}

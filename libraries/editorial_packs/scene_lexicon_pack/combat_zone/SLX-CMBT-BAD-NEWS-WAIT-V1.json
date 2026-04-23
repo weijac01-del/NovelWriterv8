@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-BAD-NEWS-WAIT-V1",
+  "definition": "Combat bad-news wait is the interval between a casualty event and its communication to command, family, or unit, where military protocol, operational security, and human compassion create tensions around when and how to transmit devastating information.",
+  "scene_family": "combat_zone",
+  "subtype": "bad_news_wait",
+  "environment_type": "Command posts, communication centers, field headquarters, and the spaces where casualty information is received, verified, and prepared for transmission; the space is defined by the gap between knowing and telling, and the military framework that shapes that gap.",
+  "narrative_function": "Use when the story requires the collision between operational requirements and human compassion. Irreversible change occurs when the decision to delay or expedite notification transforms relationships between command, family, and unit.",
+ "emotional_pressure_profile": {
+    "baseline": "The scene opens with notification received but not yet transmitted; the pressure comes from the weight of what is known and the competing pressures of protocol, security, and compassion.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the window for immediate notification closes—family learns through unofficial channels, unit deploys without knowing, media reports precede official notice.",
+      "The scene escalates when operational security requires delay of notification that would normally be immediate.",
+      "Escalation comes when multiple casualties create resource constraints on notification procedures, forcing prioritization."
+    ],
+    "release_valves": [
+      "Relief emerges when notification is completed and the burden of withheld knowledge is transferred.",
+      "A release valve appears when a family member or unit leader demonstrates they already suspected, shifting the dynamic from revelation to confirmation."
+    ]
+  },
+  "sensory_channels": [
+    "The hum of communication equipment carrying information that has not yet reached its destination",
+    "The sounds of ongoing operations that continue while personal tragedy awaits transmission",
+    "The visual contrast between the operational environment and the personal weight of casualty notification"
+  ],
+  "action_affordances": [
+    "Open with the receipt of casualty information and the immediate constraints on its transmission.",
+    "First failure is a premature, delayed, or improperly channeled notification that compounds the original tragedy.",
+    "Close with the notification completed or the decision to delay documented, and its immediate consequences."
+  ],
+  "interaction_affordances": [
+    "Notification authorities control information timing and channel; their power is constrained by protocol, resources, and the risk of unofficial disclosure.",
+    "Those awaiting notification occupy a position of uninformed vulnerability; their experience depends on decisions they cannot influence.",
+    "Intermediaries—chaplains, casualty assistance officers—bear the burden of transmission and its emotional labor."
+  ],
+  "continuity_risks": [
+    "Notification timing and method become the basis for family and unit responses to the military institution.",
+    "Those who transmitted or delayed notification carry the responsibility for how the news was received.",
+    "Grief responses are shaped by the notification experience and persist across subsequent scenes."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where military notification is always perfectly executed or always callously delayed, erasing the genuine complexity.",
+    "Use the family swap test: if the bad-news wait works the same in any institutional setting, the military specificity is lost.",
+    "Do not drift toward the notification officer who feels nothing or the family who receives news with simple stoicism."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat casualty notification often involves resistance to disclosure—operational security, notification protocol—that delays information flow."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CLIPPED-PROCEDURAL-V1",
+      "relation": "voice_support",
+      "rationale": "Military notification often employs clipped procedural voices that maintain composure while delivering devastating information."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat casualty notification is portrayed as purely procedural without emotional weight or purely emotional without protocol constraints.",
+    "failure_if_ignored": "Subsequent military-family relationships read unearned because the scene established notification without its natural complexity.",
+    "repair_guidance": "Insert the protocol constraints, the emotional weight, and the consequences of timing and method for those who receive the news."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between operational requirements and human compassion, not just the casualty or the notification."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that notification has appropriate consequences—family responses, unit morale, institutional trust."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether notification was dramatized as a weighted decision or merely reported as procedure."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the protocol and emotional dynamics of casualty notification."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "family_saga",
+    "literary_realism",
+    "historical_fiction"
+  ],
+  "time_of_day_bias": "notifications occur when information arrives, often irregular hours; delay may extend across operational periods",
+  "weather_bias": "weather may affect communication reliability and the practical logistics of notification",
+  "crowding_profile": "controlled spaces with limited access: command posts, communication centers; the isolation of those who know from those who do not",
+  "class_or_institutional_signal": "notification protocols, casualty assistance programs, operational security classifications, next-of-kin verification procedures",
+  "threat_profile": "operational security compromise, family notification errors, unit morale collapse, institutional reputation",
+  "dialogue_effect": "Keep dialogue procedurally precise but carry the subtext of emotional weight; military notification language should sound authentic while revealing the difficulty of the transmission.",
+  "pacing_effect": "Pacing should stretch during the wait and compress around the notification; the rhythm mirrors the burden of withheld knowledge and its release."
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-PUBLIC-MASKING-V1",
+  "definition": "Combat public masking is the projection of military effectiveness, popular support, or operational success to civilian populations, media, and political audiences when internal reality is less favorable, where information warfare and tactical operations intersect.",
+  "scene_family": "combat_zone",
+  "subtype": "public_masking",
+  "environment_type": "Media embeds, press briefings, civilian-military interaction zones, and the public-facing surfaces of military operations; the space is defined by its visibility to audiences beyond the conflict zone.",
+  "narrative_function": "Use when the story requires the collision between operational reality and information strategy. Irreversible change occurs when the mask slips, when competing narratives collide, or when public positioning constrains tactical options.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a gap between operational reality and the narrative being projected to public audiences; the pressure comes from maintaining the divergence under scrutiny.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when an event occurs that contradicts the projected narrative—civilian casualties, operational failure, troop misconduct—that cannot be contained.",
+      "The scene escalates when journalists, local civilians, or digital witnesses capture and transmit information outside official channels.",
+      "Escalation comes when the gap between projection and reality constrains tactical options that would expose the mask."
+    ],
+    "release_valves": [
+      "Relief emerges when operational success validates the optimistic narrative, closing the gap between projection and reality.",
+      "A release valve appears when a competing narrative is discredited or when public attention shifts to other concerns."
+    ]
+  },
+  "sensory_channels": [
+    "The staged backdrop of press briefings—flags, maps, podium—contrasted with the chaotic reality visible at the edges",
+    "The performance of confidence in voices that may not match the intelligence being briefed",
+    "The visual cleanliness of presented operations versus the grime and damage visible in unauthorized imagery"
+  ],
+  "action_affordances": [
+    "Open with the operational reality and the narrative requirement, establishing the gap between them.",
+    "First failure is a narrative projection that constrains tactical flexibility or sets expectations that cannot be met.",
+    "Close with the maintenance, slippage, or strategic abandonment of the public mask."
+  ],
+  "interaction_affordances": [
+    "Military public affairs holds authority over official narrative but is constrained by events, embedded media, and unauthorized disclosure.",
+    "Journalists and witnesses possess capacity to contradict official narrative; their power depends on platform, credibility, and evidence.",
+    "Command authority must balance operational needs against public positioning; they may sacrifice either tactical flexibility or narrative coherence."
+  ],
+  "continuity_risks": [
+    "Narrative commitments create expectations that constrain future operations and communications.",
+    "Exposure of gaps between projection and reality erodes credibility for future communications.",
+    "The performative labor of maintaining mask creates costs for those who execute it and those who know the reality."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where public affairs is always cynical manipulation or always noble strategic communication, erasing the genuine complexity.",
+    "Use the family swap test: if the public masking works the same in any political or corporate context, the combat specificity is lost.",
+    "Do not drift toward the simple revelation that makes everything better without cost."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat public masking often involves false alignment between projected and actual conditions; this pattern guides authentic dynamics of maintained narrative."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-MANIPULATIVE-SOFT-CONTROL-V1",
+      "relation": "voice_support",
+      "rationale": "Military public affairs often employs manipulative soft-control voices that project confidence while managing perception."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat public masking is portrayed without showing the operational reality, the strategic purpose, or the costs of divergence.",
+    "failure_if_ignored": "Subsequent credibility and operational flexibility read unearned because the scene established masking without its natural complexity.",
+    "repair_guidance": "Insert the operational reality, the strategic purpose, the performative labor, and the constraints created by narrative commitment."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the gap between operational reality and public narrative, not just the conflict or the communication."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that public masking has appropriate consequences—credibility effects, operational constraints, exposure costs."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether masking was dramatized as strategic performance or merely stated as public relations."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on information warfare and the collision between operational and information strategy."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "political_thriller",
+    "satire",
+    "literary_realism"
+  ],
+  "time_of_day_bias": "press activities often cluster around operational reporting cycles and news deadlines",
+  "weather_bias": "weather may affect operational imagery and the logistics of media engagement",
+  "crowding_profile": "public-facing spaces: press centers, embed positions, civilian interaction zones; the presence of multiple audiences with different information access",
+  "class_or_institutional_signal": "public affairs officers, media embed protocols, information operations doctrine, strategic communication campaigns",
+  "threat_profile": "credibility collapse, operational exposure, strategic surprise compromise, domestic political consequences",
+  "dialogue_effect": "Keep dialogue strategically framed but carry the subtext of operational reality; military public communication should sound like information operations while revealing the difficulty of narrative maintenance.",
+  "pacing_effect": "Pacing should alternate between the controlled rhythm of official communication and the chaotic reality it attempts to frame; the rhythm mirrors the effort of narrative maintenance."
+}

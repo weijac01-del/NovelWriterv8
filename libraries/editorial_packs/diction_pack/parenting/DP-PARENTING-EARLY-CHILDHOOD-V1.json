@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-PARENTING-EARLY-CHILDHOOD-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "parenting",
+  "subdomain": "early_childhood_care_and_developmental_guidance",
+  "register_scope": "balanced domestic register for safety management, routine negotiation, and developmental scaffolding",
+  "reader_facing_goal": "Keep early parenting specific to safety vigilance, developmental moment, and care routine without collapsing into sentimental domesticity or child-management jargon.",
+  "definition": "Parenting-early-childhood diction for scenes where caregivers manage safety, negotiate routine, and scaffold development rather than through sentimental idealization or behavioral control talk.",
+  "core_terms": [
+    "nap",
+    "snack",
+    "transition",
+    "boundary",
+    "scaffold",
+    "meltdown"
+  ],
+  "support_terms": [
+    "sleep sack",
+    "high chair",
+    "diaper bag",
+    "temperament",
+    "milestone",
+    "safety gate"
+  ],
+  "confusable_terms": [
+    "sentimental domestic ideal vs real care labor",
+    "behavioral control vs developmental scaffolding"
+  ],
+  "terms_to_translate_for_reader": [
+    "scaffolding",
+    "temperament"
+  ],
+  "terms_to_avoid_or_limit": [
+    "saccharine parenting cliché",
+    "clinical child-management jargon"
+  ],
+  "insider_usage_pattern": [
+    "Insiders communicate in routine and developmental shorthand that assumes shared caregiving labor awareness.",
+    "Authority shows through safety vigilance and consistent boundary rather than through command or indulgence.",
+    "Urgency appears as safety risk and meltdown escalation rather than dramatic crisis."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the care labor visible through the physical routine, the developmental observation, and the safety vigilance.",
+    "Show parenting shorthand through the body-level negotiation and the developmental moment at stake.",
+    "Keep emphasis on the practical and the relational rather than the sentimental or the clinical."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should negotiate routine transitions, offer developmental scaffolding, and manage safety boundaries.",
+    "Questions target need interpretation and readiness assessment rather than interrogation.",
+    "Correction sounds like boundary restatement and redirection rather than punishment."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "parenting scenes rely on sentimental domestic description while never showing routine negotiation and safety vigilance",
+    "caregiver dialogue sounds like behavioral control manual or greeting-card sweetness rather than practical care"
+  ],
+  "authenticity_rules": [
+    "Tie each parenting response to a specific care routine, developmental scaffolding, or safety boundary.",
+    "Confirm urgency through safety risk and meltdown management rather than generic emotional drama."
+  ],
+  "collocations": [
+    "time to transition",
+    "use your words",
+    "gentle hands"
+  ],
+  "status_markers": [
+    "nap achieved",
+    "boundary tested"
+  ],
+  "tone_variants": [
+    "practically-warm",
+    "weary-patient"
+  ],
+  "genre_bias": [
+    "domestic_drama",
+    "family_narrative"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary early-childhood parenting diction built around care labor and developmental awareness; distinct from sentimental domesticity or clinical behavioral management."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-EXH-HOUSEHOLD-V1",
+      "relation": "tone_alignment",
+      "rationale": "Exhausted-household voice supports the sustained care labor and boundary maintenance that marks early parenting work."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair fits parenting scenes that lose their routine-specific and developmental precision but remain structurally intact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover routine-negotiation, developmental-scaffolding, and safety-boundary language in parenting scenes.",
+    "failure_if_ignored": "Parenting scenes collapse into sentimental domesticity or clinical control talk, losing the specific care labor that distinguishes early childhood work.",
+    "repair_guidance": "Begin with nap transition, snack negotiation, safety boundary, and developmental observation before introducing sentiment or conflict."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt parenting scenes through routine negotiation, developmental moment, and safety vigilance so care stays practically specific."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'parenting' passages that could pass as sentimental domestic description because they lack routine and developmental specificity."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If parenting dialogue loses routine specificity, reinsert transition cue, safety check, and developmental scaffolding language."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_parenting_early_childhood",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling early-childhood parenting gap with real care-routine and developmental-scaffolding language distinct from sentimental domesticity or clinical control."
+  }
+}

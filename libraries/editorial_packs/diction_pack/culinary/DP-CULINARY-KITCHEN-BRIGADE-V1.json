@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-CULINARY-KITCHEN-BRIGADE-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "culinary",
+  "subdomain": "kitchen_brigade_and_service_pressure",
+  "register_scope": "lean urgent register for station coordination, timing, fire management, and quality control under ticket pressure",
+  "reader_facing_goal": "Keep kitchen language specific to station coordination, timing calls, and quality control without collapsing into generic workplace stress.",
+  "definition": "Culinary-kitchen diction for scenes where cooks coordinate stations, manage fire timing, and control quality under ticket pressure rather than through generic workplace conflict or creative monologue.",
+  "core_terms": [
+    "fire",
+    "all day",
+    "heard",
+    "behind",
+    "plate",
+    "dragging"
+  ],
+  "support_terms": [
+    "mise",
+    "quenelle",
+    "pass",
+    "pick up",
+    "86",
+    "refire"
+  ],
+  "confusable_terms": [
+    "creative cooking monologue vs line coordination",
+    "generic workplace conflict vs kitchen-specific pressure"
+  ],
+  "terms_to_translate_for_reader": [
+    "all day",
+    "86'd"
+  ],
+  "terms_to_avoid_or_limit": [
+    "generic workplace stress language",
+    "foodie aesthetic description masquerading as kitchen work"
+  ],
+  "insider_usage_pattern": [
+    "Insiders communicate in station-aware shorthand that coordinates timing and prevents collision.",
+    "Authority flows through the pass and the expediter; the register assumes spatial awareness and fire timing.",
+    "Urgency appears as ticket pile and fire synchronization rather than interpersonal conflict."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the kitchen architecture visible through station position, ticket rail, and the heat/fire synchronization.",
+    "Show kitchen shorthand through the timing consequence of delayed pick-up or refire.",
+    "Keep emphasis on the spatial choreography and the quality-pressure rather than the interpersonal drama."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should coordinate fire timing, call pick-ups, and warn of space collision.",
+    "Questions target readiness state, mise status, and fire synchronization rather than personal grievance.",
+    "Correction sounds like timing adjustment and quality rejection rather than general criticism."
+  ],
+  "density_guidance": "lean",
+  "false_note_signals": [
+    "kitchen scenes rely on generic workplace conflict while never showing station coordination and fire-timing calls",
+    "culinary dialogue sounds like creative cooking monologue or generic workplace argument rather than line-specific coordination"
+  ],
+  "authenticity_rules": [
+    "Tie every kitchen communication to a specific station coordination, timing call, or quality control action.",
+    "Reserve urgency for ticket pile and fire synchronization rather than generic workplace stress."
+  ],
+  "collocations": [
+    "fire two salmon",
+    "heard all day",
+    "behind hot"
+  ],
+  "status_markers": [
+    "pass clear",
+    "in the weeds"
+  ],
+  "tone_variants": [
+    "sharply-coordinated",
+    "controlled-frantic"
+  ],
+  "genre_bias": [
+    "kitchen_drama",
+    "restaurant_narrative"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary professional kitchen diction built around brigade coordination and service pressure; distinct from home cooking or creative culinary monologue."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-EXH-HOUSEHOLD-V1",
+      "relation": "tone_alignment",
+      "rationale": "Exhausted-caretaker voice supports the sustained high-output pressure that marks professional kitchen work without drifting into caricature."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair fits kitchen scenes that lose their station-specific coordination but remain structurally intact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover station coordination, fire-timing calls, and kitchen-specific quality control language.",
+    "failure_if_ignored": "Kitchen scenes collapse into generic workplace conflict or foodie aesthetic description, losing the specific brigade coordination that distinguishes professional cooking.",
+    "repair_guidance": "Begin reconstruction with fire call, all-day count, pass coordination, and mise status before introducing interpersonal tension."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt kitchen scenes through station position, ticket count, and fire timing so coordination stays technically specific."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'kitchen' passages that could pass as generic workplace conflict because they lack brigade-specific coordination language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If kitchen dialogue loses coordination specificity, reinsert fire call, station handoff, and quality-check at the pass."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_culinary_kitchen",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling culinary kitchen gap with real brigade coordination and service-pressure language distinct from generic workplace conflict or creative cooking monologue."
+  }
+}

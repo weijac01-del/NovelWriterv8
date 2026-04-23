@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-EVIDENCE-SEARCH-V1",
+  "definition": "Medical evidence search is the systematic pursuit of diagnostic clarity when symptoms contradict tests, when patients withhold information, or when the body itself becomes the crime scene, treatment space, and repository of secrets simultaneously.",
+  "scene_family": "medical_clinical",
+  "subtype": "evidence_search",
+  "environment_type": "Imaging suites, pathology labs, patient rooms under examination, and the data corridors where electronic records accumulate; the space is defined by technologies that see inside the body and the limitations of what they can reveal.",
+  "narrative_function": "Use when the story requires medical mystery as both plot engine and character test. Irreversible change occurs when the search for evidence uncovers not just pathology but deception, hidden history, or the limits of medical knowledge itself.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with diagnostic uncertainty: symptoms that do not match results, patient histories that do not cohere, or clinical instincts that contradict available data.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when a test result suggests the patient is not who they claim to be—wrong blood type, inconsistent medical history, impossible physical findings.",
+      "The scene escalates when the search for medical evidence reveals criminal activity: abuse patterns, poisoning, self-inflicted injury disguised as accident.",
+      "Escalation comes when the diagnostician realizes the patient is deliberately concealing information that would lead to correct diagnosis."
+    ],
+    "release_valves": [
+      "Relief emerges when a new test modality or specialist consultation provides the missing piece of the puzzle.",
+      "A release valve appears when the patient chooses to disclose the withheld information, shifting from mystery to treatment."
+    ]
+  },
+  "sensory_channels": [
+    "The cold of imaging equipment and the warmth of the contrast dye as it enters the bloodstream",
+    "The glow of monitors showing internal landscapes invisible to the naked eye",
+    "The sterile silence of the pathology lab where tissue samples wait on slides for interpretation"
+  ],
+  "action_affordances": [
+    "Open with the clinical presentation that does not add up, establishing the mystery that requires investigation.",
+    "First failure is a premature diagnostic closure that misses the true cause because of bias, time pressure, or institutional constraints.",
+    "Close with the discovery—whether diagnostic, revelatory, or ambiguous—and its immediate consequences for treatment or understanding."
+  ],
+  "interaction_affordances": [
+    "Medical detectives control access to testing and interpretation; their power is limited by patient consent, institutional resources, and the body's opacity.",
+    "Patients and families may facilitate or obstruct the search through honesty or concealment.",
+    "Institutional pressures—insurance authorization, bed availability, specialist consultation delays—may force premature closure."
+  ],
+  "continuity_risks": [
+    "A missed diagnosis in this scene becomes the basis for malpractice action or professional review later.",
+    "Evidence discovered here may be relevant to criminal proceedings, insurance disputes, or family conflicts.",
+    "The relationship between diagnostician and patient is transformed by what is discovered together or hidden from each other."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the brilliant diagnostician solves the mystery instantly through intuition alone, erasing the systematic work of actual medical investigation.",
+    "Use the family swap test: if the mystery works the same with any other detective framework, the medical specificity is lost.",
+    "Do not drift toward the House-style diagnostic genius who abuses everyone but is always right; real medical investigation is collaborative and uncertain."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-QUESTION-TRAP-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Medical questioning often functions as traps where patients reveal information they intended to conceal; this pattern guides authentic clinical inquiry dialogue."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MEDICAL-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Medical evidence search requires authentic terminology to distinguish genuine clinical investigation from generic mystery tropes."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When medical evidence search violates clinical reality or institutional constraints, this precedent guides repair toward authentic medical-world logic."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when medical evidence appears without process—tests without consent, results without wait time, diagnoses without uncertainty.",
+    "failure_if_ignored": "Subsequent medical credibility is undermined because the scene established unrealistic clinical processes.",
+    "repair_guidance": "Insert the constraints, uncertainties, and collaborative processes of actual medical investigation; show what is not known as clearly as what is discovered."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should preserve the systematic, uncertain nature of medical investigation; avoid instant diagnostic genius tropes."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that diagnostic findings have appropriate consequences—treatment changes, disclosure obligations, legal implications."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether medical investigation was dramatized or merely reported; dramatization requires showing process and uncertainty."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Emphasizes medical mystery as systematic investigation rather than diagnostic genius tropes."
+  },
+  "genre_overlays": [
+    "medical_drama",
+    "mystery",
+    "thriller",
+    "literary_realism",
+    "crime"
+  ],
+  "time_of_day_bias": "often middle of the night when symptoms worsen and staffing is reduced",
+  "weather_bias": "irrelevant to the controlled clinical environment",
+  "crowding_profile": "controlled spaces with high stakes: imaging suites, pathology labs, consultation rooms; the intimacy of the body under examination",
+  "class_or_institutional_signal": "access to advanced imaging, specialist consultation availability, research protocol eligibility",
+  "threat_profile": "diagnostic delay, patient harm from missed findings, institutional liability, professional reputation",
+  "dialogue_effect": "Keep dialogue clinically precise but human; medical questioning should sound like actual clinical inquiry, not interrogation or casual conversation.",
+  "pacing_effect": "Pacing should alternate between the fast pace of acute symptoms and the slow pace of waiting for results; the rhythm mirrors the uncertainty of diagnostic process."
+}

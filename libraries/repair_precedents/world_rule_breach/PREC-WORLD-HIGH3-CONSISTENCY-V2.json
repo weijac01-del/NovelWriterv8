@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Consistency repair focused on rule compliance can expose insufficient rule clarity.",
+    "Breach correction may paper over fundamental worldbuilding contradictions."
+  ],
+  "defect_category": "world_rule_breach",
+  "definition": "Rule consistency: This HIGH3-CONSISTENCY variant addresses world rule breach in the consistency layer—when established rules are technically followed in each instance but their interactions create emergent contradictions or when cumulative rule applications produce outcomes that violate narrative logic.",
+  "detection_signals": [
+    "Rule consistency: Individual rule applications are correct, but their combination produces impossible or contradictory outcomes.",
+    "Rule interactions create emergent effects that were not intended by any single rule.",
+    "Cumulative rule application over time produces state transitions that violate established narrative logic."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Rule consistency: Map rule interactions to identify emergent contradictions and cumulative effect violations.",
+      "use_case": "interaction_audit"
+    },
+    {
+      "guidance": "Repair by adjusting rule specificity, adding interaction clauses, or modifying cumulative effect patterns.",
+      "use_case": "rule_refinement"
+    },
+    {
+      "guidance": "Validate that repaired rule interactions produce coherent emergent behavior.",
+      "use_case": "emergent_validation"
+    }
+  ],
+  "escalation_rule": "Rule consistency: Escalate to CRITICAL-GLOBAL when rule consistency repair requires revising fundamental worldbuilding premises or when multiple rule systems must be simultaneously reconstructed.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Secondary-world fantasy and science fiction depend heavily on internally consistent rule systems.",
+    "Hard SF with rigorous worldbuilding is especially vulnerable to interaction-level breaches."
+  ],
+  "human_review_trigger": "Human review is required when rule consistency repair affects established plot logic or when genre conventions must be maintained.",
+  "likely_cause": "rule development focused on individual applications without attention to interaction effects and emergent consequences",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that repaired rule interactions function correctly under dramatic pressure.",
+      "record_id": "SLX-SUBE-RULE-PRESSURE-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "Supports rule consistency through vocabulary encoding system logic and constraint expression.",
+      "record_id": "DP-SYSTEM-LOGIC-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Rule consistency variant: Adds coverage for world rule breach at the interaction and emergent-effect level at high severity, addressing consistency problems that arise from rule combination rather than individual rule violation.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-WORLD-HIGH3-CONSISTENCY-V2",
+  "repair_implication": {
+    "downstream_use": "Rule consistency: Enables targeted repair of emergent contradiction and cumulative effect violations.",
+    "failure_if_ignored": "World will exhibit technically correct but logically incoherent behavior that undermines reader trust.",
+    "repair_guidance": "Rule consistency: Audit rule interactions, refine specificity and interaction clauses, validate emergent behavior."
+  },
+  "repair_steps": [
+    "Catalog all active rules and their documented applications.",
+    "Map rule interactions to identify potential and actual emergent effects.",
+    "Trace cumulative rule applications for state transition violations.",
+    "Refine rules through specificity increases, interaction clauses, or cumulative effect adjustments.",
+    "Validate that repaired rule system produces coherent emergent behavior."
+  ],
+  "repair_strategy": "rebuild_world",
+  "scene_specific_notes": [
+    "Rule interactions are often revealed under dramatic pressure where multiple rules apply simultaneously.",
+    "Cumulative effects should be consistent with narrative logic even when not explicitly tracked."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "rule interaction coherence affecting world credibility and plot logic with category emphasis on emergent effects, cumulative consistency, and interaction-level integrity.",
+  "severity": "high",
+  "support_strength": "high",
+  "validation_checks": [
+    "Verify that rule interactions produce coherent emergent outcomes.",
+    "Check that cumulative rule applications maintain narrative logic.",
+    "Confirm that repaired rule system remains consistent under dramatic pressure."
+  ],
+  "voice_specific_notes": [
+    "Rule descriptions should maintain voice consistency while achieving logical precision."
+  ],
+  "when_regeneration_is_required": "Rule consistency: Regeneration is required when rule consistency repair requires revising fundamental worldbuilding premises or reconstructing multiple interacting rule systems.",
+  "when_surgical_fix_is_enough": "Rule consistency: Surgical fix is sufficient when individual rule interactions can be refined without affecting fundamental worldbuilding architecture."
+}

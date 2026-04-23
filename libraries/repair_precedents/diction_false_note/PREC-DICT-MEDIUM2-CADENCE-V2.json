@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Cadence repair focused on rhythm alone can miss semantic register mismatches.",
+    "Prosodic fixes may inadvertently normalize distinctive character speech patterns into generic flow."
+  ],
+  "defect_category": "diction_false_note",
+  "definition": "Cadence authenticity: This MEDIUM2-CADENCE variant addresses diction false notes rooted in rhythmic and prosodic mismatches—when sentence structure, stress patterns, or breath-unit organization create dissonance with character voice, situational gravity, or reader expectations even when individual word choices are technically appropriate.",
+  "detection_signals": [
+    "Cadence authenticity: The prose reads 'correctly' at word level but feels 'off' at the level of rhythm, pacing, and breath units.",
+    "Character speech patterns drift toward generic cadence under pressure, losing their distinctive prosodic signatures.",
+    "High-emotion passages flatten into regular rhythmic patterns that contradict the represented emotional turbulence."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Cadence authenticity: Analyze sentence structure, stress patterns, and breath-unit organization to locate cadence mismatches.",
+      "use_case": "prosodic_audit"
+    },
+    {
+      "guidance": "Repair by adjusting rhythmic structure while preserving semantic content and register fit.",
+      "use_case": "cadence_rebuild"
+    },
+    {
+      "guidance": "Validate that character-specific cadence signatures remain consistent across emotional states.",
+      "use_case": "voice_consistency_check"
+    }
+  ],
+  "escalation_rule": "Cadence authenticity: Escalate when cadence repair requires rewriting extensive passages or when character voice patterns prove unsustainable across required emotional range.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Poetic or lyrical prose styles are especially vulnerable to cadence drift under pressure.",
+    "Dialogue-heavy genres require careful attention to character-specific rhythmic signatures."
+  ],
+  "human_review_trigger": "Human review is warranted when cadence repair affects distinctive authorial voice or when rhythmic fixes risk normalizing diverse character voices.",
+  "likely_cause": "focus on semantic correctness and information delivery at the expense of prosodic and rhythmic integrity",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that repaired cadence patterns function correctly under dramatic pressure without losing rhythmic authenticity.",
+      "record_id": "SLX-DECA-RHYTHMIC-TENSION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Supports identifying and repairing cadence patterns through rhythmic phrase templates.",
+      "record_id": "PPP-CADENCE-STRESS-PATTERN-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Cadence authenticity variant: Adds coverage for prosodic and rhythmic diction false notes at medium severity, addressing sentence-level music and breath-unit organization.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-DICT-MEDIUM2-CADENCE-V2",
+  "repair_implication": {
+    "downstream_use": "Cadence authenticity: Enables targeted repair of rhythmic and prosodic mismatches without requiring full semantic reconstruction.",
+    "failure_if_ignored": "Prose will feel technically correct but emotionally or aesthetically hollow, with characters losing their distinctive rhythmic presence.",
+    "repair_guidance": "Cadence authenticity: Preserve semantic content while restructuring rhythmic flow to match voice signatures and situational gravity."
+  },
+  "repair_steps": [
+    "Map sentence structures and stress patterns in the affected passage.",
+    "Compare against established character or narrative cadence signatures.",
+    "Identify specific rhythmic mismatches and their emotional or situational context.",
+    "Restructure sentences to restore authentic cadence while preserving meaning.",
+    "Validate that repaired cadence aligns with voice requirements across emotional states."
+  ],
+  "repair_strategy": "repair_diction",
+  "scene_specific_notes": [
+    "High-emotion scenes require cadence that reflects emotional turbulence rather than flattening it.",
+    "Dialogue cadence should remain character-consistent even as content shifts."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "prosodic integrity affecting reader immersion and character voice distinctiveness with category emphasis on rhythmic pattern authenticity, breath-unit organization, and stress-pattern alignment with emotional content.",
+  "severity": "medium",
+  "support_strength": "high",
+  "validation_checks": [
+    "Verify that repaired passages exhibit appropriate rhythmic patterns for their voice and situation.",
+    "Check that character-specific cadence signatures remain consistent.",
+    "Confirm that high-emotion passages have prosodic turbulence matching their content."
+  ],
+  "voice_specific_notes": [
+    "Each character should maintain distinctive rhythmic patterns even as their emotional state changes."
+  ],
+  "when_regeneration_is_required": "Cadence authenticity: Regeneration is required when cadence repair requires extensive passage restructuring or when character voice patterns prove unsustainable.",
+  "when_surgical_fix_is_enough": "Cadence authenticity: Surgical fix is sufficient when individual sentences or short passages can be restructured without affecting broader rhythmic architecture."
+}

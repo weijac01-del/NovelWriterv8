@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-BAD-NEWS-WAIT-V1",
+  "definition": "Medical bad-news wait is the interval between recognition of a dire diagnosis and its communication to patient or family, where clinical certainty collides with human preparation, institutional protocol, and the performative work of managing others' grief before they know to feel it.",
+  "scene_family": "medical_clinical",
+  "subtype": "bad_news_wait",
+  "environment_type": "Consultation rooms, family conference spaces, corridors outside imaging suites, and the liminal zones around ICU pods where professionals prepare to transform lives with sentences; the space is defined by its temporary quality and the weight of what is about to be said.",
+  "narrative_function": "Use when the story needs to dramatize the burden of knowledge before transmission. Irreversible change begins not with the words spoken but with the decision to speak them, and the interval reveals character through how different people carry what they know.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with someone holding definitive information while others wait in provisional hope; the pressure comes from the gap between knowing and telling, and the performative labor of appearing normal while preparing to destroy that normalcy.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the physician must decide whether to give news to the patient first or to family members who may wish to control the narrative.",
+      "The scene escalates when multiple family members with conflicting agendas arrive, each wanting to be the one told or wanting to prevent others from knowing.",
+      "Escalation comes when the diagnostician discovers a complicating factor—a secondary condition, a mistake in the initial assessment, a revelation that changes what must be said."
+    ],
+    "release_valves": [
+      "Relief emerges when someone simply asks the waiting question directly, cutting through the choreography of preparation.",
+      "A release valve appears when a family member demonstrates they already suspect the worst, shifting the burden from revelation to confirmation."
+    ]
+  },
+  "sensory_channels": [
+    "The antiseptic smell of the consultation room that cannot mask the human scent of anxiety in the chairs",
+    "The sound of footsteps in corridors that may or may not be approaching with the news everyone dreads",
+    "The visual detail of the physician's folder, tablet, or chart—the prop that carries the verdict"
+  ],
+  "action_affordances": [
+    "Open with the clinician receiving the definitive result and the private moment of preparation before entering the consultation space.",
+    "First failure is a breach of protocol that delivers news without preparation or to the wrong person first.",
+    "Close with the family or patient's first response, which may be silence, denial, or unexpected practical questions that reveal character."
+  ],
+  "interaction_affordances": [
+    "Authority lies with those who hold the information, but their power is constrained by ethics, protocol, and the emotional labor of delivery.",
+    "Family dynamics determine who speaks for whom, who is excluded, and who claims the right to receive or withhold information.",
+    "The waiting patient may sense the news before it is spoken, creating a terrible intimacy of mutual knowledge before acknowledgment."
+  ],
+  "continuity_risks": [
+    "How the news was delivered—abruptly, compassionately, to the wrong person first—becomes a grievance that persists.",
+    "The clinician who delivered the news becomes associated with the bad outcome and may be sought out or avoided in subsequent scenes.",
+    "Family members who were excluded from the initial notification carry resentment that fractures relationships."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the physician delivers perfect bad news with textbook empathy, erasing the difficulty and variability of actual delivery.",
+    "Use the family swap test: if the scene works the same with any other difficult announcement, the medical specificity is lost.",
+    "Do not drift toward the physician who has no personal response to delivering devastating news repeatedly."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Bad news delivery often meets resistance from recipients who do not want to hear; this pattern captures the dialogue dynamics of disclosure and denial."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-EXHAUSTED-CARETAKER-V1",
+      "relation": "voice_support",
+      "rationale": "Clinicians who regularly deliver bad news carry cumulative burden; the exhausted caretaker archetype provides voice guidance for this emotional labor."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When bad news delivery reads as purely clinical without relational consequences, this precedent guides repair toward authentic emotional and relational impact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when bad news is delivered off-page or summarized without dramatizing the weight of the interval.",
+    "failure_if_ignored": "Subsequent grief responses read unearned because the narrative skipped the moment of transformation.",
+    "repair_guidance": "Insert the waiting interval, the preparation, the delivery, and at least one consequence that persists—who was told first, who was excluded, how it was said."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the interval between knowing and telling, not just the announcement itself; the dramatic weight is in the preparation and the delivery."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that the manner of news delivery has consequences—relationships affected, clinicians remembered, family fractures."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether the bad news was dramatized or merely reported; dramatization requires showing the interval and the delivery."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the interval between diagnosis and disclosure as a distinct narrative space."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "medical_drama",
+    "family_saga",
+    "tragedy"
+  ],
+  "time_of_day_bias": "often late afternoon when test results return, or middle of the night when emergency findings cannot wait",
+  "weather_bias": "irrelevant to the windowless consultation room but may mirror mood if visible",
+  "crowding_profile": "small, controlled spaces: consultation rooms, family rooms, the corridor outside the ICU; the intimacy of few people with enormous stakes",
+  "class_or_institutional_signal": "private consultation suites versus public waiting areas, language services availability, cultural liaisons",
+  "threat_profile": "malpractice exposure for improper disclosure, violence from distressed recipients, professional burnout from cumulative bad-news delivery",
+  "dialogue_effect": "Keep dialogue clinically honest: physicians may rehearse, use distancing language, or struggle with directness; families may ask questions they do not want answered or demand certainty that does not exist.",
+  "pacing_effect": "Pacing should stretch the interval between knowing and telling, then compress around the actual delivery; the rhythm mirrors the unbearable anticipation followed by the irreversible moment."
+}

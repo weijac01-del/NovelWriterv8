@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-PUBLIC-MASKING-V1",
+  "definition": "Medical public masking is the performance of professional composure, clinical confidence, and institutional normalcy when internal conditions are chaotic, dangerous, or compromised; the mask is worn for patients, families, regulatory bodies, and public perception.",
+  "scene_family": "medical_clinical",
+  "subtype": "public_masking",
+  "environment_type": "Public-facing clinical spaces—waiting rooms, hospital lobbies, press conference podiums, and the visible surfaces of healthcare institutions where appearance is managed; the space is defined by its visibility to those who do not know what is happening behind the scenes.",
+  "narrative_function": "Use when the story requires the collision between internal crisis and external performance. Irreversible change occurs when the mask slips, when someone sees behind it, or when maintaining the performance becomes its own moral compromise.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with an internal crisis—staffing collapse, equipment failure, epidemic outbreak—and the simultaneous need to appear normal, safe, and competent to the public.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when a member of the public—a patient, family member, journalist, inspector—pierces the mask and sees the internal chaos.",
+      "The scene escalates when maintaining the public mask requires actively deceiving someone who trusts the institution.",
+      "Escalation comes when the internal crisis worsens while the external performance must continue or intensify."
+    ],
+    "release_valves": [
+      "Relief emerges when institutional leadership chooses transparency over performance, lifting the burden of deception.",
+      "A release valve appears when an external ally—media, regulatory, advocacy—confirms the internal reality, validating those behind the mask."
+    ]
+  },
+  "sensory_channels": [
+    "The bright, clean surfaces of the public lobby that contrast with the chaos audible from behind closed doors",
+    "The professional smiles and calm voices that do not reach the eyes",
+    "The ambient sounds of normal hospital operations masking the alarms and urgent communications in restricted zones"
+  ],
+  "action_affordances": [
+    "Open with the internal crisis and the institutional decision to manage public perception rather than disclose.",
+    "First failure is a near-exposure or partial revelation that increases the pressure to maintain the mask.",
+    "Close with the mask either holding, slipping, or being deliberately removed, and its consequences."
+  ],
+  "interaction_affordances": [
+    "Institutional representatives control the narrative and access; their power is performative and depends on audience belief.",
+    "Public-facing staff bear the burden of performance while knowing the internal reality; they may break, comply, or subvert.",
+    "The public—patients, families, observers—occupy a position of trust and vulnerability; their perception is the object of manipulation."
+  ],
+  "continuity_risks": [
+    "The maintained deception creates expectations that must be honored or exposed in subsequent scenes.",
+    "Staff who performed the mask carry the moral weight of that performance.",
+    "The gap between public promise and internal reality becomes the basis for future conflict when the truth emerges."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the institution's mask is always justified by preventing panic, erasing the genuine moral complexity.",
+    "Use the family swap test: if the public masking works the same in any institutional setting, the medical specificity is lost.",
+    "Do not drift toward the simple revelation that makes everything better without cost or complexity."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Public masking often functions as false alignment between institutional representatives and the public; this pattern guides authentic dynamics of maintained performance."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-MANIPULATIVE-SOFT-CONTROL-V1",
+      "relation": "voice_support",
+      "rationale": "Institutional representatives maintaining public masks often adopt manipulative soft-control voices that soothe while concealing."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when public masking is portrayed without showing the internal crisis, the performance labor, or the consequences of deception.",
+    "failure_if_ignored": "Subsequent institutional conflict reads unearned because the scene established deception without its natural costs.",
+    "repair_guidance": "Insert the internal crisis, the performance labor, and at least one consequence that persists—trust eroded, guilt carried, exposure risk."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the gap between internal reality and external performance, not just the crisis or the mask alone."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that public masking has appropriate consequences—expectations created, trust placed, eventual exposure or maintenance cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether the masking was dramatized as performance or merely stated as background."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on institutional impression management and the performative labor of healthcare normalcy."
+  },
+  "genre_overlays": [
+    "medical_drama",
+    "thriller",
+    "satire",
+    "literary_realism"
+  ],
+  "time_of_day_bias": "often during visiting hours when public presence is highest",
+  "weather_bias": "public weather is visible through lobby windows and may contrast with or mirror internal crisis",
+  "crowding_profile": "public spaces: lobbies, waiting rooms, information desks; the visibility of the mask to multiple audiences",
+  "class_or_institutional_signal": "marketing materials, public relations staff, patient satisfaction metrics, media training",
+  "threat_profile": "reputation collapse, regulatory sanction, patient panic, staff burnout from performance labor",
+  "dialogue_effect": "Keep dialogue professionally smooth but carry the subtext of internal crisis; responses to public concerns should be reassuring while concealing.",
+  "pacing_effect": "Pacing should alternate between the calm rhythm of public performance and the urgent tempo of internal crisis; the rhythm mirrors the effort of maintaining the mask."
+}

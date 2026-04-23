@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-AFTERSHOCK-TRIAGE-V1",
+  "definition": "Liminal aftershock triage is the allocation of attention, resources, and care among disrupted persons in transitional spaces—evacuation centers, processing facilities, quarantine zones—where the normal structures of help are suspended and temporary systems must determine who receives support.",
+  "scene_family": "liminal_transitional",
+  "subtype": "aftershock_triage",
+  "environment_type": "Transitional processing spaces—holding areas, intake facilities, temporary shelters—where people are between states and normal support structures are unavailable or overwhelmed; the space is defined by its provisionality and the suspension of ordinary social order.",
+  "narrative_function": "Use when the story requires the collision between human need and institutional provisionality. Irreversible change occurs when triage decisions in liminal spaces determine who proceeds, who waits, and who is left behind.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with mass disruption—evacuation, displacement, system collapse—forcing people into transitional spaces where normal support structures are suspended and temporary allocations must be made.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when capacity constraints force explicit selection among equally needy persons for scarce resources—transport, shelter, communication, documentation.",
+      "The scene escalates when the criteria for triage become contested—first-come-first-served versus need-based versus status-based versus random.",
+      "Escalation comes when someone in the liminal space has authority from outside the normal system—military, NGO, criminal—and imposes allocation decisions."
+    ],
+    "release_valves": [
+      "Relief emerges when normal systems resume or when external capacity arrives to serve all who need.",
+      "A release valve appears when informal solidarity networks within the liminal space redistribute resources outside official allocation."
+    ]
+  },
+  "sensory_channels": [
+    "The institutional echo of temporary spaces—concrete floors, metal furniture, fluorescent lighting that signals provisionality",
+    "The ambient sound of many people waiting with uncertain duration and outcome",
+    "The visual markers of temporary status—wristbands, numbered tickets, color-coded zones—that materialize allocation systems"
+  ],
+  "action_affordances": [
+    "Open with the disruption and the arrival of persons in need at the transitional facility, establishing the gap between need and capacity.",
+    "First failure is allocation criteria that reproduce existing inequalities—class, race, status—rather than addressing need.",
+    "Close with the allocation decision and its consequences—who proceeds, who waits, who is excluded—and how those decisions are documented or remembered."
+  ],
+  "interaction_affordances": [
+    "Facility authorities hold allocation power but are constrained by capacity, mandate, and the provisionality of their authority; their legitimacy may be contested.",
+    "Persons in need occupy a position of dependent vulnerability but may organize, resist, or appeal allocation decisions.",
+    "External actors—aid workers, officials, criminals—may insert themselves into the allocation system, redirecting or exploiting it."
+  ],
+  "continuity_risks": [
+    "Allocation decisions create lasting grievances or gratitude that shape relationships beyond the liminal moment.",
+    "The experience of liminal triage shapes how persons subsequently navigate institutions and systems.",
+    "Documentation or memory of allocation decisions may be invoked in later claims, disputes, or accountability processes."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the emergency brings out either universal selfishness or universal altruism, erasing the genuine complexity of solidarity and competition under pressure.",
+    "Use the family swap test: if the liminal triage works the same in any resource scarcity scenario, the transitional specificity is lost.",
+    "Do not drift toward the heroic facility manager who saves everyone or the bureaucratic villain who enforces rules without humanity."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal triage often involves status asymmetries between facility authorities and persons in need; this pattern guides authentic interaction dynamics."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When liminal triage is portrayed as purely logistical without emotional or continuity consequences, this precedent guides repair toward authentic impact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal triage is portrayed as purely administrative without showing the stakes of allocation in suspended social order.",
+    "failure_if_ignored": "Subsequent character development and social relationships read unearned because the scene established triage without its natural consequences.",
+    "repair_guidance": "Insert the stakes of allocation in suspended social order, the criteria that determine priority, and the consequences for those allocated and those deciding."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the provisionality of liminal space and the stakes of allocation in suspended social order, not just the scarcity or the need."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that liminal triage has appropriate consequences—relationships formed or fractured, grievances carried forward, institutional trust shaped."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether liminal triage was dramatized as social order creation or merely reported as logistics."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on allocation decisions in spaces of suspended social order."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "disaster_fiction",
+    "thriller",
+    "science_fiction",
+    "historical_fiction"
+  ],
+  "time_of_day_bias": "liminal facilities operate around the clock; triage pressure may intensify during shift changes or high-arrival periods",
+  "weather_bias": "weather visible through windows or affecting facility conditions may underscore the sheltering function of the liminal space",
+  "crowding_profile": "dense, temporary aggregation of persons in various states of transition; the proximity of strangers in shared dependency",
+  "class_or_institutional_signal": "documentation requirements, priority categories, external authority references, aid organization presence",
+  "threat_profile": "capacity overwhelm, violence from frustrated persons, exploitation by predatory actors, institutional abandonment",
+  "dialogue_effect": "Keep dialogue marked by provisionality—authorities explaining temporary rules, persons appealing with urgency, the language of crisis and transition.",
+  "pacing_effect": "Pacing should reflect the suspended temporality of liminal space—long waits punctuated by sudden allocation decisions; the rhythm mirrors the experience of being between states."
+}

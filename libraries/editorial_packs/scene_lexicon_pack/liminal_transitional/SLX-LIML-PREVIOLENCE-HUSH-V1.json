@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-PREVIOLENCE-HUSH-V1",
+  "definition": "Liminal previolence hush is the suppression of information about systemic failures, capacity constraints, or dangerous conditions in transit infrastructure—airports, borders, processing facilities—where disclosure would disrupt throughput and institutional authority, leaving persons in transit unaware of risks.",
+  "scene_family": "liminal_transitional",
+  "subtype": "previolence_hush",
+  "environment_type": "Transit operations centers, border management facilities, and the administrative spaces where information about systemic problems is processed and controlled; the space is defined by the tension between throughput maintenance and safety transparency.",
+  "narrative_function": "Use when the story requires the collision between institutional throughput and safety disclosure. Irreversible change occurs when suppressed information proves critical, when the hush enables preventable harm, or when exposure transforms institutional practice.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with knowledge of systemic problems—equipment failure, staffing collapse, security vulnerabilities—that is being contained to maintain operational continuity and institutional reputation.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the contained information would have allowed persons in transit to protect themselves or make different choices.",
+      "The scene escalates when someone within the institution challenges the hush—whistleblower, inspector, conscientious employee—or when the problem manifests publicly.",
+      "Escalation comes when legal or political authority demands disclosure that institutional management has resisted."
+    ],
+    "release_valves": [
+      "Relief emerges when institutional leadership chooses transparency and remediation over containment.",
+      "A release valve appears when external disclosure—media, regulatory, legal—forces attention to the problem that internal channels could not achieve."
+    ]
+  },
+  "sensory_channels": [
+    "The controlled environment of transit operations—monitoring screens, communication equipment, status boards—that materialize institutional knowledge",
+    "The contrast between the calm of administrative spaces and the crowding or conditions visible in transit areas",
+    "The sounds of operational continuity—announcements, processing—that continue while problems are contained"
+  ],
+  "action_affordances": [
+    "Open with the knowledge of systemic problems and the decision to contain rather than disclose, establishing the stakes of the hush.",
+    "First failure is containment that serves institutional convenience rather than genuine operational necessity.",
+    "Close with the manifestation, exposure, or containment of the problem and its consequences for persons in transit and institutional authority."
+  ],
+  "interaction_affordances": [
+    "Institutional authorities hold knowledge and the power to disclose or contain; their decisions shape whether transit persons can protect themselves.",
+    "Transit persons occupy a position of dependent vulnerability; they trust the infrastructure and are unaware of contained risks.",
+    "Potential whistleblowers possess knowledge but face career and legal risks for disclosure; their decisions shape whether containment persists."
+  ],
+  "continuity_risks": [
+    "Problems that manifest harm create liability, reputation damage, and regulatory consequences for the institution.",
+    "Exposure of the hush erodes trust in the institution and may lead to operational disruption as persons seek alternatives.",
+    "The culture of containment shapes future institutional responses to problems and personnel willingness to report."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the hush is always villainous institutional cover-up or always necessary to prevent panic, erasing the genuine complexity of throughput management.",
+    "Use the family swap test: if the previolence hush works the same in any institutional context, the liminal specificity is lost.",
+    "Do not drift toward simple moral clarity where transparency is always rewarded or containment always punished."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal institutional hush often involves disclosure resistance patterns where information about problems is prevented from reaching affected persons; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When liminal institutional hush is portrayed without consequences for transit persons or institutional legitimacy, this precedent guides repair."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal institutional hush is portrayed without showing the institutional pressures, the stakes for transit persons, and the consequences of containment or exposure.",
+    "failure_if_ignored": "Subsequent institutional trust and operational outcomes read unearned because the scene established hush without its natural complexity.",
+    "repair_guidance": "Insert the institutional pressures, the stakes for unaware transit persons, and the consequences of containment or exposure."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between throughput maintenance and safety transparency, not just the problem or the institution."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that liminal hush has appropriate consequences—harm that manifests, trust erosion, institutional change or persistence."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether hush was dramatized as institutional decision or merely stated as background condition."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on institutional information containment in transit infrastructure."
+  },
+  "genre_overlays": [
+    "thriller",
+    "satire",
+    "literary_realism",
+    "disaster_fiction"
+  ],
+  "time_of_day_bias": "institutional hush decisions occur when knowledge arrives, often tied to operational reporting cycles and shift changes",
+  "weather_bias": "weather may affect transit operations and the urgency of problem response",
+  "crowding_profile": "administrative spaces with controlled access; the separation of those with knowledge from those affected",
+  "class_or_institutional_signal": "throughput metrics, customer satisfaction targets, regulatory compliance frameworks, whistleblower protections",
+  "threat_profile": "systemic failure, mass casualty, institutional collapse, regulatory sanction, reputation destruction",
+  "dialogue_effect": "Keep dialogue institutionally coded; problems should be referenced through euphemism, operational language, or explicit containment directives.",
+  "pacing_effect": "Pacing should reflect the pressure of throughput maintenance against the accumulating risk of contained problems; the rhythm mirrors the tension between running the system and protecting its users."
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-FORCED-CONFESSION-V1",
+  "definition": "Combat forced confession is the extraction of information from detainees, collaborators, or occupied populations under the coercive conditions of military custody, where the asymmetry of power and the urgency of tactical need create pressure for disclosure that may be unreliable or ethically fraught.",
+  "scene_family": "combat_zone",
+  "subtype": "forced_confession",
+  "environment_type": "Detention facilities, field interrogation sites, and the spaces where military custody creates conditions for coercive inquiry; the space is defined by the power imbalance and the urgency that drives interrogation.",
+  "narrative_function": "Use when the story requires the collision between tactical need for information and the ethical and practical limits of coercive extraction. Irreversible change occurs when information is obtained, when coercion is exposed, or when extracted intelligence proves false or costly.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a detainee in custody and an urgent need for information—enemy positions, imminent threats, collaborator networks; the pressure comes from the asymmetry of power and the urgency of tactical need.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when physical or psychological coercion is applied, crossing thresholds of legality or morality.",
+      "The scene escalates when extracted information proves false, self-serving, or triggers disastrous action.",
+      "Escalation comes when the interrogation is observed, documented, or reported, creating exposure for those conducting it."
+    ],
+    "release_valves": [
+      "Relief emerges when legitimate rapport-based interrogation succeeds without coercion.",
+      "A release valve appears when the urgent need for information resolves through other means—technical intelligence, document capture, defector arrival."
+    ]
+  },
+  "sensory_channels": [
+    "The stripped environment of detention—bare walls, harsh light, temperature extremes—that signals the power imbalance",
+    "The sounds of the detention facility that remind both parties of the context of military custody",
+    "The physical positioning that enforces the asymmetry—restrained detainee, mobile interrogator"
+  ],
+  "action_affordances": [
+    "Open with the custody and the intelligence requirement, establishing the stakes of the interrogation.",
+    "First failure is premature or excessive coercion that produces unreliable information or creates ethical and legal exposure.",
+    "Close with the information obtained or refused, and its consequences for tactical situation and those involved."
+  ],
+  "interaction_affordances": [
+    "Interrogators hold physical custody, temporal pressure, and institutional authority; their power is limited by law, morality, and the reliability of coerced information.",
+    "Detainees occupy a position of extreme vulnerability; they may resist, deceive, capitulate, or exploit the interrogator's urgency.",
+    "Institutional oversight—legal advisors, command authority, international observers—creates constraints on interrogation that may be respected or violated."
+  ],
+  "continuity_risks": [
+    "Information obtained becomes the basis for tactical decisions that may succeed or fail based on its accuracy.",
+    "Coercive interrogation creates legal and ethical exposure that may be investigated or exploited subsequently.",
+    "The interrogator's conduct shapes their own moral trajectory and institutional standing."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where coercion always produces reliable intelligence or where rapport always succeeds quickly, erasing the genuine uncertainty.",
+    "Use the family swap test: if the forced confession works the same in any police or intelligence context, the combat specificity is lost.",
+    "Do not drift toward the interrogator who is either purely sadistic or purely professional without cost."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-CONFESS-DERAIL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat interrogation often involves confession derailment patterns where detainees resist disclosure; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-QUESTION-TRAP-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat interrogation often employs question trap patterns to elicit information; this pattern guides authentic questioning dynamics."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat interrogation is portrayed as purely effective or purely abusive without showing the complexity of coercion, reliability, and consequence.",
+    "failure_if_ignored": "Subsequent tactical decisions and institutional relationships read unearned because the scene established interrogation without its natural complexity.",
+    "repair_guidance": "Insert the uncertainty of coerced information, the ethical and legal stakes, and the consequences for tactical outcomes and those involved."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between tactical need and ethical/legal constraints, not just the interrogation or the information."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that interrogation has appropriate consequences—tactical outcomes, legal exposure, moral impact on participants."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether interrogation was dramatized as complex interaction or merely reported as intelligence collection."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the complexity of coercive interrogation in military custody."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "thriller",
+    "spy_fiction",
+    "literary_realism"
+  ],
+  "time_of_day_bias": "interrogation may occur immediately after capture or after detention processing; urgency drives immediate sessions",
+  "weather_bias": "irrelevant to the controlled detention environment",
+  "crowding_profile": "controlled, isolated spaces: detention cells, interrogation rooms; the privacy that enables coercive dynamics",
+  "class_or_institutional_signal": "interrogation training, legal advisor access, Geneva Convention compliance, command oversight, rules of engagement",
+  "threat_profile": "false intelligence, legal war crimes exposure, detainee harm, institutional reputation collapse, interrogator trauma",
+  "dialogue_effect": "Keep dialogue compressed and pressure-driven; interrogation should carry the asymmetry of power and the urgency of tactical need.",
+  "pacing_effect": "Pacing should intensify toward the coercion threshold or information revelation; the rhythm mirrors the pressure of interrogation."
+}

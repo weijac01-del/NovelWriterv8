@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-EVIDENCE-SEARCH-V1",
+  "definition": "Liminal evidence search is the pursuit of documentation, proof, or verification in transitional spaces where normal record-keeping is disrupted, where persons may lack standard identity markers, and where the search itself may determine whether transition can proceed or must halt.",
+  "scene_family": "liminal_transitional",
+  "subtype": "evidence_search",
+  "environment_type": "Document processing areas, identity verification stations, and the administrative interfaces of transit facilities where persons must prove entitlement to proceed; the space is defined by the collision between bureaucratic requirement and disrupted documentation.",
+  "narrative_function": "Use when the story requires the collision between institutional proof requirements and the reality of disrupted lives. Irreversible change occurs when evidence is found, fabricated, or determined absent, with consequences for the person's transition trajectory.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with the requirement to produce documentation—identity, status, entitlement—that the person may lack, have lost, or never possessed, in an environment that has limited capacity for exception.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when standard documentation channels fail—records destroyed, offices closed, authorities unreachable—and alternative proof must be found or accepted.",
+      "The scene escalates when the search for evidence reveals information that contradicts the person's claimed identity or status.",
+      "Escalation comes when time pressure—a departing transport, a closing window—forces rapid resolution of evidentiary gaps."
+    ],
+    "release_valves": [
+      "Relief emerges when alternative documentation is accepted—testimony, biometric match, cross-reference—or when the requirement is waived for humanitarian reasons.",
+      "A release valve appears when a connection is made to someone who can verify from personal knowledge, bypassing documentary requirements."
+    ]
+  },
+  "sensory_channels": [
+    "The institutional aesthetic of processing spaces—counter heights, queue barriers, document scanners—that materialize bureaucratic power",
+    "The sounds of processing—stamping, keyboard entry, consultation with supervisors—that mark the rhythm of verification",
+    "The visual markers of documentation—passports, visas, tickets, permits—that carry the weight of entitlement to transition"
+  ],
+  "action_affordances": [
+    "Open with the documentation requirement and the gap between what is required and what is available, establishing the stakes of the search.",
+    "First failure is rigid application of documentary requirements without regard to the circumstances of disruption.",
+    "Close with the resolution—evidence found, exception granted, transition denied—and its consequences for the person's trajectory."
+  ],
+  "interaction_affordances": [
+    "Processing authorities hold the power to accept or reject evidence and the discretion to apply or waive requirements; their decisions shape transition outcomes.",
+    "Persons seeking transition possess the right to proceed but may lack the documentation to prove it; they must find, fabricate, or appeal.",
+    "Third parties—records offices, embassies, legal representatives—may be invoked to provide missing documentation or vouch for identity."
+  ],
+  "continuity_risks": [
+    "Evidence accepted or rejected creates precedent for subsequent processing and may be referenced in future encounters.",
+    "Fabricated or questionable evidence may be discovered subsequently, creating exposure for the processor and the person.",
+    "The experience of evidentiary search shapes the person's relationship to documentation and institutions going forward."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where sympathetic processors always find ways to help deserving persons, erasing the genuine constraints of institutional processing.",
+    "Use the family swap test: if the evidence search works the same in any administrative context, the liminal specificity is lost.",
+    "Do not drift toward the person who either produces perfect documentation or is simply helpless without it."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-QUESTION-TRAP-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal evidence search often involves questioning that traps persons in contradictions or reveals deception; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-BUREAUCRATIC-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Liminal evidence search requires bureaucratic terminology—document categories, verification procedures, exception protocols—that distinguishes administrative processing."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal evidence search is portrayed without showing the institutional constraints and the stakes of documentation in disrupted circumstances.",
+    "failure_if_ignored": "Subsequent institutional relationships and transition outcomes read unearned because the scene established evidence requirements without their natural complexity.",
+    "repair_guidance": "Insert the documentary requirements, the gaps created by disruption, the search for alternatives, and the consequences of acceptance or rejection."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between bureaucratic requirement and disrupted circumstances, not just the documentation or the need."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that evidentiary resolution has appropriate consequences—transition outcomes, relationship to institutions, subsequent encounters."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether evidence search was dramatized as institutional encounter or merely reported as documentation check."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on documentation and verification in disrupted transit contexts."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "immigration_drama",
+    "thriller",
+    "historical_fiction",
+    "war_fiction"
+  ],
+  "time_of_day_bias": "processing occurs according to institutional schedules—office hours, shift coverage—that may not match the urgency of personal circumstances",
+  "weather_bias": "irrelevant to the controlled processing environment",
+  "crowding_profile": "controlled queue spaces with varying status—awaiting documentation, awaiting verification, awaiting decision; the proximity of others in similar suspended condition",
+  "class_or_institutional_signal": "document categories, processing fees, legal aid availability, interpretation services, appeal procedures",
+  "threat_profile": "denial of transition, deportation to dangerous circumstances, family separation, exploitation by document facilitators",
+  "dialogue_effect": "Keep dialogue bureaucratically precise but carry the subtext of human consequence; the language of processing should reveal the stakes of documentation decisions.",
+  "pacing_effect": "Pacing should reflect the suspended temporality of processing—long waits punctuated by decisive moments of verification; the rhythm mirrors the experience of institutional time."
+}
