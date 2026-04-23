@@ -48,6 +48,6 @@ describe('Editor compatibility ownership containment', () => {
     expect(await screen.findByText('Compatibility editor is read-only for owned documents')).toBeInTheDocument();
     expect(screen.getByText(/project linkage is missing/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Save$/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /open writing studio/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open planning studio/i })).toBeInTheDocument();
   });
 });

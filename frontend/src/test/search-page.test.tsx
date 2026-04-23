@@ -1,14 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { SearchPage } from '../pages/SearchPage';
-import { renderWithRoute } from './utils';
+import { renderWithProviders, renderWithRoute } from './utils';
 
 vi.mock('../api/client', () => ({
   globalSearch: vi.fn(),
 }));
 
 import { globalSearch } from '../api/client';
+
+function LocationEcho() {
+  const location = useLocation();
+  return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
+}
 
 describe('SearchPage', () => {
   beforeEach(() => {
@@ -29,6 +35,7 @@ describe('SearchPage', () => {
     expect(screen.queryByRole('button', { name: /runtime quick draft run/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /all results/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /workflow runs/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /compatibility docs/i })).toBeInTheDocument();
 
     const input = screen.getByLabelText('Project, workflow, and document search');
     await waitFor(() => {
@@ -71,6 +78,79 @@ describe('SearchPage', () => {
 
     expect(await screen.findByText('Results (1)')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open Workflow' })).toBeInTheDocument();
+  });
+
+  it('shows owner cues and owner-first CTA labels for artifact hits', async () => {
+    vi.mocked(globalSearch).mockResolvedValue({
+      results: [
+        {
+          id: 'BP-1',
+          kind: 'artifact',
+          summary: {
+            project_id: 'TEST-001',
+            project_title: 'Test Project',
+            title: 'World Rules',
+            type: 'novel_spec',
+          },
+        },
+        {
+          id: 'PLAN-1',
+          kind: 'artifact',
+          summary: {
+            project_id: 'TEST-001',
+            project_title: 'Test Project',
+            title: 'Chapter Packet 1',
+            type: 'chapter_packet',
+          },
+        },
+      ],
+    } as never);
+
+    const user = userEvent.setup();
+    renderWithRoute(<SearchPage />, '/search', '/search');
+    await user.type(screen.getByLabelText('Project, workflow, and document search'), 'ch');
+
+    expect(await screen.findByText(/Owned by Blueprint/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Owned by Planning Studio/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Planning Studio' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Inspect Compatibility Detail' }).length).toBe(2);
+  });
+
+  it('routes owner-typed artifacts to owning surfaces first and preserves search return context', async () => {
+    vi.mocked(globalSearch).mockResolvedValue({
+      results: [
+        {
+          id: 'CHD-1',
+          kind: 'artifact',
+          summary: {
+            project_id: 'TEST-001',
+            project_title: 'Test Project',
+            title: 'Chapter 1',
+            type: 'chapter_draft',
+            chapter_id: 'CH-1',
+          },
+        },
+      ],
+    } as never);
+
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/search" element={<SearchPage />} />
+        <Route path="/workstation" element={<LocationEcho />} />
+      </Routes>,
+      ['/search'],
+    );
+
+    await user.type(screen.getByLabelText('Project, workflow, and document search'), 'chapter');
+    await user.click(await screen.findByRole('button', { name: 'Open Writing Studio' }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/workstation?project_id=TEST-001&chapter_id=CH-1');
+    });
+    expect(screen.getByTestId('location-echo')).toHaveTextContent('from=search');
+    expect(screen.getByTestId('location-echo')).toHaveTextContent('return_to=%2Fsearch%3Fproject_id%3DTEST-001%26q%3Dchapter');
   });
 
   it('shows neutral fallback title for results with no backend title', async () => {

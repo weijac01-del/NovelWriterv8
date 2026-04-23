@@ -3,12 +3,13 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Scoped Dashboard truth-hardening updates routing, fail-closed loading/error handling, and UI actionability within existing surface-ownership canon; no architecture canon, CURRENT_STATE authority claims, or ACTIVE_ISSUES ledger entries required updates."
+justification: "Temporary integration receipt while combining PRs 82, 83, and 84; final integrated justification and verification summary will be written after the combined seam is validated."
 related_code_paths:
-  - "frontend/src/pages/DashboardPage.tsx"
-  - "frontend/src/hooks/useProjectHandoffState.ts"
-  - "frontend/src/test/dashboard-page.test.tsx"
+  - "frontend/src/pages/SearchPage.tsx"
+  - "frontend/src/pages/ArtifactDetailPage.tsx"
+  - "frontend/src/pages/EditorPage.tsx"
+  - "frontend/src/components/shared/EmptyState.tsx"
+  - "frontend/src/components/shared/ProjectContextGate.tsx"
+  - "frontend/src/lib/icons/uiIcons.ts"
 verification_summary:
-  - "cd frontend && npm test -- --run src/test/dashboard-page.test.tsx src/test/project-context-gates.test.tsx"
-  - "cd frontend && npx tsc -b --noEmit && npx vite build"
-  - "python scripts/check_doc_impact.py"
+  - "pending final integrated validation"

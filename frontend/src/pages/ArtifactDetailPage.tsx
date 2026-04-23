@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
   getArtifactDetail,
@@ -78,6 +78,7 @@ function getOwningSurfaceAction(options: {
 export function ArtifactDetailPage() {
   const { artifactId } = useParams<{ artifactId: string }>();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const addToast = useAppStore((s) => s.addToast);
   const { setCurrentProject } = useResolvedProject();
 
@@ -240,6 +241,18 @@ export function ArtifactDetailPage() {
   const isOwnedCompatibilityRoute = documentClass === 'blueprint_section'
     || documentClass === 'planning_document'
     || documentClass === 'chapter_text';
+  const returnToParam = searchParams.get('return_to');
+  const safeReturnPath = returnToParam && returnToParam.startsWith('/search')
+    ? returnToParam
+    : null;
+  const backLink = safeReturnPath ?? buildProjectPath('/search', artifactProjectId);
+  const ownerSurfaceLabel = documentClass === 'blueprint_section'
+    ? 'Blueprint'
+    : documentClass === 'planning_document'
+      ? 'Planning Studio'
+      : documentClass === 'chapter_text'
+        ? 'Writing Studio'
+        : null;
   const primaryAction = getOwningSurfaceAction({
     artifactId: artifactId!,
     artifactType: artifact.metadata.type,
@@ -608,10 +621,20 @@ export function ArtifactDetailPage() {
   return (
     <div className="workspace-density workspace-detail-page">
       <div className="breadcrumb">
-        <Link to={buildProjectPath('/artifacts', artifactProjectId)}>Documents</Link>
+        <Link to={backLink}>{safeReturnPath ? 'Back to Search Results' : 'Search'}</Link>
         <span className="breadcrumb-separator">/</span>
-        <span>{artifactId}</span>
+        <span>Compatibility Detail</span>
       </div>
+      {isOwnedCompatibilityRoute && ownerSurfaceLabel && (
+        <Card title="Compatibility inspection route">
+          <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
+            This page is for inspection, version history, lineage, diffs, and source review. Editing ownership remains in {ownerSurfaceLabel}.
+          </p>
+          <button className="btn btn-primary btn-sm" onClick={() => navigate(buildProjectPath(primaryAction.path, artifactProjectId))}>
+            {primaryAction.label}
+          </button>
+        </Card>
+      )}
 
       <div className="page-header">
         <div>
