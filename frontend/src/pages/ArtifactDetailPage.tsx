@@ -425,7 +425,7 @@ export function ArtifactDetailPage() {
             {
               field: 'ownership',
               type: 'ownership_route',
-              message: 'Run readiness and governance actions in the owning surface. Compatibility detail is inspection-only.',
+              message: 'Run readiness and governance actions in the owning surface. This compatibility detail route is inspection-only.',
             },
           ]}
         />

@@ -68,7 +68,7 @@ describe('project context truth', () => {
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-MISSING'));
     expect(
-      await screen.findByText('That project link is no longer available.'),
+      await screen.findByText('Project Overview project link is no longer available.'),
     ).toBeInTheDocument();
   });
 
@@ -112,7 +112,7 @@ describe('project context truth', () => {
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-INVALID'));
     expect(
-      await screen.findByText('That project link is no longer available.'),
+      await screen.findByText('Project Overview project link is no longer available.'),
     ).toBeInTheDocument();
   });
 

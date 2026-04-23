@@ -354,8 +354,8 @@ export function EditorPage() {
     : null;
   const canNavigateToCompatibilityOwner = Boolean(artifactProjectId && compatibilityOwnerPath);
   const compatibilityOwnershipDetail = !artifactProjectId
-    ? 'Project linkage is missing for this owned document, so this compatibility route stays read-only.'
-    : 'Use this route for deep links only. Editing is intentionally deferred to the owning surface.';
+    ? 'Project linkage is missing for this owned document, so this compatibility route stays inspection-only until project context is restored.'
+    : 'Use this route for deep links and inspection only. Editing is intentionally deferred to the owning surface.';
   const dependencies = artifact.dependencies ?? [];
   const downstreamImpactErrors = dependencies
     .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
@@ -505,6 +505,7 @@ export function EditorPage() {
   if (ownerScopedCompatibilityDocument) {
     return (
       <EmptyState
+        variant="blocked"
         title="Compatibility editor is read-only for owned documents"
         message={`This document is owned by ${compatibilityOwnerLabel}.`}
         detail={compatibilityOwnershipDetail}

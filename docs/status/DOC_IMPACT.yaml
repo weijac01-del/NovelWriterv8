@@ -3,6 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Pass is limited to contributor guidance documentation and file-header comments in existing entry-point/seam files; no runtime logic, behavior, implementation truth, or open-issue status changed."
-related_code_paths: ["AGENTS.md", "README.md", "frontend/src/App.tsx", "frontend/src/api/client.ts", "src/novelwriter/web/app.py"]
-verification_summary: ["python -m py_compile src/novelwriter/web/app.py", "cd frontend && npx tsc -b --noEmit", "python scripts/check_doc_impact.py"]
+justification: "Pass is limited to frontend shared-state consistency normalization (project-context gating and compatibility inspection-only copy/variants) plus targeted tests. No backend contracts, current-state implementation claims, or active issue statuses changed."
+related_code_paths: ["frontend/src/components/shared/EmptyState.tsx", "frontend/src/components/shared/ProjectContextGate.tsx", "frontend/src/lib/icons/uiIcons.ts", "frontend/src/pages/EditorPage.tsx", "frontend/src/pages/ArtifactDetailPage.tsx", "frontend/src/test/project-context-gates.test.tsx", "frontend/src/test/dashboard-page.test.tsx", "frontend/src/test/project-context-truth.test.tsx", "frontend/src/test/workstation-truth.test.tsx", "frontend/src/test/export-release-flow.test.tsx", "frontend/src/test/editor-owned-compatibility.test.tsx"]
+verification_summary: ["cd frontend && npx vitest run src/test/project-context-gates.test.tsx src/test/dashboard-page.test.tsx src/test/project-context-truth.test.tsx src/test/workstation-truth.test.tsx src/test/export-release-flow.test.tsx src/test/editor-owned-compatibility.test.tsx src/test/artifact-detail.test.tsx", "cd frontend && npx tsc -b --noEmit", "cd frontend && npx vite build", "python scripts/check_doc_impact.py"]
