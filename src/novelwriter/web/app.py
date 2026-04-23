@@ -1,3 +1,21 @@
+"""
+Primary backend web app and route hub.
+
+This file contains cross-surface HTTP behavior and some migration-era seams.
+It is high-risk because route logic, compatibility behavior, and shared helpers
+are easy to entangle here.
+
+Before editing:
+- confirm the owning surface
+- confirm whether the behavior belongs here or in a narrower backend seam
+- preserve fail-closed or explicit degraded-truth behavior
+- do not add fake-success fallbacks
+- keep compatibility behavior distinct from canonical ownership behavior
+
+Prefer extracting bounded route families and helper logic into narrower modules
+instead of expanding this file further.
+"""
+
 from __future__ import annotations
 
 import json

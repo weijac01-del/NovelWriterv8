@@ -3,16 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Pass is limited to documentation wayfinding and GitHub issue template hardening; no runtime code, implementation behavior, current-state claims, or active issue statuses were changed."
-related_code_paths:
-  - "frontend/src/README.md"
-  - "frontend/src/pages/README.md"
-  - "frontend/src/features/README.md"
-  - "src/novelwriter/README.md"
-  - "tests/README.md"
-  - ".github/ISSUE_TEMPLATE/bug_report.md"
-  - ".github/ISSUE_TEMPLATE/feature_request.md"
-  - "docs/repo_maps/IMPLEMENTATION_MAP.md"
-verification_summary:
-  - "python scripts/check_doc_impact.py"
-  - "for f in frontend/src/README.md frontend/src/pages/README.md frontend/src/features/README.md src/novelwriter/README.md tests/README.md .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md docs/repo_maps/IMPLEMENTATION_MAP.md; do test -f \"$f\"; done"
+justification: "Pass is limited to contributor guidance documentation and file-header comments in existing entry-point/seam files; no runtime logic, behavior, implementation truth, or open-issue status changed."
+related_code_paths: ["AGENTS.md", "README.md", "frontend/src/App.tsx", "frontend/src/api/client.ts", "src/novelwriter/web/app.py"]
+verification_summary: ["python -m py_compile src/novelwriter/web/app.py", "cd frontend && npx tsc -b --noEmit", "python scripts/check_doc_impact.py"]

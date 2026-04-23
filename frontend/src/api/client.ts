@@ -1,3 +1,19 @@
+/**
+ * Frontend HTTP contract seam.
+ *
+ * This file contains mixed endpoint clients across multiple owned surfaces and
+ * compatibility-era seams. Treat it as a contract layer, not a dumping ground.
+ *
+ * Before editing:
+ * - identify the owning surface
+ * - confirm whether the endpoint is canonical or compatibility-only
+ * - update types and consumers together
+ * - do not leave stale aliases behind without explicit compatibility intent
+ *
+ * Prefer extracting clearly bounded API families into smaller modules over
+ * growing this file further.
+ */
+
 import type {
   ArtifactDetailResponse,
   ArtifactEditorProfile,

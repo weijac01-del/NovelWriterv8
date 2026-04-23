@@ -79,6 +79,22 @@ If scope expands into another class, escalate at that point.
 
 ---
 
+
+## Local map rule
+
+If a touched folder contains a local `README.md` map file, read it before editing files in that folder.
+
+Examples:
+- `frontend/src/README.md`
+- `frontend/src/pages/README.md`
+- `frontend/src/features/README.md`
+- `src/novelwriter/README.md`
+- `tests/README.md`
+
+Local map files do not override canon or current-state docs. They exist to prevent wrong-file edits, ownership drift, and compatibility-surface mistakes.
+
+---
+
 ## 3) Validation Policy by Task Class
 
 ### Scoped (default)

@@ -1,3 +1,20 @@
+/**
+ * Primary frontend route registry.
+ *
+ * This file is the mount point for live route ownership and compatibility redirects.
+ *
+ * Rules:
+ * - Preserve strict surface ownership.
+ * - Compatibility/detail/editor routes may inspect, deep-link, or reroute.
+ * - Do not add canonical editing authority to compatibility surfaces here.
+ * - When changing route behavior, also verify project-context and reentry behavior.
+ *
+ * Read before editing:
+ * - frontend/src/pages/README.md
+ * - docs/CURRENT_STATE.md
+ * - docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md
+ */
+
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';

@@ -78,6 +78,19 @@ tests/                — test suite
 scripts/              — tooling and governance scripts
 ```
 
+
+## Local implementation maps
+
+For code-level navigation, use the local map files in working directories:
+
+- `frontend/src/README.md`
+- `frontend/src/pages/README.md`
+- `frontend/src/features/README.md`
+- `src/novelwriter/README.md`
+- `tests/README.md`
+
+These files do not override canon. They exist to reduce wrong-file edits and compatibility-surface mistakes.
+
 ## Contributor quick-start
 
 ```bash
