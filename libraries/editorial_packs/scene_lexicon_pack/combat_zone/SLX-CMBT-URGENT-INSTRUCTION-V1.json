@@ -12,7 +12,7 @@
     "escalation_triggers": [
       "Pressure turns irreversible when the instruction is ambiguous, contested, or given by someone whose authority is not immediately recognized by receivers under fire.",
       "The scene escalates when the receiver of instruction lacks the visibility, resources, or position to execute what is being demanded.",
-      "Escalation comes when multiple authoritative voices—different units, different services, coalition partners—give conflicting instructions, leaving the actor paralyzed between competing demands."
+      "Escalation comes when multiple authoritative voices\u2014different units, different services, coalition partners\u2014give conflicting instructions, leaving the actor paralyzed between competing demands."
     ],
     "release_valves": [
       "Relief emerges when closed-loop communication confirms understanding and execution despite pressure.",
@@ -21,8 +21,8 @@
   },
   "sensory_channels": [
     "The competing sounds of weapons fire, explosions, engine noise, and radio traffic that degrade auditory communication",
-    "The visual compression of combat—smoke, dust, muzzle flash, movement—that limits visibility and comprehension",
-    "The physical sensations of combat—concussion, vibration, impact—that affect cognitive processing and communication capacity"
+    "The visual compression of combat\u2014smoke, dust, muzzle flash, movement\u2014that limits visibility and comprehension",
+    "The physical sensations of combat\u2014concussion, vibration, impact\u2014that affect cognitive processing and communication capacity"
   ],
   "action_affordances": [
     "Open with the tactical crisis and the formulation of instruction, establishing what must be communicated under degraded conditions.",
@@ -35,7 +35,7 @@
     "The enemy creates the conditions that degrade communication and complicate execution; they are an active participant in the instruction dynamic."
   ],
   "continuity_risks": [
-    "Instructions given and followed or failed become the basis for subsequent outcome attribution—success credited, failure blamed, initiative praised or punished.",
+    "Instructions given and followed or failed become the basis for subsequent outcome attribution\u2014success credited, failure blamed, initiative praised or punished.",
     "Unit cohesion is shaped by how urgent instruction was given, received, and executed under fire.",
     "Casualty outcomes depend on the execution chain; consequences persist in memory and record."
   ],
@@ -55,13 +55,13 @@
       "family": "diction_pack",
       "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "terminology_support",
-      "rationale": "Combat urgent instruction requires precise military terminology and communication protocols—fire commands, maneuver instructions, casualty evacuation—to distinguish authentic military operations."
+      "rationale": "Combat urgent instruction requires precise military terminology and communication protocols\u2014fire commands, maneuver instructions, casualty evacuation\u2014to distinguish authentic military operations."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-COMMANDING-V1",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
       "relation": "voice_support",
-      "rationale": "Urgent combat instruction is often delivered through commanding voice archetypes that carry authority and clarity under extreme pressure."
+      "rationale": "Urgent combat instruction depends on mobile command cadence; the field-leader voice sustains clock checks, fallback branches, and two-step confirmations under fire."
     }
   ],
   "repair_implication": {
@@ -72,11 +72,11 @@
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should emphasize the friction of communication under fire, not just the content of the instruction or the heroism of execution."
+      "guidance": "Prompt shaping should force closed-loop command behavior: contested instruction, confirmation loops, and branch/fallback language under fire, not generic hero-order action."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should verify that urgent instruction has appropriate consequences—outcome attribution, unit trust, casualty outcomes."
+      "guidance": "Continuity review should verify that urgent instruction has appropriate consequences\u2014outcome attribution, unit trust, casualty outcomes."
     },
     {
       "use_case": "editorial_revision_targeting",

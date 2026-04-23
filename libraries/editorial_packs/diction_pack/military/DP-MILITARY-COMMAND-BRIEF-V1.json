@@ -41,7 +41,7 @@
   ],
   "narrator_usage_pattern": [
     "Narration should translate acronyms and brief codes through movement, exposure, and chain-of-command consequence.",
-    "Keep pressure in windows closing, units repositioning, and fallback logic—not in abstract systems explanation.",
+    "Keep pressure in windows closing, units repositioning, and fallback logic\u2014not in abstract systems explanation.",
     "Use concrete terrain or supply friction sparingly to sharpen the brief, not to turn it into descriptive war memoir."
   ],
   "dialogue_usage_pattern": [
@@ -80,6 +80,12 @@
   ],
   "linked_constructs": [
     {
+      "family": "scene_lexicon_pack",
+      "record_id": "SLX-CMBT-URGENT-INSTRUCTION-V1",
+      "relation": "situational_anchor",
+      "rationale": "Combat urgent-instruction scenes are where this register must stay operational: objective-window-fallback language has to survive noise, fear, and command friction."
+    },
+    {
       "family": "voice_pack",
       "record_id": "VP-CMD-FIELD-LEADER-V1",
       "relation": "tone_alignment",
@@ -108,7 +114,7 @@
     },
     {
       "use_case": "repair",
-      "guidance": "When command diction slackens, reinsert route updates, explicit confirmation calls, and the permission structure for deviation or retreat."
+      "guidance": "When command diction slackens, restore objective-window-fallback triads, explicit confirmation loops, and authority boundaries so instruction lines stay executable under contact pressure."
     }
   ],
   "support_strength": "high",

@@ -144,8 +144,13 @@ def _parse_receipt(path: Path) -> dict[str, object]:
         key, value = line.split(":", 1)
         key = key.strip()
         parsed = _parse_scalar(value)
-        data[key] = parsed
-        current_list_key = key if parsed == [] and value.strip() == "" else None
+        if value.strip() == "" and parsed != []:
+            # Block-style list: key has no inline value, list items follow
+            parsed = []
+            data[key] = parsed
+        else:
+            data[key] = parsed
+        current_list_key = key if parsed == [] else None
 
     return data
 
