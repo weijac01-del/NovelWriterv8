@@ -6,11 +6,12 @@ import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { buildProjectPath } from '../utils/projectRoutes';
 import { formatSearchResultKind, formatSearchResultFallbackTitle } from '../utils/displayLabels';
+import { classifyWriterDocumentType, WRITER_SURFACE_LABELS } from '../config/surfaceModel';
 
 const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
   all: 'Search projects and documents together, with workflow runs included.',
   run: 'Find workflow checkpoints and resumable runs.',
-  artifact: 'Find Blueprint, planning, and draft documents.',
+  artifact: 'Find compatibility artifacts with ownership cues to Blueprint, Planning Studio, and Writing Studio.',
 };
 
 const QUICK_SEARCH_SUGGESTIONS = [
@@ -26,7 +27,10 @@ export function SearchPage() {
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const initial = searchParams.get('q') ?? '';
   const [query, setQuery] = useState(initial);
-  const [scope, setScope] = useState<'all' | 'run' | 'artifact'>('all');
+  const initialScope = searchParams.get('scope');
+  const [scope, setScope] = useState<'all' | 'run' | 'artifact'>(
+    initialScope === 'run' || initialScope === 'artifact' ? initialScope : 'all',
+  );
   const [recentQueries, setRecentQueries] = useState<string[]>(() => {
     const trimmed = initial.trim();
     return trimmed.length >= 2 ? [trimmed] : [];
@@ -53,8 +57,9 @@ export function SearchPage() {
   useEffect(() => {
     const next = new URLSearchParams();
     if (query.trim()) next.set('q', query.trim());
+    if (scope !== 'all') next.set('scope', scope);
     setSearchParams(next, { replace: true });
-  }, [query, setSearchParams]);
+  }, [query, scope, setSearchParams]);
 
   const searchQuery = useQuery({
     queryKey: ['global-search', query],
@@ -106,7 +111,7 @@ export function SearchPage() {
               <div className="search-scope-toggle" role="group" aria-label="Search scope">
                 <button className={`btn btn-sm ${scope === 'all' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('all')}>All results</button>
                 <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('run')}>Workflow runs</button>
-                <button className={`btn btn-sm ${scope === 'artifact' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('artifact')}>Documents</button>
+                <button className={`btn btn-sm ${scope === 'artifact' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('artifact')}>Compatibility docs</button>
               </div>
               <p className="text-xs text-muted">{SCOPE_DESCRIPTIONS[scope]}</p>
             </div>
@@ -163,13 +168,76 @@ export function SearchPage() {
                           const summary = result.summary as Record<string, unknown>;
                           const projectId = typeof summary.project_id === 'string' ? summary.project_id : null;
                           const projectTitle = typeof summary.project_title === 'string' ? summary.project_title : projectId;
-                          const action = () => {
+                          const artifactType = typeof summary.artifact_type === 'string'
+                            ? summary.artifact_type
+                            : typeof summary.document_type === 'string'
+                              ? summary.document_type
+                              : typeof summary.type === 'string'
+                                ? summary.type
+                                : null;
+                          const artifactId = typeof summary.artifact_id === 'string'
+                            ? summary.artifact_id
+                            : result.id;
+                          const chapterId = typeof summary.chapter_id === 'string' && summary.chapter_id.trim().length > 0
+                            ? summary.chapter_id
+                            : null;
+                          const packetId = typeof summary.packet_id === 'string' && summary.packet_id.trim().length > 0
+                            ? summary.packet_id
+                            : null;
+                          const ownerClass = classifyWriterDocumentType(artifactType);
+                          const ownerLabel = ownerClass === 'blueprint_section'
+                            ? WRITER_SURFACE_LABELS.blueprint
+                            : ownerClass === 'planning_document'
+                              ? WRITER_SURFACE_LABELS.planning_studio
+                              : ownerClass === 'chapter_text'
+                                ? WRITER_SURFACE_LABELS.writing_studio
+                                : null;
+                          const returnTo = buildProjectPath('/search', projectId, {
+                            q: query.trim(),
+                            scope: scope === 'all' ? null : scope,
+                          });
+                          const openPrimary = () => {
                             if (projectId) setCurrentProject(projectId, projectTitle ?? projectId);
                             if (result.kind === 'run') {
                               navigate(buildProjectPath('/new-run', projectId, { run_id: result.id, resume: 1 }));
                               return;
                             }
-                            navigate(buildProjectPath(`/artifacts/${encodeURIComponent(result.id)}`, projectId));
+                            if (ownerClass === 'blueprint_section') {
+                              navigate(buildProjectPath('/blueprint', projectId, {
+                                artifact_id: artifactId,
+                                from: 'search',
+                                return_to: returnTo,
+                              }));
+                              return;
+                            }
+                            if (ownerClass === 'planning_document') {
+                              navigate(buildProjectPath('/planning', projectId, {
+                                artifact_id: artifactId,
+                                from: 'search',
+                                return_to: returnTo,
+                              }));
+                              return;
+                            }
+                            if (ownerClass === 'chapter_text') {
+                              navigate(buildProjectPath('/workstation', projectId, {
+                                ...(chapterId ? { chapter_id: chapterId } : {}),
+                                ...(!chapterId && packetId ? { packet_id: packetId } : {}),
+                                ...(!chapterId && !packetId ? { artifact_id: artifactId } : {}),
+                                from: 'search',
+                                return_to: returnTo,
+                              }));
+                              return;
+                            }
+                            navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId, {
+                              from: 'search',
+                              return_to: returnTo,
+                            }));
+                          };
+                          const openInspection = () => {
+                            navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId)}`, projectId, {
+                              from: 'search',
+                              return_to: returnTo,
+                            }));
                           };
                           return (
                             <div key={`${result.kind}-${result.id}`} className="binder-row">
@@ -183,9 +251,27 @@ export function SearchPage() {
                                   {projectTitle ? `${projectTitle} · ` : ''}
                                   {formatSearchResultKind(result.kind)}
                                 </div>
+                                {result.kind === 'artifact' && (
+                                  <div className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                                    {ownerLabel
+                                      ? `Owned by ${ownerLabel}`
+                                      : 'Compatibility document (no owner surface)'}
+                                  </div>
+                                )}
                               </div>
                               <div className="flex items-center gap-2">
-                                <button className="btn btn-secondary btn-sm" onClick={action}>{result.kind === 'run' ? 'Open Workflow' : 'Open Document'}</button>
+                                <button className="btn btn-secondary btn-sm" onClick={openPrimary}>
+                                  {result.kind === 'run'
+                                    ? 'Open Workflow'
+                                    : ownerLabel
+                                      ? `Open ${ownerLabel}`
+                                      : 'Open Compatibility Detail'}
+                                </button>
+                                {result.kind === 'artifact' && ownerLabel && (
+                                  <button className="btn btn-ghost btn-sm" onClick={openInspection}>
+                                    Inspect Compatibility Detail
+                                  </button>
+                                )}
                               </div>
                             </div>
                           );

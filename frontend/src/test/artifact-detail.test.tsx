@@ -184,7 +184,7 @@ describe('artifact detail page', () => {
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
-    expect(screen.getByRole('link', { name: 'Documents' })).toHaveAttribute('href', '/artifacts');
+    expect(screen.getByRole('link', { name: 'Search' })).toHaveAttribute('href', '/search');
 
     await user.click(screen.getByRole('button', { name: /edit/i }));
 
@@ -192,6 +192,35 @@ describe('artifact detail page', () => {
       expect(screen.getByTestId('location-echo')).toHaveTextContent('/editor/artifact-a'),
     );
     expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
+  });
+
+  it('shows compatibility inspection framing early for owned documents', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      project_title: 'Archive Siege',
+      artifact: {
+        metadata: { id: 'CHD-001', type: 'chapter_draft', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        chapter_id: 'CH-001',
+        lock_status: 'unlocked',
+      },
+    } as never);
+
+    renderWithRoute(<ArtifactDetailPage />, '/artifacts/:artifactId', '/artifacts/CHD-001');
+    await waitFor(() => expect(screen.getByText('Compatibility inspection route')).toBeInTheDocument());
+    expect(screen.getByText(/Editing ownership remains in Writing Studio/i)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: '✏️ Open Writing Studio' }).length).toBeGreaterThan(0);
+  });
+
+  it('uses search-origin return link when return_to is provided', async () => {
+    renderWithRoute(
+      <ArtifactDetailPage />,
+      '/artifacts/:artifactId',
+      '/artifacts/artifact-a?return_to=%2Fsearch%3Fproject_id%3DTEST-001%26q%3Dchapter&from=search',
+    );
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
+    expect(screen.getByRole('link', { name: 'Back to Search Results' }))
+      .toHaveAttribute('href', '/search?project_id=TEST-001&q=chapter');
   });
 
   it('routes projectless chapter-text artifacts to Writing Studio using chapter deep-link', async () => {
@@ -218,7 +247,7 @@ describe('artifact detail page', () => {
     );
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'CHD-001' })).toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: '✏️ Open Writing Studio' }));
+    await user.click(screen.getAllByRole('button', { name: '✏️ Open Writing Studio' })[0]);
 
     await waitFor(() =>
       expect(screen.getByTestId('location-echo')).toHaveTextContent('/workstation?chapter_id=CH-001'),
@@ -248,7 +277,7 @@ describe('artifact detail page', () => {
     );
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'CHPK-001' })).toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: '✏️ Open Planning Studio' }));
+    await user.click(screen.getAllByRole('button', { name: '✏️ Open Planning Studio' })[0]);
 
     await waitFor(() =>
       expect(screen.getByTestId('location-echo')).toHaveTextContent('/planning?artifact_id=CHPK-001'),
@@ -281,7 +310,7 @@ describe('artifact detail page', () => {
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'artifact-a' })).toBeInTheDocument());
 
-    await user.click(screen.getByRole('button', { name: '✏️ Open Planning Studio' }));
+    await user.click(screen.getAllByRole('button', { name: '✏️ Open Planning Studio' })[0]);
 
     await waitFor(() =>
       expect(screen.getByTestId('location-echo')).toHaveTextContent('/planning?artifact_id=artifact-a&project_id=PROJ-001'),

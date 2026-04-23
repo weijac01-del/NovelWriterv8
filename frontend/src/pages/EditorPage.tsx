@@ -352,9 +352,13 @@ export function EditorPage() {
   const compatibilityOwnerActionLabel = compatibilityOwnerPath
     ? `Open ${compatibilityOwnerLabel}`
     : null;
-  const canNavigateToCompatibilityOwner = Boolean(artifactProjectId && compatibilityOwnerPath);
+  const canNavigateToCompatibilityOwner = Boolean(compatibilityOwnerPath);
+  const compatibilityDetailPath = buildProjectPath(
+    `/artifacts/${encodeURIComponent(artifact.metadata.id)}`,
+    artifactProjectId,
+  );
   const compatibilityOwnershipDetail = !artifactProjectId
-    ? 'Project linkage is missing for this owned document, so this compatibility route stays read-only.'
+    ? 'Project linkage is missing for this owned document, so this compatibility editor stays read-only. Use the owning surface deep-link when available.'
     : 'Use this route for deep links only. Editing is intentionally deferred to the owning surface.';
   const dependencies = artifact.dependencies ?? [];
   const downstreamImpactErrors = dependencies
@@ -513,7 +517,10 @@ export function EditorPage() {
             label: compatibilityOwnerActionLabel,
             onClick: () => navigate(compatibilityOwnerPath),
           }
-          : undefined}
+          : {
+            label: 'Open Compatibility Detail',
+            onClick: () => navigate(compatibilityDetailPath),
+          }}
       />
     );
   }
