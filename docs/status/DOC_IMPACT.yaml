@@ -3,13 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Branch updates are limited to repo-side substantive library source records for cross-family linked-construct integrity and content richness. No contributor-truth, architecture authority, or open-issue documentation claims changed."
-related_code_paths:
-  - "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-URGENT-INSTRUCTION-V1.json"
-  - "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json"
-  - "libraries/editorial_packs/voice_pack/commanding/VP-CMD-FIELD-LEADER-V1.json"
-  - "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json"
-  - "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH-PUBLIC-V1.json"
-verification_summary:
-  - "python targeted linked-construct integrity check for touched records"
-  - "python targeted cross-family field consistency check for touched records"
+justification: "Branch changes are limited to five repo-side substantive library source records plus one branch-specific additive regression test for repaired cross-family links. No CURRENT_STATE or ACTIVE_ISSUES authority claims changed."
+related_code_paths: ["libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-URGENT-INSTRUCTION-V1.json", "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json", "libraries/editorial_packs/voice_pack/commanding/VP-CMD-FIELD-LEADER-V1.json", "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json", "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH-PUBLIC-V1.json", "tests/test_cross_family_combat_instruction_cleanup_pr69.py"]
+verification_summary: ["python scripts/check_doc_impact.py", "pytest -q tests/test_cross_family_combat_instruction_cleanup_pr69.py", "pytest -q tests/test_scene_lexicon_pack_expansion.py -k family_specific_linked_construct_targets_exist"]
