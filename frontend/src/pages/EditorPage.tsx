@@ -441,32 +441,35 @@ export function EditorPage() {
 
   const renderManuscriptEditor = () => {
     const profile = editorProfileQuery.data;
+    const renderManuscriptUnavailable = (title: string, detail: string) => (
+      <div className="editor-body">
+        <EmptyState
+          variant="error"
+          title={title}
+          message="Manuscript editor is unavailable for this document."
+          detail={detail}
+          action={{ label: 'Retry', onClick: () => editorProfileQuery.refetch() }}
+        />
+      </div>
+    );
+
     if (!parsedPayload) {
-      return (
-        <div className="editor-body">
-          <p className="text-muted text-sm">
-            The manuscript editor is blocked because the document source is invalid. Fix the source formatting before reopening manuscript editing.
-          </p>
-        </div>
+      return renderManuscriptUnavailable(
+        'Manuscript editor blocked',
+        'The document source is invalid. Fix formatting in Source view before reopening manuscript mode.',
       );
     }
     if (!profile || !profile.manuscript_field) {
-      return (
-        <div className="editor-body">
-          <p className="text-muted text-sm">
-            The manuscript editor cannot load — the document is missing a required writing field. Switch to Source view or reload the document.
-          </p>
-        </div>
+      return renderManuscriptUnavailable(
+        'Manuscript editor unavailable',
+        'A required writing field is missing from the editor contract. Switch to Source view or retry loading the contract.',
       );
     }
     const manuscriptContent = getNestedValue(parsedPayload, profile.manuscript_field);
     if (typeof manuscriptContent !== 'string') {
-      return (
-        <div className="editor-body">
-          <p className="text-muted text-sm">
-            Manuscript content could not be displayed — the expected writing field is in an unexpected format. Switch to Source view or reload the document.
-          </p>
-        </div>
+      return renderManuscriptUnavailable(
+        'Manuscript content unavailable',
+        'The manuscript writing field is in an unexpected format. Switch to Source view to inspect the payload, then retry.',
       );
     }
     return (

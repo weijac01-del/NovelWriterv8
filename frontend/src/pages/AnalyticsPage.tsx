@@ -201,12 +201,6 @@ export function AnalyticsPage() {
         </>
       )}
 
-      {partialError && (
-        <div className="analytics-inline-alert" role="status">
-          Some sections could not be refreshed. Showing the latest available results.
-        </div>
-      )}
-
       {/* Summary Cards */}
       {data && data.total_runs > 0 && (
         <>
