@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import { AlertTriangle, BookOpen } from 'lucide-react';
 import { EmptyState } from './EmptyState';
 
 interface ProjectContextGateProps {
@@ -19,36 +18,29 @@ export function ProjectContextGate({
   secondaryAction,
 }: ProjectContextGateProps) {
   const navigate = useNavigate();
-  const Icon = invalidProjectId ? AlertTriangle : BookOpen;
   const title = invalidProjectId
-    ? 'That project link is no longer available.'
-    : `Choose a project to continue in ${surfaceLabel}.`;
+    ? `${surfaceLabel} project link is no longer available.`
+    : `${surfaceLabel} requires an active project.`;
   const detail = message
     ?? (invalidProjectId
-      ? `The project "${invalidProjectId}" is not available in this workspace anymore. Choose another project to keep writing.`
-      : `${surfaceLabel} needs an active project. Choose one below, or create a new project before you continue.`);
+      ? `The project "${invalidProjectId}" is not available in this workspace. This surface stays blocked until you choose another project.`
+      : `Choose a project to continue. This surface stays blocked until project context is available.`);
 
   return (
-    <div className="card">
-      <div className="card-body">
-        <EmptyState
-          variant={invalidProjectId ? 'error' : 'empty'}
-          icon={Icon}
-          title={title}
-          detail={detail}
-          action={{
-            label: 'Choose a project',
-            onClick: () => navigate('/projects'),
-          }}
-        />
-        {secondaryAction && (
-          <div className="flex" style={{ justifyContent: 'center', marginTop: '0.75rem' }}>
-            <button className="btn btn-secondary" onClick={secondaryAction.onClick}>
-              {secondaryAction.label}
-            </button>
-          </div>
-        )}
-      </div>
+    <div style={{ display: 'grid', gap: '0.75rem' }}>
+      <EmptyState
+        variant="blocked"
+        title={title}
+        message={detail}
+        action={{ label: 'Choose a project', onClick: () => navigate('/projects') }}
+      />
+      {secondaryAction && (
+        <div className="flex gap-2" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button className="btn btn-secondary" onClick={secondaryAction.onClick}>
+            {secondaryAction.label}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

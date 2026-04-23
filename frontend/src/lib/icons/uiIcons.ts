@@ -34,12 +34,13 @@ export const BLUEPRINT_SECTION_ICONS: Record<BlueprintSectionIconKey, LucideIcon
   revision_guardrails: Shield,
 };
 
-export type EmptyStateVariantIconKey = 'empty' | 'error' | 'partial';
+export type EmptyStateVariantIconKey = 'empty' | 'error' | 'partial' | 'blocked';
 
 export const EMPTY_STATE_VARIANT_ICONS: Record<EmptyStateVariantIconKey, LucideIcon> = {
   empty: Inbox,
   error: AlertTriangle,
   partial: Search,
+  blocked: AlertTriangle,
 };
 
 export type SetupModeIconKey = 'hybrid' | 'quick_draft';

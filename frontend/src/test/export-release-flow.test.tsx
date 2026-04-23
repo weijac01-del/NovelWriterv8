@@ -1894,7 +1894,7 @@ describe('No-regression checks', () => {
     );
 
     expect(
-      await screen.findByText('Choose a project to continue in Export.'),
+      await screen.findByText('Export requires an active project.'),
     ).toBeInTheDocument();
   });
 });

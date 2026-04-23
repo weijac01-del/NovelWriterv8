@@ -86,10 +86,10 @@ describe('project context gates', () => {
     renderWithProviders(page, ['/test?project_id=PROJ-MISSING'], { project: null });
 
     expect(surface).toBeTruthy();
-    expect(await screen.findByText('That project link is no longer available.')).toBeInTheDocument();
+    expect(await screen.findByText(`${surface} project link is no longer available.`)).toBeInTheDocument();
     expect(
       screen.getByText(
-        'The project "PROJ-MISSING" is not available in this workspace anymore. Choose another project to keep writing.',
+        'The project "PROJ-MISSING" is not available in this workspace. This surface stays blocked until you choose another project.',
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Choose a project' })).toBeInTheDocument();

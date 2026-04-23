@@ -298,7 +298,7 @@ describe('dashboard project context behavior', () => {
     );
 
     expect(
-      await screen.findByText('Choose a project to continue in Project Overview.'),
+      await screen.findByText('Project Overview requires an active project.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Choose a project' })).toBeInTheDocument();
     expect(getRuns).not.toHaveBeenCalled();
@@ -318,10 +318,10 @@ describe('dashboard project context behavior', () => {
 
     await waitFor(() => expect(getProject).toHaveBeenCalledWith('PROJ-MISSING'));
     expect(
-      await screen.findByText('That project link is no longer available.'),
+      await screen.findByText('Project Overview project link is no longer available.'),
     ).toBeInTheDocument();
     expect(
-      screen.getByText('The project "PROJ-MISSING" is not available in this workspace anymore. Choose another project to keep writing.'),
+      screen.getByText('The project "PROJ-MISSING" is not available in this workspace. This surface stays blocked until you choose another project.'),
     ).toBeInTheDocument();
   });
 
