@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "diction_false_note",
+  "downstream_uses": [
+    "prosodic_audit",
+    "cadence_rebuild",
+    "voice_consistency_check"
+  ],
+  "family": "repair_precedents",
+  "label": "Diction False Note \u2014 Medium",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Cadence authenticity variant: Adds coverage for prosodic and rhythmic diction false notes at medium severity, addressing sentence-level music and breath-unit organization.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-DICT-MEDIUM2-CADENCE-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "repair_diction",
+    "Verify that repaired passages exhibit appropriate rhythmic patterns for their voice and situation.",
+    "Check that character-specific cadence signatures remain consistent."
+  ],
+  "source_record_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-MEDIUM2-CADENCE-V2.json",
+  "summary": "Cadence authenticity: Enables targeted repair of rhythmic and prosodic mismatches without requiring full semantic reconstruction.",
+  "support_strength": "high"
+}

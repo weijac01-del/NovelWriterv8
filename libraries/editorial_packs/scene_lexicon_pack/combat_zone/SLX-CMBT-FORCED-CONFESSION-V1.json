@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-DERAIL-V1",
+      "record_id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
       "rationale": "Combat interrogation often involves confession derailment patterns where detainees resist disclosure; this pattern guides authentic dynamics."
     },
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-TRAP-V1",
+      "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
       "rationale": "Combat interrogation often employs question trap patterns to elicit information; this pattern guides authentic questioning dynamics."
     }

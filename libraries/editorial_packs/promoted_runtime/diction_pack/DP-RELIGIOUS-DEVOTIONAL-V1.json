@@ -29,7 +29,7 @@
     "devotional scenes mimic occult instruction with steps, seals, or taboo permissions as their primary engine",
     "balanced"
   ],
-  "source_record_path": "libraries\\editorial_packs\\diction_pack\\religious\\DP-RELIGIOUS-DEVOTIONAL-V1.json",
+  "source_record_path": "libraries/editorial_packs/diction_pack/religious/DP-RELIGIOUS-DEVOTIONAL-V1.json",
   "summary": "Keep devotional language sincere, communal, and morally situated so sacred speech remains pastoral rather than procedural or occult.",
   "support_strength": "high"
 }

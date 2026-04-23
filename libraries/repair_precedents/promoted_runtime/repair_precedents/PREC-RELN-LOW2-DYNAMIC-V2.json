@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "relational_incoherence",
+  "downstream_uses": [
+    "dynamic_audit",
+    "transition_support",
+    "organic_validation"
+  ],
+  "family": "repair_precedents",
+  "label": "Relational Incoherence \u2014 Low",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Relational dynamics variant: Adds coverage for subtle relationship evolution incoherence at low severity, addressing organic relationship development and transition support.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-RELN-LOW2-DYNAMIC-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "patch_text",
+    "Verify that each relationship state transition is supported by demonstrated interaction.",
+    "Check that relational development velocity matches established character psychology."
+  ],
+  "source_record_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-LOW2-DYNAMIC-V2.json",
+  "summary": "Relational dynamics: Enables targeted repair of unearned relationship transitions through interaction enhancement rather than state assertion.",
+  "support_strength": "medium"
+}

@@ -29,7 +29,7 @@
     "legal scenes use notice-of-action or intake vocabulary instead of evidentiary timing and witness utility",
     "layered"
   ],
-  "source_record_path": "libraries\\editorial_packs\\diction_pack\\legal\\DP-LEGAL-TRIAL-PREP-V1.json",
+  "source_record_path": "libraries/editorial_packs/diction_pack/legal/DP-LEGAL-TRIAL-PREP-V1.json",
   "summary": "Preserve trial-prep leverage talk and evidentiary timing so legal scenes sound like strategy under rules, not like administration or theory.",
   "support_strength": "high"
 }

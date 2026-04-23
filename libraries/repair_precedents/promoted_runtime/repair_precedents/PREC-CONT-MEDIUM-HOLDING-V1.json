@@ -27,7 +27,7 @@
     "Confirm every exposed state reference in the holding cluster now points to the same chronology.",
     "Check that no callback, time jump, or inventory mention still cites the pre-fix state."
   ],
-  "source_record_path": "libraries\\repair_precedents\\continuity_drift\\PREC-CONT-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-MEDIUM-HOLDING-V1.json",
   "summary": "Chronology triage: Turns the defect into a handoff-ledger reconciliation pass with an explicit edge, last-correct beat, and first-stale beat.",
   "support_strength": "medium"
 }

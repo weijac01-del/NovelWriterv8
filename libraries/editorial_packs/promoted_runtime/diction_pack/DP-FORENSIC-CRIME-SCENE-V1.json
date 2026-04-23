@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "forensic",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Forensic \u2014 crime scene documentation and chain of custody",
+  "provenance": {
+    "method": "content_expansion_diction_forensic_processing",
+    "notes": "New domain addition filling forensic crime-scene gap with real documentation and chain-of-custody language distinct from detective investigation or lab analysis.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-FORENSIC-CRIME-SCENE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "chain of custody",
+    "contamination",
+    "forensic scenes rely on dramatic analysis monologues while never showing the methodical collection and documentation steps",
+    "lean"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/forensic/DP-FORENSIC-CRIME-SCENE-V1.json",
+  "summary": "Keep forensic processing specific to evidence handling, contamination protocols, and documentation rigor without collapsing into generic police jargon.",
+  "support_strength": "high"
+}

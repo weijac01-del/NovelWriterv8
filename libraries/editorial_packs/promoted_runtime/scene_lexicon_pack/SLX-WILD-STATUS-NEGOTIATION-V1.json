@@ -28,7 +28,7 @@
     "The opening usable move should put a concession or proof token on the table because distance, weather noise, and terrain misread let a bad call look briefly plausible decides what rank movement even looks like.",
     "Social leverage here should come from the fact that let the side who makes retraction most expensive control the bargain because the person who best reads ground, weather, or route viability controls the pressure."
   ],
-  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\wilderness_exposure\\SLX-WILD-STATUS-NEGOTIATION-V1.json",
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-STATUS-NEGOTIATION-V1.json",
   "summary": "Status negotiation in wilderness exposure terrain should read as impossible to transplant because terrain, weather, and exposure keep changing what counts as a survivable decision changes the scene from the moment characters must rank shift requires enforceable concession artifact.",
   "support_strength": "medium"
 }

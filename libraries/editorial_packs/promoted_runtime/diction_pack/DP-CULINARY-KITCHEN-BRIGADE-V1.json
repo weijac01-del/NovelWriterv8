@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "culinary",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Culinary \u2014 kitchen brigade and service pressure",
+  "provenance": {
+    "method": "content_expansion_diction_culinary_kitchen",
+    "notes": "New domain addition filling culinary kitchen gap with real brigade coordination and service-pressure language distinct from generic workplace conflict or creative cooking monologue.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-CULINARY-KITCHEN-BRIGADE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "fire",
+    "all day",
+    "kitchen scenes rely on generic workplace conflict while never showing station coordination and fire-timing calls",
+    "lean"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/culinary/DP-CULINARY-KITCHEN-BRIGADE-V1.json",
+  "summary": "Keep kitchen language specific to station coordination, timing calls, and quality control without collapsing into generic workplace stress.",
+  "support_strength": "high"
+}

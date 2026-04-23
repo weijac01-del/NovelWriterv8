@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
       "relation": "interaction_pattern",
       "rationale": "Combat false reassurance often functions as false alignment between leaders and led; this pattern guides authentic dynamics of maintained optimism."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-COMMANDING-V1",
+      "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
       "relation": "voice_support",
       "rationale": "Combat false reassurance is often delivered through commanding voice archetypes that project confidence and authority."
     }

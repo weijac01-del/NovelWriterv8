@@ -74,7 +74,7 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "DP-RELIGIOUS-DEVOTIONAL-V1 is the right register anchor because scenes in managing worldly intrusion while maintaining contemplative discipline call for a lexicon that can carry terms like observance, interval, and vow without sounding imported from another family.",
+      "rationale": "Monastic restraint treats interruption as a violation of sacred rhythm rather than mere inconvenience, requiring vocabulary that marks time, obligation, and consecrated practice as structural rather than ornamental. DP-RELIGIOUS-DEVOTIONAL-V1 grounds this voice in observance, interval, and vow—precision language of regulated religious life—keeping it distinct from confessional or pastoral voices where mercy and doctrinal tension dominate.",
       "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
       "relation": "supports_register"
     },

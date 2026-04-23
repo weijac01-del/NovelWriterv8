@@ -53,7 +53,7 @@
     },
     {
       "family": "diction_pack",
-      "record_id": "DP-BUREAUCRATIC-COMMAND-BRIEF-V1",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "terminology_support",
       "rationale": "Liminal urgent instruction requires transit terminology—boarding procedures, connection protocols, documentation requirements—that distinguishes institutional communication."
     }

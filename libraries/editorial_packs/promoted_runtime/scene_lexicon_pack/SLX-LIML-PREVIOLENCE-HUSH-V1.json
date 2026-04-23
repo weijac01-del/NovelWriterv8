@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 previolence hush",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on institutional information containment in transit infrastructure.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-PREVIOLENCE-HUSH-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The controlled environment of transit operations\u2014monitoring screens, communication equipment, status boards\u2014that materialize institutional knowledge",
+    "The contrast between the calm of administrative spaces and the crowding or conditions visible in transit areas",
+    "Open with the knowledge of systemic problems and the decision to contain rather than disclose, establishing the stakes of the hush.",
+    "Institutional authorities hold knowledge and the power to disclose or contain; their decisions shape whether transit persons can protect themselves."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-PREVIOLENCE-HUSH-V1.json",
+  "summary": "Liminal previolence hush is the suppression of information about systemic failures, capacity constraints, or dangerous conditions in transit infrastructure\u2014airports, borders, processing facilities\u2014where disclosure would disrupt throughput and institutional authority, leaving persons in transit unaware of risks.",
+  "support_strength": "high"
+}

@@ -27,7 +27,7 @@
     "Walk the tempo cascade map and confirm downstream beats now inherit the corrected pace choice.",
     "Check for secondary whiplash where one propagated timing fix collides with another scene objective."
   ],
-  "source_record_path": "libraries\\repair_precedents\\pacing_distortion\\PREC-PACE-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-HIGH2-CASCADE-V1.json",
   "summary": "Tempo weight: Frames the defect as pulse propagation through dependent reveals, transitions, and aftermath beats rather than as generic scene drag.",
   "support_strength": "high"
 }

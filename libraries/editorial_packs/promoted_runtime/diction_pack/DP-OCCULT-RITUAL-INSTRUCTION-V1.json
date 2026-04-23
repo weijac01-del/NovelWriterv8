@@ -30,7 +30,7 @@
     "occult scenes sound like generic prayer meetings with no taboo, sequence, or named-force discipline",
     "layered"
   ],
-  "source_record_path": "libraries\\editorial_packs\\diction_pack\\occult\\DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
+  "source_record_path": "libraries/editorial_packs/diction_pack/occult/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
   "summary": "Keep ritual instruction procedural, taboo-aware, and materially anchored so occult scenes sound like rule-bound practice rather than generic spirituality.",
   "support_strength": "high"
 }

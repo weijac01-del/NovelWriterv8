@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
       "relation": "interaction_pattern",
       "rationale": "Liminal false reassurance often functions as false alignment between institutional representatives and waiting persons; this pattern guides authentic dynamics."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-MANIPULATIVE-SOFT-CONTROL-V1",
+      "record_id": "VP-MSC-PATRON-V1",
       "relation": "voice_support",
       "rationale": "Liminal reassurance often employs manipulative soft-control voices that soothe anxiety while maintaining institutional control."
     }

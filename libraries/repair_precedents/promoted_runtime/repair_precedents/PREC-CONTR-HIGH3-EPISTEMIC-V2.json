@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "contradiction",
+  "downstream_uses": [
+    "knowledge_state_audit",
+    "knowledge_repair",
+    "irony_preservation_check"
+  ],
+  "family": "repair_precedents",
+  "label": "Contradiction \u2014 High",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Epistemic layering variant: Adds coverage for character knowledge-state contradictions at high severity, addressing epistemic boundary violations in multi-scene information flow.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-CONTR-HIGH3-EPISTEMIC-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "patch_text",
+    "Verify that every knowledge claim can be traced to a legitimate acquisition path.",
+    "Check that ignorance boundaries remain intact where required for plot mechanics."
+  ],
+  "source_record_path": "libraries/repair_precedents/contradiction/PREC-CONTR-HIGH3-EPISTEMIC-V2.json",
+  "summary": "Epistemic layering: Enables targeted repair of knowledge-state contradictions while preserving dramatic irony and suspense mechanisms.",
+  "support_strength": "high"
+}

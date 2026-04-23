@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "exhausted_caretaker",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Exhausted caretaker \u2014 veteran teacher",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for exhausted_caretaker family. Added to expand downstream usability for educational and institutional scenarios requiring pedagogical care distinct from household or medical triage contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-EXH-TEACHER-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "growth-trajectory reminders",
+    "behavioral-narrative reframes",
+    "institutional-abuse tallying",
+    "Teacher exhausted voice: depleted but persistent belief in student capability."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/exhausted_caretaker/VP-EXH-TEACHER-V1.json",
+  "summary": "Stress reveals fatigue through repetitive scaffolding offers and lowered expectation thresholds.",
+  "support_strength": "high"
+}

@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "spiritually_restrained",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Spiritually restrained \u2014 cloistered adherent",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for spiritually_restrained family. Added to expand downstream usability for monastic and cloistered scenarios requiring contemplative discipline distinct from confessor or secular-vowed contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-SPR-MONASTIC-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "liturgical rhythm fragments",
+    "contemplative interval",
+    "world-temptation resistance",
+    "Monastic restrained voice: sacred silence as protective vessel."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/spiritually_restrained/VP-SPR-MONASTIC-V1.json",
+  "summary": "Stress compresses to rule-citation and withdrawal to cell/sanctuary.",
+  "support_strength": "high"
+}

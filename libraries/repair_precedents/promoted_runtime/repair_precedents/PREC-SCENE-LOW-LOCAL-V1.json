@@ -27,7 +27,7 @@
     "Verify the repaired beat now contains a real obstacle, cost, or countdown response.",
     "Check that the character\u2019s move changes the pressure state instead of bouncing off inert prose."
   ],
-  "source_record_path": "libraries\\repair_precedents\\scene_pressure_failure\\PREC-SCENE-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-LOW-LOCAL-V1.json",
   "summary": "Pressure engine: Treats the defect as one missing-cost repair point instead of a general scene-intensity complaint.",
   "support_strength": "medium"
 }

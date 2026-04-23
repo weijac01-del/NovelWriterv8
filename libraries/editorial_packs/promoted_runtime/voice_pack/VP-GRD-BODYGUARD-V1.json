@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "guarded_loyalist",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Guarded loyalist \u2014 protective agent",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for guarded_loyalist family. Added to expand downstream usability for protection and security scenarios requiring close-protection discipline distinct from military or subordinate contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-GRD-BODYGUARD-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "environmental scans",
+    "proximity-position checks",
+    "threat-vector scanning",
+    "Bodyguard guarded voice: protective vigilance and risk containment."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/guarded_loyalist/VP-GRD-BODYGUARD-V1.json",
+  "summary": "Stress collapses to movement commands, perimeter checks, and extraction readiness.",
+  "support_strength": "high"
+}

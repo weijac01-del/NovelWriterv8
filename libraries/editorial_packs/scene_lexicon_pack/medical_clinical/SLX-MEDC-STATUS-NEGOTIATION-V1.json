@@ -53,13 +53,13 @@
     },
     {
       "family": "diction_pack",
-      "record_id": "DP-BUREAUCRATIC-COMMAND-BRIEF-V1",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "terminology_support",
       "rationale": "Status negotiation in medical settings involves bureaucratic and institutional language that signals authority and challenges."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-COMMANDING-V1",
+      "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
       "relation": "voice_support",
       "rationale": "Medical hierarchy is often performed through commanding voice archetypes that assert and defend status."
     }

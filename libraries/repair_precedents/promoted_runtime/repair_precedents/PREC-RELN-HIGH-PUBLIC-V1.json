@@ -28,7 +28,7 @@
     "Test the repaired exchange for reader-visible social truth: every reaction should now feel earned by history and pressure.",
     "Check that visible gestures, refusals, concessions, and interiority all align with the same bond state."
   ],
-  "source_record_path": "libraries\\repair_precedents\\relational_incoherence\\PREC-RELN-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-HIGH-PUBLIC-V1.json",
   "summary": "Bond logic: Treats the defect as public social-price repair, where the scene must visibly charge the bond what history requires.",
   "support_strength": "high"
 }

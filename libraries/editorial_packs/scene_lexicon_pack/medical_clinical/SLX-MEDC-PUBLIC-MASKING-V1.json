@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
       "relation": "interaction_pattern",
       "rationale": "Public masking often functions as false alignment between institutional representatives and the public; this pattern guides authentic dynamics of maintained performance."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-MANIPULATIVE-SOFT-CONTROL-V1",
+      "record_id": "VP-MSC-PATRON-V1",
       "relation": "voice_support",
       "rationale": "Institutional representatives maintaining public masks often adopt manipulative soft-control voices that soothe while concealing."
     }

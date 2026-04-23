@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "combat_zone",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Combat Zone \u2014 public masking",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on information warfare and the collision between operational and information strategy.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CMBT-PUBLIC-MASKING-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The staged backdrop of press briefings\u2014flags, maps, podium\u2014contrasted with the chaotic reality visible at the edges",
+    "The performance of confidence in voices that may not match the intelligence being briefed",
+    "Open with the operational reality and the narrative requirement, establishing the gap between them.",
+    "Military public affairs holds authority over official narrative but is constrained by events, embedded media, and unauthorized disclosure."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-PUBLIC-MASKING-V1.json",
+  "summary": "Combat public masking is the projection of military effectiveness, popular support, or operational success to civilian populations, media, and political audiences when internal reality is less favorable, where information warfare and tactical operations intersect.",
+  "support_strength": "high"
+}

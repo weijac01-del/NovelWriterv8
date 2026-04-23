@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "concession_under_threat",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Concession Under Threat \u2014 a junior officer concedes to senior's unreasonable demand while invoking institutional honor codes",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-STATUS-ASYMMETRY-V1 expanding pattern family with status-constraint mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-STATUS-ASYMMETRY-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a lower-status character concedes to higher-status threat while leveraging the status gap to constrain threatening party's use of concession",
+    "the yielding party must concede while leveraging status gap to constrain how the threatening party can use the concession without reputational damage",
+    "The status asymmetry can involve formal rank, informal reputation, or institutional position."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/PPP-CONCEDE-STATUS-ASYMMETRY-V1.json",
+  "summary": "A character of lower status concedes to threat from higher-status party while leveraging the status gap itself as constraint; the concession terms are framed as beneath the higher-status party's dignity to enforce or as creating reputational risk for the superior.",
+  "support_strength": "high"
+}

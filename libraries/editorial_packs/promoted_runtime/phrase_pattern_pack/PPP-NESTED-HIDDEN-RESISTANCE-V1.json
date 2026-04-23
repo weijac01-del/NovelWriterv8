@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 appealing to multiple oversight bodies while organizing workplace resistance",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-HIDDEN-RESISTANCE-V1 expanding pattern family with concealed-resistance mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-HIDDEN-RESISTANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character appeals to multiple authorities while concealing resistance that the authorities cannot coordinate against",
+    "the multiple authority appeals must provide cover for concealed resistance that authorities cannot coordinate to detect or suppress",
+    "The hidden resistance can involve organizing, resource mobilization, or alliance formation unknown to all authorities."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-HIDDEN-RESISTANCE-V1.json",
+  "summary": "A character appeals to overlapping authorities while concealing active resistance channels from all of them; the nested appeals create cover for concealed opposition that authorities cannot coordinate to suppress.",
+  "support_strength": "high"
+}

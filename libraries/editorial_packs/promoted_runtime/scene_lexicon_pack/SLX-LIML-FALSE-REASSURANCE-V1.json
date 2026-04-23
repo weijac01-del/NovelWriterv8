@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 false reassurance",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on institutional expectation management in liminal waiting contexts.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-FALSE-REASSURANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The institutional calm of waiting areas\u2014soothing colors, piped music, informational displays\u2014that materialize reassurance regardless of actual conditions",
+    "The visible anxiety of others in the liminal space that contradicts official optimism",
+    "Open with the institutional need for orderly throughput and the gap between that need and actual transition probabilities, establishing the stakes of reassurance.",
+    "Institutional representatives hold the power to shape expectations but are constrained by policy, information limitations, and the need to maintain orderly throughput."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-FALSE-REASSURANCE-V1.json",
+  "summary": "Liminal false reassurance is the maintenance of calm, progress narratives, or favorable expectations in transitional spaces where persons are suspended between states, where the reassurance serves institutional throughput rather than accurate expectation-setting.",
+  "support_strength": "high"
+}

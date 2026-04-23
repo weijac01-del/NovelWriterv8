@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 appealing to court with imminent deadline to pressure administrative body response",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-CLOCK-PRESSURE-V1 expanding pattern family with deadline-differential mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-CLOCK-PRESSURE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "nested authority appeal dynamic where deadline differences across jurisdictions create forum-shopping leverage.",
+    "the key move is deadline compression that punishes delay acts as the active pressure source; the scene cannot progress without choosing which authority's timeline governs.",
+    "Adapt setting, but keep the clock pressure trigger as the decisive pressure driver."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-CLOCK-PRESSURE-V1.json",
+  "summary": "A character exploits deadline differences between overlapping authorities, using time pressure from one jurisdiction to force expedited favorable response from another; the clock differential becomes forum-shopping leverage.",
+  "support_strength": "high"
+}

@@ -73,7 +73,7 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "DP-MILITARY-COMMAND-BRIEF-V1 is the right register anchor because scenes in managing principal's risk exposure during active threat call for a lexicon that can carry terms like perimeter, contact, and clear without sounding imported from another family.",
+      "rationale": "Close-protection work demands precision language where ambiguity costs lives—extraction timing, threat severity, and contact reporting must be communicated without negotiation. DP-MILITARY-COMMAND-BRIEF-V1 supplies objective-driven vocabulary and contingency framing that anchors the bodyguard voice in operational accountability rather than emotional loyalty, preventing drift into narrative-companion or deference registers.",
       "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "supports_register"
     },

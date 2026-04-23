@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-TRAP-V1",
+      "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
       "rationale": "Liminal evidence search often involves questioning that traps persons in contradictions or reveals deception; this pattern guides authentic dynamics."
     },
     {
       "family": "diction_pack",
-      "record_id": "DP-BUREAUCRATIC-COMMAND-BRIEF-V1",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "terminology_support",
       "rationale": "Liminal evidence search requires bureaucratic terminology—document categories, verification procedures, exception protocols—that distinguishes administrative processing."
     }

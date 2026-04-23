@@ -28,7 +28,7 @@
     "Confirm Blueprint truth, planning documents, prose, and runtime references now encode the same canon fact.",
     "Check that no governing document still grants authority to the discarded contradiction branch."
   ],
-  "source_record_path": "libraries\\repair_precedents\\contradiction\\PREC-CONTR-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/contradiction/PREC-CONTR-CRITICAL-GLOBAL-V1.json",
   "summary": "Canon split: Treats fact ownership, canon branch selection, reaction logic, and consequence alignment as a baseline authority crisis rather than a content-editing task.",
   "support_strength": "high"
 }

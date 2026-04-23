@@ -1,0 +1,30 @@
+{
+  "coverage_bucket": "world_rule_breach",
+  "downstream_uses": [
+    "interaction_audit",
+    "rule_refinement",
+    "emergent_validation"
+  ],
+  "family": "repair_precedents",
+  "label": "World Rule Breach \u2014 High",
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Rule consistency variant: Adds coverage for world rule breach at the interaction and emergent-effect level at high severity, addressing consistency problems that arise from rule combination rather than individual rule violation.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-WORLD-HIGH3-CONSISTENCY-V2",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "rebuild_world",
+    "Verify that rule interactions produce coherent emergent outcomes.",
+    "Check that cumulative rule applications maintain narrative logic."
+  ],
+  "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-HIGH3-CONSISTENCY-V2.json",
+  "summary": "Rule consistency: Enables targeted repair of emergent contradiction and cumulative effect violations.",
+  "support_strength": "high"
+}

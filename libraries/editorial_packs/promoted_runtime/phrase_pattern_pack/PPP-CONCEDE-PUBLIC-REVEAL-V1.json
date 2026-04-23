@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "concession_under_threat",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Concession Under Threat \u2014 a public figure concedes to scandal allegations before press",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-PUBLIC-REVEAL-V1 expanding pattern family with public-witness mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-PUBLIC-REVEAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "concession under threat dynamic where public witness exposure constrains threatening party's future interpretation of conceded terms.",
+    "the key move is public witness exposure that constrains threatening party interpretation; the scene cannot progress without choosing how audience becomes accountability mechanism.",
+    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/PPP-CONCEDE-PUBLIC-REVEAL-V1.json",
+  "summary": "A character concedes under threat before witnesses, using the public context to extract accountability terms or create audience expectations that constrain the threatening party's future behavior; the public becomes witness and constraint.",
+  "support_strength": "high"
+}

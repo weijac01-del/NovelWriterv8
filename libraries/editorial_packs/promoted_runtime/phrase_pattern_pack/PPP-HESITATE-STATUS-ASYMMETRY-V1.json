@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "strategic_hesitation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Strategic Hesitation \u2014 junior associate delays response to senior partner's request to demonstrate independent judgment",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-STATUS-ASYMMETRY-V1 expanding pattern family with status-differential mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-STATUS-ASYMMETRY-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a lower-status character hesitates to demonstrate independence from higher-status urgency and constrain temporal expectations",
+    "the hesitation must demonstrate lower-status independence and constrain higher-status party's temporal expectations",
+    "The status asymmetry can involve formal rank, institutional position, or informal reputation."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/PPP-HESITATE-STATUS-ASYMMETRY-V1.json",
+  "summary": "A character leverages status difference through hesitation, using the pause to force higher-status party to accommodate lower-status timing or to demonstrate lower-status party's independence from higher-status urgency.",
+  "support_strength": "high"
+}

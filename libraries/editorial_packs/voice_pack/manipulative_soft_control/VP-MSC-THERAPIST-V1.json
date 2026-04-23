@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Manipulative soft control — therapeutic counselor",
+  "archetype_label": "Manipulative soft-control — therapeutic counselor",
   "cadence_profile": {
     "interruption_style": "reflective-mirroring prompts interruptions under pressure",
     "pause_style": "breakthrough-waiting silences pauses when recalibrating",
     "sentence_shape": "insight-seeding questions with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Manipulative soft control — therapeutic counselor is a reusable voice-control record for steering client toward revelation while maintaining therapeutic frame with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Manipulative soft-control — therapeutic counselor is a reusable voice-control record for steering client toward revelation while maintaining therapeutic frame with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "insight-seeding questions",
     "breakthrough-waiting silences",

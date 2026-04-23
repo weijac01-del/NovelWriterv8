@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "liminal_transitional",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Liminal Transitional \u2014 urgent instruction",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on the communication dynamics of urgent direction in degraded transit conditions.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-LIML-URGENT-INSTRUCTION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The competing sounds of transit environments\u2014announcements in multiple languages, equipment alarms, crowd noise\u2014that degrade communication",
+    "The visual compression of crisis points\u2014departure boards showing final calls, queue lengths, distance to gates\u2014that create urgency",
+    "Open with the critical juncture and the formulation of instruction, establishing what must be communicated under degraded conditions.",
+    "Instruction givers hold authoritative information but are constrained by time, channel, and the recipient's capacity; they may repeat, simplify, or abandon."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/liminal_transitional/SLX-LIML-URGENT-INSTRUCTION-V1.json",
+  "summary": "Liminal urgent instruction is the transmission of critical direction to persons in transit when normal communication channels are disrupted, when recipients are in states of exhaustion or disorientation, or when the instruction itself determines whether transition succeeds or fails.",
+  "support_strength": "high"
+}

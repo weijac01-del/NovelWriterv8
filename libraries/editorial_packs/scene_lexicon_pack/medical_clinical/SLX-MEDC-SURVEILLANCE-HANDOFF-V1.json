@@ -47,13 +47,13 @@
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REPAIR-REENTRY-V1",
+      "record_id": "PPP-REPAIR-CHECKBACK-V1",
       "relation": "interaction_pattern",
       "rationale": "Medical handoffs often require repair and re-entry when information is missing or incorrect; this pattern guides authentic recovery dynamics."
     },
     {
       "family": "diction_pack",
-      "record_id": "DP-MEDICAL-COMMAND-BRIEF-V1",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
       "relation": "terminology_support",
       "rationale": "Medical handoffs have specific terminology—SBAR, handoff protocols, sign-out procedures—that distinguishes clinical transfers."
     },

@@ -28,7 +28,7 @@
     "Confirm Blueprint arcs, planning packets, and prose scenes now agree on the baseline state of each major relationship.",
     "Check that no governing document still encodes the broken trust or debt logic."
   ],
-  "source_record_path": "libraries\\repair_precedents\\relational_incoherence\\PREC-RELN-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-CRITICAL-GLOBAL-V1.json",
   "summary": "Bond logic: Defines how project-wide relationship authority must be reset before dependent chapters can be trusted again.",
   "support_strength": "high"
 }

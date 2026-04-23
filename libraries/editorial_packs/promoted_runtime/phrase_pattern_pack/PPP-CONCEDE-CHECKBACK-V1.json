@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "concession_under_threat",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Concession Under Threat \u2014 securing revisitable verification during forced concession",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-CHECKBACK-V1 expanding pattern family with verification-mechanism mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-CHECKBACK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a character yields to immediate threat while securing a revisitable verification mechanism that creates future accountability",
+    "the threatening party demands immediate compliance while the yielding party must secure a revisitable record that constrains future interpretation of the concession",
+    "The checkback mechanism can range from written confirmation to third-party witness to recorded acknowledgment."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/PPP-CONCEDE-CHECKBACK-V1.json",
+  "summary": "A character yields under pressure but inserts a verification mechanism that forces the threatening party to confirm the concession's terms in a revisitable form; the checkback creates future accountability by making the threat itself auditable.",
+  "support_strength": "high"
+}

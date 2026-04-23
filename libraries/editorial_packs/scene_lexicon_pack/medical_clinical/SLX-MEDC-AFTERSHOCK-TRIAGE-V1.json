@@ -59,7 +59,7 @@
     },
     {
       "family": "diction_pack",
-      "record_id": "DP-MEDICAL-COMMAND-BRIEF-V1",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
       "relation": "terminology_support",
       "rationale": "Medical diction provides the precise terminology that distinguishes authentic clinical triage from generic crisis management."
     }

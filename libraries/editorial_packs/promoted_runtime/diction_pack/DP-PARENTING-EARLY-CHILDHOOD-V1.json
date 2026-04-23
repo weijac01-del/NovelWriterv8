@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "parenting",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Parenting \u2014 early childhood care and developmental guidance",
+  "provenance": {
+    "method": "content_expansion_diction_parenting_early_childhood",
+    "notes": "New domain addition filling early-childhood parenting gap with real care-routine and developmental-scaffolding language distinct from sentimental domesticity or clinical control.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-PARENTING-EARLY-CHILDHOOD-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "nap",
+    "snack",
+    "parenting scenes rely on sentimental domestic description while never showing routine negotiation and safety vigilance",
+    "balanced"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/parenting/DP-PARENTING-EARLY-CHILDHOOD-V1.json",
+  "summary": "Keep early parenting specific to safety vigilance, developmental moment, and care routine without collapsing into sentimental domesticity or child-management jargon.",
+  "support_strength": "high"
+}

@@ -27,7 +27,7 @@
     "Walk the cascade map and confirm every downstream reuse now inherits the corrected register logic.",
     "Check that no later beat still relies on the obsolete false-note term family or diluted jargon pattern."
   ],
-  "source_record_path": "libraries\\repair_precedents\\diction_false_note\\PREC-DICT-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-HIGH2-CASCADE-V1.json",
   "summary": "Lexicon truth: Frames the defect as term-family contagion through dependent beats rather than as generic branch infection prose.",
   "support_strength": "high"
 }

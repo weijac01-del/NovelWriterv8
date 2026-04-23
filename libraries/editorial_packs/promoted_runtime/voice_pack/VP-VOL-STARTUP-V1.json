@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "volatile_dominance-seeker",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Volatile dominance-seeker \u2014 startup founder",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for volatile_dominance_seeker family. Added to expand downstream usability for startup and business scenarios requiring equity-narrative control distinct from gang or warlord contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-VOL-STARTUP-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "growth-metric declarations",
+    "pivot-declaration",
+    "runway-anxiety calculation",
+    "Founder volatile voice: narrative control and equity dominance."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/volatile_dominance_seeker/VP-VOL-STARTUP-V1.json",
+  "summary": "Stress collapses to ownership-threat displays and narrative-revision tantrums.",
+  "support_strength": "high"
+}

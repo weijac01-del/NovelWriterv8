@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that repaired thread convergence points maintain dramatic integrity under converging narrative pressure.",
-      "record_id": "SLX-CERM-CONVERGENCE-POINT-V1",
+      "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
       "rationale": "Supports threading signals that help readers track which narrative line they are following.",
-      "record_id": "PPP-THREAD-ANCHOR-PHRASE-V1",
+      "record_id": "PPP-ALIGN-CHECKBACK-V1",
       "relation": "repair_alignment_reference"
     }
   ],

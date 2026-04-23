@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "combat_zone",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Combat Zone \u2014 urgent instruction",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the communication dynamics of urgent tactical direction under fire.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CMBT-URGENT-INSTRUCTION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The competing sounds of weapons fire, explosions, engine noise, and radio traffic that degrade auditory communication",
+    "The visual compression of combat\u2014smoke, dust, muzzle flash, movement\u2014that limits visibility and comprehension",
+    "Open with the tactical crisis and the formulation of instruction, establishing what must be communicated under degraded conditions.",
+    "Instruction givers hold tactical knowledge and command authority but are constrained by communication degradation and the receiver's capacity under fire."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-URGENT-INSTRUCTION-V1.json",
+  "summary": "Combat urgent instruction is the transmission of critical tactical direction under fire, where communication clarity, chain of command, and the capacity of receivers to execute amid chaos become matters of immediate survival and mission success.",
+  "support_strength": "high"
+}

@@ -36,13 +36,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use this scene context to verify that repaired promise-payoff timing creates appropriate dramatic effect.",
-      "record_id": "SLX-CERM-PROMISE-FULFILL-V1",
+      "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
       "rationale": "Supports promise management through templates for setup signaling and payoff preparation.",
-      "record_id": "PPP-PROMISE-SETUP-V1",
+      "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
       "relation": "repair_alignment_reference"
     }
   ],

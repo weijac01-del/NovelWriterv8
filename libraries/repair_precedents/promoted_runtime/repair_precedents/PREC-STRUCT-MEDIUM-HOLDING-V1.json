@@ -27,7 +27,7 @@
     "Validate that every beat in the holding run now has a distinct structural role.",
     "Check that setup, turn, and consequence appear in a legible order across the local sequence."
   ],
-  "source_record_path": "libraries\\repair_precedents\\structure_beat_mismatch\\PREC-STRUCT-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-MEDIUM-HOLDING-V1.json",
   "summary": "Beat slotting: Turns the defect into job-corridor reconstruction instead of generic containment rhetoric.",
   "support_strength": "medium"
 }

@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "medical_clinical",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Medical Clinical \u2014 surveillance handoff",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the vulnerability and accountability of clinical responsibility transfer.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-MEDC-SURVEILLANCE-HANDOFF-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The rustle of paperwork being signed, initialed, and exchanged as tangible markers of responsibility transfer",
+    "The physical positioning as one party steps back and another steps forward around the patient or subject",
+    "Open with the preparation for handoff, establishing what is known, what is documented, and what is at risk in the transfer.",
+    "Transferring parties hold current knowledge and established relationships but are losing authority; they may share generously, selectively, or obstructively."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/medical_clinical/SLX-MEDC-SURVEILLANCE-HANDOFF-V1.json",
+  "summary": "Medical surveillance handoff is the transfer of monitoring responsibility for a patient\u2014whether clinical observation, legal custody, or protective watch\u2014from one party to another, where the exchange itself becomes a moment of vulnerability, accountability negotiation, and potential information loss.",
+  "support_strength": "high"
+}

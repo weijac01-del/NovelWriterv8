@@ -1,0 +1,31 @@
+{
+  "coverage_bucket": "nested_authority_appeal",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Nested Authority Appeal \u2014 publicly appealing to multiple government agencies simultaneously before press",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-PUBLIC-REVEAL-V1 expanding pattern family with public-witness mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-PUBLIC-REVEAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "nested authority appeal dynamic where public witness exposure constrains multiple authorities' private flexibility.",
+    "the key move is public witness exposure that constrains authorities' options; the scene cannot progress without choosing how audience becomes accountability mechanism across jurisdictions.",
+    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver."
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/PPP-NESTED-PUBLIC-REVEAL-V1.json",
+  "summary": "A character appeals to overlapping authorities in public context, using audience witness to force authorities into consistent public positions and prevent private deal-making that would disadvantage the appealing party.",
+  "support_strength": "high"
+}

@@ -14,7 +14,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONT-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH-PUBLIC-V1.json",
           "summary": "Chronology triage: Makes the visible section answer honestly for sequence handoffs, carryover state, prop tracking, and elapsed-time order instead of hiding behind cleaner wording."
         },
         {
@@ -26,7 +26,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONT-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-CRITICAL-GLOBAL-V1.json",
           "summary": "Chronology triage: Defines how governing-baseline recovery has to restore sequence handoffs, carryover state, prop tracking, and elapsed-time order before the project can trust any derived material again."
         },
         {
@@ -38,7 +38,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONT-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH2-CASCADE-V1.json",
           "summary": "Chronology triage: Frames the defect as callback propagation through a timeline dependency tree rather than as a pile of independent continuity glitches."
         },
         {
@@ -50,7 +50,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONT-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-LOW-LOCAL-V1.json",
           "summary": "Chronology triage: Keeps a tiny break in sequence handoffs, carryover state, prop tracking, and elapsed-time order from being mistaken for a whole-chapter rewrite problem."
         },
         {
@@ -62,8 +62,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONT-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-MEDIUM-HOLDING-V1.json",
           "summary": "Chronology triage: Turns the defect into a handoff-ledger reconciliation pass with an explicit edge, last-correct beat, and first-stale beat."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONT-MEDIUM2-THREAD-V2",
+          "label": "Continuity Drift \u2014 Medium",
+          "provenance": {
+            "notes": "Thread coherence variant: Adds coverage for cross-thread continuity drift at medium severity with emphasis on parallel narrative line reconciliation.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-MEDIUM2-THREAD-V2.json",
+          "summary": "Thread coherence: Enables surgical thread reconciliation without requiring full chronology regeneration."
         },
         {
           "gating_status": "validated-promoted",
@@ -74,7 +86,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONTR-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-CRITICAL-GLOBAL-V1.json",
           "summary": "Canon split: Treats fact ownership, canon branch selection, reaction logic, and consequence alignment as a baseline authority crisis rather than a content-editing task."
         },
         {
@@ -86,7 +98,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONTR-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-HIGH-PUBLIC-V1.json",
           "summary": "Canon split: Treats the defect as public truth-order repair, where one fact must visibly win on page."
         },
         {
@@ -98,8 +110,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONTR-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-HIGH2-CASCADE-V1.json",
           "summary": "Canon split: Frames the defect as truth-propagation through dependent reveals and reactions, not as a generic cascade template."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONTR-HIGH3-EPISTEMIC-V2",
+          "label": "Contradiction \u2014 High",
+          "provenance": {
+            "notes": "Epistemic layering variant: Adds coverage for character knowledge-state contradictions at high severity, addressing epistemic boundary violations in multi-scene information flow.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-HIGH3-EPISTEMIC-V2.json",
+          "summary": "Epistemic layering: Enables targeted repair of knowledge-state contradictions while preserving dramatic irony and suspense mechanisms."
         },
         {
           "gating_status": "validated-promoted",
@@ -110,7 +134,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONTR-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-LOW-LOCAL-V1.json",
           "summary": "Canon split: Turns fact ownership, canon branch selection, reaction logic, and consequence alignment into a pinpoint repair decision instead of a fuzzy rewrite debate."
         },
         {
@@ -122,7 +146,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-CONTR-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-MEDIUM-HOLDING-V1.json",
           "summary": "Canon split: Turns the defect into a corridor truth-ledger cleanup instead of a generic containment pass."
         },
         {
@@ -134,7 +158,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-DICT-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-CRITICAL-GLOBAL-V1.json",
           "summary": "Lexicon truth: Treats the defect as project-wide glossary-law reconciliation rather than as generic baseline rhetoric."
         },
         {
@@ -146,7 +170,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-DICT-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-HIGH-PUBLIC-V1.json",
           "summary": "Lexicon truth: Treats the defect as public authority restoration on the page rather than as invisible note cleanup."
         },
         {
@@ -158,7 +182,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-DICT-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-HIGH2-CASCADE-V1.json",
           "summary": "Lexicon truth: Frames the defect as term-family contagion through dependent beats rather than as generic branch infection prose."
         },
         {
@@ -170,7 +194,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-DICT-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-LOW-LOCAL-V1.json",
           "summary": "Lexicon truth: Treats the defect as a token-level register correction with one accountable source phrase instead of a global diction complaint."
         },
         {
@@ -182,8 +206,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-DICT-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-MEDIUM-HOLDING-V1.json",
           "summary": "Lexicon truth: Turns the defect into glossary-corridor reconstruction instead of generic containment rhetoric."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-DICT-MEDIUM2-CADENCE-V2",
+          "label": "Diction False Note \u2014 Medium",
+          "provenance": {
+            "notes": "Cadence authenticity variant: Adds coverage for prosodic and rhythmic diction false notes at medium severity, addressing sentence-level music and breath-unit organization.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-MEDIUM2-CADENCE-V2.json",
+          "summary": "Cadence authenticity: Enables targeted repair of rhythmic and prosodic mismatches without requiring full semantic reconstruction."
         },
         {
           "gating_status": "validated-promoted",
@@ -194,7 +230,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-EXPO-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-CRITICAL-GLOBAL-V1.json",
           "summary": "Payload order: Frames the defect as project-wide reveal-rights reconciliation across disclosure timing and recap permissions."
         },
         {
@@ -206,7 +242,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-EXPO-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-HIGH-PUBLIC-V1.json",
           "summary": "Payload order: Treats the defect as public reveal-order restoration on the page rather than as invisible note cleanup."
         },
         {
@@ -218,7 +254,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-EXPO-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-HIGH2-CASCADE-V1.json",
           "summary": "Payload order: Frames the defect as information-relay propagation through dependent reveals and recaps rather than as generic cascade prose."
         },
         {
@@ -230,8 +266,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-EXPO-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-LOW-LOCAL-V1.json",
           "summary": "Payload order: Treats the defect as one premature payload burst instead of a general clarity complaint."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-EXPO-LOW2-INFERENCE-V2",
+          "label": "Exposition Overload \u2014 Low",
+          "provenance": {
+            "notes": "Inference economy variant: Adds coverage for subtle exposition overload through over-explanation at low severity, addressing reader engagement through appropriate inference demands.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-LOW2-INFERENCE-V2.json",
+          "summary": "Inference economy: Enables targeted reduction of interpretive scaffolding while preserving reader comprehension."
         },
         {
           "gating_status": "validated-promoted",
@@ -242,7 +290,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-EXPO-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-MEDIUM-HOLDING-V1.json",
           "summary": "Payload order: Turns the defect into explanation-corridor reconstruction instead of generic containment rhetoric."
         },
         {
@@ -254,7 +302,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-PACE-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-CRITICAL-GLOBAL-V1.json",
           "summary": "Tempo weight: Defines how governing-baseline recovery has to restore tempo, beat spacing, reaction time, and event-weight timing before the project can trust any derived material again."
         },
         {
@@ -266,7 +314,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-PACE-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-HIGH-PUBLIC-V1.json",
           "summary": "Tempo weight: Treats the defect as public breath-budget repair rather than as invisible rhythm tuning."
         },
         {
@@ -278,8 +326,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-PACE-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-HIGH2-CASCADE-V1.json",
           "summary": "Tempo weight: Frames the defect as pulse propagation through dependent reveals, transitions, and aftermath beats rather than as generic scene drag."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-PACE-HIGH3-RHYTHM-V2",
+          "label": "Pacing Distortion \u2014 High",
+          "provenance": {
+            "notes": "Rhythmic integrity variant: Adds coverage for micro-temporal pacing distortion at high severity, addressing beat-level rhythmic organization and temporal texture.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-HIGH3-RHYTHM-V2.json",
+          "summary": "Rhythmic integrity: Enables targeted repair of beat-level rhythmic organization while preserving sequence logic."
         },
         {
           "gating_status": "validated-promoted",
@@ -290,7 +350,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-PACE-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-LOW-LOCAL-V1.json",
           "summary": "Tempo weight: Keeps a tiny break in tempo, beat spacing, reaction time, and event-weight timing from being mistaken for a whole-chapter rewrite problem."
         },
         {
@@ -302,7 +362,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-PACE-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-MEDIUM-HOLDING-V1.json",
           "summary": "Tempo weight: Turns the defect into a cadence-pocket rebalance problem with explicit rush, drag, and aftermath accounting."
         },
         {
@@ -314,7 +374,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-RELN-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-CRITICAL-GLOBAL-V1.json",
           "summary": "Bond logic: Defines how project-wide relationship authority must be reset before dependent chapters can be trusted again."
         },
         {
@@ -326,7 +386,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-RELN-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-HIGH-PUBLIC-V1.json",
           "summary": "Bond logic: Treats the defect as public social-price repair, where the scene must visibly charge the bond what history requires."
         },
         {
@@ -338,7 +398,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-RELN-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-HIGH2-CASCADE-V1.json",
           "summary": "Bond logic: Frames the defect as relationship-debt propagation through dependent reactions rather than as generic branch cleanup."
         },
         {
@@ -350,8 +410,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-RELN-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-LOW-LOCAL-V1.json",
           "summary": "Bond logic: Treats the defect as one mispriced social move with attached gesture and motive cleanup."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-RELN-LOW2-DYNAMIC-V2",
+          "label": "Relational Incoherence \u2014 Low",
+          "provenance": {
+            "notes": "Relational dynamics variant: Adds coverage for subtle relationship evolution incoherence at low severity, addressing organic relationship development and transition support.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-LOW2-DYNAMIC-V2.json",
+          "summary": "Relational dynamics: Enables targeted repair of unearned relationship transitions through interaction enhancement rather than state assertion."
         },
         {
           "gating_status": "validated-promoted",
@@ -362,7 +434,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-RELN-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-MEDIUM-HOLDING-V1.json",
           "summary": "Bond logic: Turns the problem into response-corridor debt repair rather than generic containment rhetoric."
         },
         {
@@ -374,7 +446,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-SCENE-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-CRITICAL-GLOBAL-V1.json",
           "summary": "Pressure engine: Frames the defect as project-wide threat-doctrine reconciliation across ladders, clocks, and consequence rules."
         },
         {
@@ -386,7 +458,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-SCENE-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-HIGH-PUBLIC-V1.json",
           "summary": "Pressure engine: Treats the defect as public squeeze restoration on the page rather than as invisible note cleanup."
         },
         {
@@ -398,7 +470,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-SCENE-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-HIGH2-CASCADE-V1.json",
           "summary": "Pressure engine: Frames the defect as soft-cost propagation through dependent choices, not as generic cascade rhetoric."
         },
         {
@@ -410,8 +482,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-SCENE-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-LOW-LOCAL-V1.json",
           "summary": "Pressure engine: Treats the defect as one missing-cost repair point instead of a general scene-intensity complaint."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-SCENE-LOW2-STAKES-V2",
+          "label": "Scene Pressure Failure \u2014 Low",
+          "provenance": {
+            "notes": "Stakes clarity variant: Adds coverage for subtle scene pressure failure through stakes communication problems at low severity, addressing legibility and emotional resonance of existing stakes.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-LOW2-STAKES-V2.json",
+          "summary": "Stakes clarity: Enables targeted enhancement of stakes communication without requiring fundamental consequence restructuring."
         },
         {
           "gating_status": "validated-promoted",
@@ -422,7 +506,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-SCENE-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-MEDIUM-HOLDING-V1.json",
           "summary": "Pressure engine: Turns the defect into squeeze-corridor reconstruction instead of generic containment rhetoric."
         },
         {
@@ -434,7 +518,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-STRUCT-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-CRITICAL-GLOBAL-V1.json",
           "summary": "Beat slotting: Frames the defect as project-wide spine-map reconciliation across beat jobs and major turn order."
         },
         {
@@ -446,7 +530,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-STRUCT-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-HIGH-PUBLIC-V1.json",
           "summary": "Beat slotting: Treats the defect as public structural-trust restoration on the page rather than as invisible note cleanup."
         },
         {
@@ -458,7 +542,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-STRUCT-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-HIGH2-CASCADE-V1.json",
           "summary": "Beat slotting: Frames the defect as job-order propagation through dependent setup, hinge, payoff, and aftermath beats rather than as generic cascade rhetoric."
         },
         {
@@ -470,7 +554,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-STRUCT-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-LOW-LOCAL-V1.json",
           "summary": "Beat slotting: Treats the defect as one misassigned structural job instead of a general architecture complaint."
         },
         {
@@ -482,8 +566,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-STRUCT-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-MEDIUM-HOLDING-V1.json",
           "summary": "Beat slotting: Turns the defect into job-corridor reconstruction instead of generic containment rhetoric."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-STRUCT-MEDIUM2-PROMISE-V2",
+          "label": "Structure Beat Mismatch \u2014 Medium",
+          "provenance": {
+            "notes": "Promise integrity variant: Adds coverage for structural beat mismatch in promise-payoff chains at medium severity, addressing timing, weight, and fulfillment balance.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-MEDIUM2-PROMISE-V2.json",
+          "summary": "Promise integrity: Enables targeted repair of promise-payoff imbalances while preserving narrative function."
         },
         {
           "gating_status": "validated-promoted",
@@ -494,7 +590,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-VOICE-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-CRITICAL-GLOBAL-V1.json",
           "summary": "Idiolect trace: Defines how governing-baseline recovery has to restore idiolect markers, cadence, silence behavior, and interiority signature before the project can trust any derived material again."
         },
         {
@@ -506,7 +602,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-VOICE-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-HIGH-PUBLIC-V1.json",
           "summary": "Idiolect trace: Treats the defect as public speaker-grain restoration rather than as invisible style cleanup."
         },
         {
@@ -518,7 +614,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-VOICE-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-HIGH2-CASCADE-V1.json",
           "summary": "Idiolect trace: Frames idiolect markers, cadence, silence behavior, and interiority signature as a propagation problem with a source node and dependent beats, not a bag of isolated symptoms."
         },
         {
@@ -530,7 +626,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-VOICE-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-LOW-LOCAL-V1.json",
           "summary": "Idiolect trace: Keeps a tiny break in idiolect markers, cadence, silence behavior, and interiority signature from being mistaken for a whole-chapter rewrite problem."
         },
         {
@@ -542,8 +638,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-VOICE-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-MEDIUM-HOLDING-V1.json",
           "summary": "Idiolect trace: Turns idiolect markers, cadence, silence behavior, and interiority signature into a bounded containment problem instead of a diffuse intuition call."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-VOICE-MEDIUM2-REGENERATION-V2",
+          "label": "Voice Collapse \u2014 Medium",
+          "provenance": {
+            "notes": "Voice regeneration variant: Adds coverage for voice collapse requiring foundational regeneration at medium severity, addressing voice reconstruction from psychological foundations rather than surface markers.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-MEDIUM2-REGENERATION-V2.json",
+          "summary": "Voice regeneration: Enables foundational voice reconstruction when incremental repair has failed."
         },
         {
           "gating_status": "validated-promoted",
@@ -554,7 +662,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-WORLD-CRITICAL-GLOBAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-CRITICAL-GLOBAL-V1.json",
           "summary": "Cost law: Defines how project-wide law authority must be reset before any dependent scene or plan can be trusted again."
         },
         {
@@ -566,7 +674,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-WORLD-HIGH-PUBLIC-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-HIGH-PUBLIC-V1.json",
           "summary": "Cost law: Treats the defect as public cost-chain restoration, where the world must visibly collect the price it promised."
         },
         {
@@ -578,8 +686,20 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-WORLD-HIGH2-CASCADE-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-HIGH2-CASCADE-V1.json",
           "summary": "Cost law: Frames the defect as waiver propagation through dependent costs, sanctions, and capability claims rather than as generic branch cleanup."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-WORLD-HIGH3-CONSISTENCY-V2",
+          "label": "World Rule Breach \u2014 High",
+          "provenance": {
+            "notes": "Rule consistency variant: Adds coverage for world rule breach at the interaction and emergent-effect level at high severity, addressing consistency problems that arise from rule combination rather than individual rule violation.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-HIGH3-CONSISTENCY-V2.json",
+          "summary": "Rule consistency: Enables targeted repair of emergent contradiction and cumulative effect violations."
         },
         {
           "gating_status": "validated-promoted",
@@ -590,7 +710,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-WORLD-LOW-LOCAL-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-LOW-LOCAL-V1.json",
           "summary": "Cost law: Treats the defect as one illegal waiver with attached cost-and-consequence restoration."
         },
         {
@@ -602,7 +722,7 @@
             "rights": "owned",
             "source": "repo_authored"
           },
-          "source_path": "libraries\\repair_precedents\\promoted_runtime\\repair_precedents\\PREC-WORLD-MEDIUM-HOLDING-V1.json",
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-MEDIUM-HOLDING-V1.json",
           "summary": "Cost law: Turns the problem into exception-corridor repair with explicit cost, sanction, and capability accounting."
         }
       ]

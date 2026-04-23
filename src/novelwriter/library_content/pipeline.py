@@ -905,7 +905,10 @@ def load_runtime_option_payload(
     repo_root: Path | None = None,
 ) -> dict[str, Any] | None:
     repo_root = repo_root or REPO_ROOT
-    absolute = repo_root / source_path
+    # Normalize Windows-style backslash separators to forward slashes for
+    # cross-platform compatibility (catalog JSON may have been generated on Windows).
+    normalized = source_path.replace("\\", "/")
+    absolute = repo_root / normalized
     if not absolute.exists():
         return None
     return _read_json(absolute)
@@ -956,7 +959,9 @@ def load_source_library_record(
     source_record_path = runtime_record.get("source_record_path")
     if not isinstance(source_record_path, str):
         return None
-    absolute_path = (repo_root or REPO_ROOT) / source_record_path
+    # Normalize Windows-style backslash separators to forward slashes.
+    normalized = source_record_path.replace("\\", "/")
+    absolute_path = (repo_root or REPO_ROOT) / normalized
     if not absolute_path.exists():
         return None
     return _read_json(absolute_path)

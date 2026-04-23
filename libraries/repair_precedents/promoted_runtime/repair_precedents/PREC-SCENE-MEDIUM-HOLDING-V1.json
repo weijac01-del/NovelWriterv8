@@ -27,7 +27,7 @@
     "Validate that every beat in the holding cluster now either increases cost, narrows options, or deepens exposure.",
     "Check that no nearby beat still lets the character progress without paying a meaningful price."
   ],
-  "source_record_path": "libraries\\repair_precedents\\scene_pressure_failure\\PREC-SCENE-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-MEDIUM-HOLDING-V1.json",
   "summary": "Pressure engine: Turns the defect into squeeze-corridor reconstruction instead of generic containment rhetoric.",
   "support_strength": "medium"
 }

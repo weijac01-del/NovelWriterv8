@@ -1,0 +1,32 @@
+{
+  "coverage_bucket": "combat_zone",
+  "downstream_uses": [
+    "scene_engine_prompt_shaping",
+    "continuity_diagnostics",
+    "editorial_revision_targeting"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Combat Zone \u2014 forced confession",
+  "provenance": {
+    "method": "manual_authoring_against_coverage_matrix",
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the complexity of coercive interrogation in military custody.",
+    "rights": "owned",
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CMBT-FORCED-CONFESSION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "The stripped environment of detention\u2014bare walls, harsh light, temperature extremes\u2014that signals the power imbalance",
+    "The sounds of the detention facility that remind both parties of the context of military custody",
+    "Open with the custody and the intelligence requirement, establishing the stakes of the interrogation.",
+    "Interrogators hold physical custody, temporal pressure, and institutional authority; their power is limited by law, morality, and the reliability of coerced information."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/combat_zone/SLX-CMBT-FORCED-CONFESSION-V1.json",
+  "summary": "Combat forced confession is the extraction of information from detainees, collaborators, or occupied populations under the coercive conditions of military custody, where the asymmetry of power and the urgency of tactical need create pressure for disclosure that may be unreliable or ethically fraught.",
+  "support_strength": "high"
+}

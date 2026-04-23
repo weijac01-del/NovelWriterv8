@@ -53,13 +53,13 @@
     },
     {
       "family": "diction_pack",
-      "record_id": "DP-MEDICAL-COMMAND-BRIEF-V1",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
       "relation": "terminology_support",
       "rationale": "Medical urgent instruction requires precise clinical terminology to distinguish authentic clinical communication from generic emergency tropes."
     },
     {
       "family": "voice_pack",
-      "record_id": "VP-COMMANDING-V1",
+      "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
       "relation": "voice_support",
       "rationale": "Urgent medical instruction is often delivered through commanding voice archetypes that carry authority and clarity under pressure."
     }
