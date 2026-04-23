@@ -28,7 +28,7 @@
     "Open with a plausible commuter/traveler behavior that grants passage through the first checkpoint.",
     "Leverage comes from checkpoint familiarity (who knows inspection rhythms, blind cameras, and choke points)."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-PUBLIC-MASKING-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\transport_transit\\SLX-TRNS-PUBLIC-MASKING-V1.json",
   "summary": "Transit public masking is crowd-flow camouflage: characters hide intent by blending with route behavior while using movement segmentation to prevent full-context scrutiny.",
   "support_strength": "medium"
 }

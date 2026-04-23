@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character concedes ground under explicit threat while extracting a concealed concession or planting future leverage; the key move is post-event accounting of harms and obligations; this record is situated in a whistleblower accepts disciplinary transfer while negotiating document retention rights.",
+  "allowed_variations": [
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver.",
+    "You may alter pacing if the aftermath ledger branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the aftermath ledger outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "Concession Under Threat record centered on a whistleblower accepts disciplinary transfer while negotiating document retention rights; engine: the key move is post-event accounting of harm and obligations.",
+  "disclosure_bias": "strategic partial revelation for future leverage",
+  "dominance_bias": "appears subordinate while securing hidden advantage",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where a character must yield to immediate pressure while securing hidden leverage for future use.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the conceded ground actually produces the threatened consequence and whether the extracted concession has verifiable future value.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where concession reads as pure capitulation or where the hidden leverage is too vague to create dramatic tension.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the concession complete without an accompanying extraction of hidden value or planted leverage.",
+    "Do not treat the aftermath ledger as mere bookkeeping; it must alter future relational power."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Surveillance handoff staging intensifies the atmosphere of documented accountability where concessions occur.",
+      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when the pattern fails to generate sufficient scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The aftermath ledger mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the aftermath ledger pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the aftermath ledger event."
+  ],
+  "nonverbal_pairings": [
+    "deliberate note-taking during concession",
+    "controlled breathing while yielding ground",
+    "meeting eyes after securing the hidden concession"
+  ],
+  "originality_rules": [
+    "Keep the engine on concession-extraction mechanics, not generic power-exchange shape.",
+    "Differentiate records by what specific leverage is extracted and how it constrains future interactions."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a whistleblower accepts disciplinary transfer while negotiating document retention rights.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-AFTERMATH-LEDGER-V1 expanding pattern family breadth with explicit threat-plus-hidden-leverage mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-AFTERMATH-LEDGER-V1",
+  "relational_dynamic": "concession under threat dynamic where the key move is post-event accounting of harm and obligations.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising concession scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "concession under threat scenes lose governing mechanics and become generic submission only.",
+    "repair_guidance": "Repair by restoring the extracted concession or planted leverage and making it verifiable and consequential. Ensure the aftermath ledger pivot cannot be replaced by a generic defeat beat."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who owns narrative authority over the conceded ground and its accounting.",
+  "scene_use_case": "a whistleblower accepts disciplinary transfer while negotiating document retention rights",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "compressed under threat, then deliberate in extraction",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes who owns narrative authority over the conceded ground and its accounting.",
+    "pressure_move": "Pressure source: the key move is post-event accounting of harm and obligations, producing immediate decision cost in a whistleblower accepts disciplinary transfer while negotiating document retention rights.",
+    "response_move": "Possible responses are: complete concession with no extraction, concession with documented hidden terms, or rejection of terms leading to escalated threat.",
+    "setup_move": "A character faces explicit threat requiring immediate concession. Contextual trigger: a whistleblower accepts disciplinary transfer while negotiating document retention rights."
+  }
+}

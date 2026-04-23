@@ -28,7 +28,7 @@
     "First move: invoke or challenge a safety stop permit as the status token.",
     "Leverage model: procedural liability and shutdown authority."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-STATUS-NEGOTIATION-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\industrial_hazardous\\SLX-INDH-STATUS-NEGOTIATION-V1.json",
   "summary": "Industrial-hazardous status negotiation is permit authority bargaining: rank shifts when someone can lawfully stop, vent, or restart dangerous systems.",
   "support_strength": "medium"
 }

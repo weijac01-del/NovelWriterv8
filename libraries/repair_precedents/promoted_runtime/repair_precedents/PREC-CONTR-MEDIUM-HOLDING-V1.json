@@ -28,7 +28,7 @@
     "Validate that every mention inside the holding cluster now names the same surviving truth.",
     "Check surrounding reactions to ensure characters no longer respond as if the discarded fact were still live."
   ],
-  "source_record_path": "libraries/repair_precedents/contradiction/PREC-CONTR-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\contradiction\\PREC-CONTR-MEDIUM-HOLDING-V1.json",
   "summary": "Canon split: Turns the defect into a corridor truth-ledger cleanup instead of a generic containment pass.",
   "support_strength": "medium"
 }

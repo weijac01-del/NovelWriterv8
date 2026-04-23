@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character concedes under threat but misreads the threatening party's actual priorities, extracting or offering terms that miss the real vulnerability; the concession proceeds on false assumptions about what would actually satisfy the threatener.",
+  "allowed_variations": [
+    "The misread can involve overestimating or underestimating what the threatening party actually demands.",
+    "The character may realize the misread during concession or remain unaware of it.",
+    "The misread may ultimately serve or undermine the yielding party's interests depending on circumstances."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A concession-under-threat pattern where the yielding party operates on false assumptions about the threatening party's actual priorities, producing concession terms that miss or accidentally serve the real power dynamic.",
+  "disclosure_bias": "discloses based on false interpretation of threat",
+  "dominance_bias": "ambiguous due to misaligned understanding of power sources",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where a character concedes based on mistaken assumptions about what the threatener actually wants.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the misread creates genuine dramatic irony or merely confusion.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where the concession terms align too perfectly with the threatening party's actual interests without misread mechanics.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the misread so obvious that the threatening party would correct it immediately.",
+    "Do not let the misread be based on information the yielding party could not plausibly lack."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Surveillance handoff staging creates the information-asymmetry environment where misreads flourish.",
+      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when misread mechanics fail to generate dramatic irony.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The misread is corrected immediately, eliminating the mechanic before it produces dramatic effect.",
+    "The misread is based on implausible ignorance rather than reasonable interpretation of ambiguous signals.",
+    "The concession terms happen to perfectly serve the yielding party's interests despite the misread, undermining the dramatic irony."
+  ],
+  "nonverbal_pairings": [
+    "confident concession based on false confidence",
+    "threatening party's surprised acceptance of favorable terms",
+    "hesitation that signals misalignment but goes unheeded"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of priority-misalignment mechanics, not specific informational errors.",
+    "The misread must be something the yielding party could plausibly maintain through the concession scene."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the yielding party must concede while operating under false assumptions about the threatening party's actual priorities and vulnerabilities",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-MISREAD-SIGNAL-V1 expanding pattern family with misaligned-interpretation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-MISREAD-SIGNAL-V1",
+  "relational_dynamic": "a character concedes under threat while misreading the threatener's actual priorities, producing concession terms based on false assumptions",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring concession with dramatic irony.",
+    "failure_if_ignored": "The scene fails because the concession aligns too perfectly with actual power dynamics or the misread is corrected too quickly.",
+    "repair_guidance": "Rebuild by establishing the misread through ambiguous signals that the yielding party reasonably misinterprets, then maintain the misread through the concession without immediate correction."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with concession complete but based on false premises, leaving future interactions contingent on when and how the misread becomes visible to either party.",
+  "scene_use_case": "a negotiator concedes territorial claims misunderstanding opponent's economic priorities",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "deliberate with undercurrent of false confidence",
+  "turn_structure": {
+    "follow_through_move": "Close with the concession accepted but the misread intact, creating dramatic irony and future revelation potential.",
+    "pressure_move": "The yielding party must commit to concession terms while operating under false assumptions about what will actually satisfy the threat.",
+    "response_move": "The threatening party accepts the concession while either recognizing the misread with concealed satisfaction or sharing the misunderstanding.",
+    "setup_move": "Establish the ambiguous signals that the yielding party will misinterpret regarding the threatening party's actual priorities and vulnerabilities."
+  }
+}

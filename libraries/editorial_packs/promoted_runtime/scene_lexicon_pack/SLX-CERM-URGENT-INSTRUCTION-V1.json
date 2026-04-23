@@ -28,7 +28,7 @@
     "Open by identifying who is authorized to issue immediate directives in this ritual context.",
     "Influence comes from command legitimacy, not volume or panic."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-URGENT-INSTRUCTION-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-URGENT-INSTRUCTION-V1.json",
   "summary": "Ceremonial urgent instruction is emergency direction constrained by rank and rite: fast orders must still pass through sanctioned channels to be obeyable.",
   "support_strength": "medium"
 }

@@ -27,7 +27,7 @@
     "Confirm every governing language lane now agrees on term hierarchy, taboo terms, and translation rules.",
     "Check that no planning document, prompt support, or runtime reference still teaches the broken lexical baseline."
   ],
-  "source_record_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\diction_false_note\\PREC-DICT-CRITICAL-GLOBAL-V1.json",
   "summary": "Lexicon truth: Treats the defect as project-wide glossary-law reconciliation rather than as generic baseline rhetoric.",
   "support_strength": "high"
 }

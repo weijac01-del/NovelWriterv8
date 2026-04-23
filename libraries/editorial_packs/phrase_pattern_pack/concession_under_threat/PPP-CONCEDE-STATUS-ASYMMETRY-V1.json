@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character of lower status concedes to threat from higher-status party while leveraging the status gap itself as constraint; the concession terms are framed as beneath the higher-status party's dignity to enforce or as creating reputational risk for the superior.",
+  "allowed_variations": [
+    "The status asymmetry can involve formal rank, informal reputation, or institutional position.",
+    "The yielding party may explicitly or implicitly invoke status constraints on the threatening party.",
+    "The status invocation may succeed or fail depending on threatening party's character and values."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A concession-under-threat pattern where the yielding party leverages the status gap to constrain how the threatening party can use the concession without suffering reputational damage.",
+  "disclosure_bias": "frames concession as beneath threatener's dignity",
+  "dominance_bias": "appears subordinate but constrains superordinate through status maintenance",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where lower-status character concedes to higher-status threatener while using status gap as protective constraint.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the status asymmetry actually constrains the threatening party's options rather than merely shaming them.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where status gap is irrelevant to concession dynamics or the threatening party ignores status considerations without consequence.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the status constraint so strong that the threatening party cannot act at all.",
+    "Do not ignore status when the threatening party has demonstrated concern for reputation."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Status-asymmetry staging provides the hierarchical environment where rank becomes constraint on power use.",
+      "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The guarded loyalist voice provides the register for managing status-differential concessions.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The status constraint is invoked but ignored by the threatening party without consequence.",
+    "The status gap is too small to create meaningful constraint on threatening party behavior.",
+    "The yielding party concedes without any attempt to leverage status dynamics."
+  ],
+  "nonverbal_pairings": [
+    "deliberate performance of deference",
+    "subtle invocation of audience awareness of status gap",
+    "controlled self-effacement that constrains threatener response"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of status-constraint mechanics, not specific hierarchical relationships.",
+    "The status constraint must be something the threatening party would plausibly consider in their self-interest."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the yielding party must concede while leveraging status gap to constrain how the threatening party can use the concession without reputational damage",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-STATUS-ASYMMETRY-V1 expanding pattern family with status-constraint mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-STATUS-ASYMMETRY-V1",
+  "relational_dynamic": "a lower-status character concedes to higher-status threat while leveraging the status gap to constrain threatening party's use of concession",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring status-differential concessions.",
+    "failure_if_ignored": "The scene fails because the status gap is irrelevant to concession dynamics or the threatening party acts without status consideration.",
+    "repair_guidance": "Rebuild by establishing that the threatening party values reputation and that the status gap creates genuine constraint on their behavior."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with concession made and status constraints invoked, leaving the threatening party's future behavior constrained by their own status maintenance needs.",
+  "scene_use_case": "a junior officer concedes to senior's unreasonable demand while invoking institutional honor codes",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "formally deferential with underlying strategic positioning",
+  "turn_structure": {
+    "follow_through_move": "Close with status constraints acknowledged and the threatening party's future options limited by their own position maintenance requirements.",
+    "pressure_move": "The yielding party must frame concession terms in ways that threaten the threatening party's status if enforced too harshly.",
+    "response_move": "The threatening party processes the concession while weighing status implications of various enforcement options.",
+    "setup_move": "Establish the status gap and the threatening party's demonstrated concern for reputation or position maintenance."
+  }
+}

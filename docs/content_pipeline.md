@@ -2,6 +2,11 @@
 
 NovelWriter uses a governed five-trunk content system rooted at `content/`.
 
+**Related documents:**
+- `docs/repo_pack_intake.md` — Repo-side pack intake and promotion pipeline
+- `docs/repo_pack_authoring_templates.md` — Copy-paste templates for all five families
+- `docs/repo_pack_runtime_truth_matrix.md` — Promoted vs runtime-consumed truth matrix
+
 ## Trunks
 
 - `content/00_governance` — ingestion policy, overlay rules, build reports, and content governance receipts.

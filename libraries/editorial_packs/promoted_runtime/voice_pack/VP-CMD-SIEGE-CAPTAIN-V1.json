@@ -28,7 +28,7 @@
     "attrition accounting",
     "Siege command voice: endurance governance under fixed pressure."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/commanding/VP-CMD-SIEGE-CAPTAIN-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\commanding\\VP-CMD-SIEGE-CAPTAIN-V1.json",
   "summary": "Stress pushes toward ledger language, ration math, and explicit sacrifice ordering.",
   "support_strength": "high"
 }

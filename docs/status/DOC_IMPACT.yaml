@@ -1,8 +1,34 @@
 result: current_state_and_active_issues_updated
 current_state_updated: true
 active_issues_updated: true
-current_state_sections: ["Planning Studio implementation truth"]
-active_issues_changes: ["Closed the frontend CI-equivalent blocker by removing the resolved full-suite frontend baseline item after local tests + type-check + build all passed.", "Reworded the backend repo-health blocker to reflect the live remaining red surface: two AI-drafting-path failures in tests/test_golden_path.py, while session/workflow-state truth-guardrail coverage is fixed."]
-justification: "This repo-health pass changed live Planning Studio availability semantics for empty singleton notes, brought the frontend full-suite baseline green, and changed the truthful blocker status in ACTIVE_ISSUES."
-related_code_paths: ["frontend/src/config/planningDocuments.ts", "frontend/src/pages/PlanningHubPage.tsx", "frontend/src/pages/ProjectSetupPage.tsx", "frontend/src/test/editor-contract-guardrails.test.tsx", "frontend/src/test/editor-page.test.tsx", "frontend/src/test/golden-path.test.tsx", "frontend/src/test/phase6-handoff.test.tsx", "frontend/src/test/planning-documents-completion.test.ts", "frontend/src/test/project-routing-truth.test.tsx", "frontend/src/test/project-setup-seed-fields.test.tsx", "frontend/src/test/results-step.test.tsx", "frontend/src/test/run-detail-truth.test.tsx", "docs/CURRENT_STATE.md", "docs/ACTIVE_ISSUES.md"]
-verification_summary: ["npm test --prefix frontend (pass: 80 files, 669 tests)", "cd frontend && npx tsc -b --noEmit (pass)", "cd frontend && npx vite build (pass)", "python scripts/check_doc_impact.py (pass after doc updates)", "bash scripts/test/python.sh (fails: 2 tests in tests/test_golden_path.py; 1457 passed, 3 skipped, 6 xfailed)"]
+current_state_sections: ["Planning Studio implementation truth", "Repo-health blocker status"]
+active_issues_changes:
+  - "Closed the frontend CI-equivalent blocker by removing the resolved full-suite frontend baseline item after local tests + type-check + build all passed."
+  - "Reworded the backend repo-health blocker to reflect the live remaining red surface: two AI-drafting-path failures in tests/test_golden_path.py (now fixed), while session/workflow-state truth-guardrail coverage is fixed."
+  - "Backend AI-drafting GITHUB_TOKEN fallback removed — all test_golden_path.py tests now pass."
+justification: "This PR: (a) fixed Golden Path truth-guardrails backend, (b) restored frontend repo-health baseline to green (80 files / 669 tests), (c) fixed _generate_ai_chapter_text GITHUB_TOKEN fallback, and (d) merged Cpack2 main changes (new phrase_pattern_packs, diction_packs, voice_packs, updated promoted_runtime catalog) to resolve library content graph link test failures."
+related_code_paths:
+  - "src/novelwriter/golden_path.py"
+  - "src/novelwriter/web/app.py"
+  - "frontend/src/config/planningDocuments.ts"
+  - "frontend/src/pages/PlanningHubPage.tsx"
+  - "frontend/src/pages/ProjectSetupPage.tsx"
+  - "docs/CURRENT_STATE.md"
+  - "docs/ACTIVE_ISSUES.md"
+  - "docs/repo_pack_authoring_templates.md"
+  - "docs/repo_pack_runtime_truth_matrix.md"
+  - "docs/repo_pack_intake.md"
+  - "libraries/editorial_packs/phrase_pattern_pack/concession_under_threat/"
+  - "libraries/editorial_packs/phrase_pattern_pack/nested_authority_appeal/"
+  - "libraries/editorial_packs/phrase_pattern_pack/strategic_hesitation/"
+  - "libraries/editorial_packs/promoted_runtime/diction_pack/"
+  - "libraries/editorial_packs/promoted_runtime/voice_pack/"
+  - "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json"
+  - "content/00_governance/repo_library_content_report.json"
+  - "tests/test_phrase_pattern_pack_expansion.py"
+verification_summary:
+  - "npm test --prefix frontend (pass: 80 files, 669 tests)"
+  - "cd frontend && npx tsc -b --noEmit (pass)"
+  - "cd frontend && npx vite build (pass)"
+  - "PYTHONPATH=. pytest tests/test_golden_path.py (pass: 80 tests)"
+  - "PYTHONPATH=. pytest tests/test_library_content.py tests/test_library_content_repair_regressions.py (pass after merging Cpack2)"

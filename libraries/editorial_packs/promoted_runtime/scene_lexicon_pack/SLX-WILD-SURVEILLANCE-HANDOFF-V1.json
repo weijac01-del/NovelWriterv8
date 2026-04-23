@@ -28,7 +28,7 @@
     "Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window.",
     "The interaction line should prove that let the person who can define the handoff record control blame because the person who best reads ground, weather, or route viability controls the pressure."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\wilderness_exposure\\SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
   "summary": "In wilderness exposure terrain scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window and the deciding question becomes how exposure clocks rewrite what is affordable.",
   "support_strength": "medium"
 }

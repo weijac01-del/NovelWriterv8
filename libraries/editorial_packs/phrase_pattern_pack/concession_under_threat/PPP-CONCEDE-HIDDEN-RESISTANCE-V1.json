@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character makes visible concession to explicit threat while maintaining invisible resistance through concealed capabilities, hidden alliances, or undisclosed knowledge that preserves actual autonomy beneath the appearance of submission.",
+  "allowed_variations": [
+    "The hidden resistance can involve undisclosed resources, concealed relationships, or unacknowledged knowledge.",
+    "The character may have prepared the resistance in advance or improvise it during concession.",
+    "The resistance may be fully invisible or leave traces that the threatening party suspects but cannot verify."
+  ],
+  "conflict_intensity_band": "medium_to_high",
+  "definition": "A concession-under-threat pattern where visible yielding masks maintained autonomy through concealed resistance capabilities that the threatening party cannot detect or neutralize.",
+  "disclosure_bias": "conceals resistance while displaying compliance",
+  "dominance_bias": "threatening party holds apparent control, yielding party preserves actual agency",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where a character must appear to yield while preserving independent capacity for future resistance.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the hidden resistance is specific enough to create genuine future optionality and is truly concealed from the threatening party.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where the concession appears complete or where hidden resistance is too obvious to remain concealed.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not allow the threatening party to detect or neutralize the hidden resistance during the concession scene.",
+    "Do not make the hidden resistance so powerful that the concession appears unnecessary."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Public-masking staging supports scenes where hidden resistance operates beneath visible compliance.",
+      "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The politician voice provides the register for managing appearance-versus-reality gaps in concession.",
+      "record_id": "VP-CHR-POLITICIAN-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The hidden resistance is alluded to but never specified enough to create dramatic optionality.",
+    "The threatening party shows awareness of the resistance, undermining the concealment mechanic.",
+    "The yielding party accepts concession without preserving any concealed capacity."
+  ],
+  "nonverbal_pairings": [
+    "deliberately averted gaze during capitulation",
+    "subtle acknowledgment of unseen allies",
+    "controlled relaxation of posture that signals preserved readiness"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of concealed-capability mechanics, not specific resistance organizations or resources.",
+    "The hidden resistance must be something the threatening party could plausibly fail to detect."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the character must yield visible compliance while preserving concealed autonomy that the threatening party cannot access or neutralize",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-HIDDEN-RESISTANCE-V1 expanding pattern family with concealed-autonomy mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-HIDDEN-RESISTANCE-V1",
+  "relational_dynamic": "a character yields visible compliance while preserving concealed autonomy that maintains actual resistance capacity",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring apparent concession with preserved agency.",
+    "failure_if_ignored": "The scene fails because the concession reads as genuine submission or the hidden resistance is too visible to remain plausible.",
+    "repair_guidance": "Rebuild by specifying the concealed capability and ensuring the threatening party lacks awareness of it during the concession."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with visible concession complete and hidden resistance intact, creating dramatic irony where audience knows autonomy is preserved while threatening party believes compliance is genuine.",
+  "scene_use_case": "a resistance leader publicly disbands organization while preserving cell network",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "deliberate visible yielding with concealed readiness",
+  "turn_structure": {
+    "follow_through_move": "Close with the threatening party satisfied of compliance and the yielding party's concealed resistance intact and operational.",
+    "pressure_move": "The yielding party must secure the concession terms while ensuring no provision requires disclosure of concealed capabilities.",
+    "response_move": "The threatening party accepts the visible concession while either suspecting or completely missing the concealed resistance.",
+    "setup_move": "Establish the explicit threat requiring visible concession and the concealed capabilities that will preserve actual autonomy."
+  }
+}

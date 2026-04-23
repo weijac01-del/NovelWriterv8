@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character maintains visible silence while actively working concealed resistance channels; the hesitation conceals ongoing counter-preparation that will manifest once the appropriate moment arrives.",
+  "allowed_variations": [
+    "The hidden resistance can involve parallel negotiations, resource mobilization, or alliance formation.",
+    "The character may have initiated resistance before hesitation or begun during the pause.",
+    "The resistance may be fully concealed or partially visible as deliberate ambiguity."
+  ],
+  "conflict_intensity_band": "medium_to_high",
+  "definition": "A strategic hesitation pattern where visible delay masks active counter-preparation that preserves or enhances the character's position.",
+  "disclosure_bias": "conceals active resistance beneath apparent deliberation",
+  "dominance_bias": "appears passive while actively enhancing position",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where apparent hesitation conceals active counter-maneuvering.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the hidden resistance is specific and consequential rather than vague potential.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where hesitation is genuinely passive rather than concealing active preparation.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the hesitation be genuinely empty; it must conceal active resistance.",
+    "Do not make the resistance so obvious that the other party would detect and counter it."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Hidden-resistance staging provides the environment where apparent pause masks active preparation.",
+      "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The strategist voice provides the register for managing visible pause and concealed action.",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The hidden resistance is alluded to but never manifests in concrete action.",
+    "The other party detects the resistance, eliminating the concealment mechanic.",
+    "The hesitation is genuinely passive with no concealed activity."
+  ],
+  "nonverbal_pairings": [
+    "apparent contemplation masking active observation",
+    "deliberate stillness while processing external developments",
+    "controlled composure concealing rapid decision-making"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of concealed-preparation mechanics, not specific resistance operations.",
+    "The resistance must be something the other party could plausibly fail to detect."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the hesitation must conceal active counter-preparation that will manifest advantageously while appearing as natural deliberation",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-HIDDEN-RESISTANCE-V1 expanding pattern family with concealed-action mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-HIDDEN-RESISTANCE-V1",
+  "relational_dynamic": "a character maintains visible hesitation while actively working concealed resistance channels",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring active pause.",
+    "failure_if_ignored": "The scene fails because hesitation is genuinely passive or the resistance is too obvious to remain concealed.",
+    "repair_guidance": "Establish specific concealed activities during hesitation that will manifest advantageously and ensure the concealment remains plausible."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with hesitation still visible and resistance concealed, leaving future advantage contingent on when the resistance manifests.",
+  "scene_use_case": "political leader delays public statement while coalition negotiates behind scenes",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "apparently static with underlying activity",
+  "turn_structure": {
+    "follow_through_move": "Close with hesitation maintained and resistance concealed but advancing, creating future revelation potential.",
+    "pressure_move": "The hesitation must allow active resistance preparation while appearing as natural deliberation.",
+    "response_move": "The other party responds to visible hesitation while potentially suspecting or missing concealed activity.",
+    "setup_move": "Establish the situation requiring response and the opportunity for concealed preparation during apparent pause."
+  }
+}

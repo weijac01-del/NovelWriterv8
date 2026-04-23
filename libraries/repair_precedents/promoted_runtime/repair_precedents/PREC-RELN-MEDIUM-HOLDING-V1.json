@@ -28,7 +28,7 @@
     "Validate that each response in the holding cluster now reflects one coherent relational ledger.",
     "Check that no nearby beat still presumes the obsolete trust, resentment, or obligation level."
   ],
-  "source_record_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\relational_incoherence\\PREC-RELN-MEDIUM-HOLDING-V1.json",
   "summary": "Bond logic: Turns the problem into response-corridor debt repair rather than generic containment rhetoric.",
   "support_strength": "medium"
 }

@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character appeals to overlapping authority figures after a decisive event, using the post-event accounting to find the jurisdiction most favorable to their position while creating confusion about which authority governs the dispute.",
+  "allowed_variations": [
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver.",
+    "You may alter pacing if the aftermath ledger branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the aftermath ledger outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "Nested Authority Appeal record centered on post-event jurisdiction shopping; engine: the key move is post-event accounting of harm and obligations across multiple authorities.",
+  "disclosure_bias": "selective disclosure to favorable authority",
+  "dominance_bias": "shifts as authority confusion creates leverage",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where a character exploits overlapping authority structures to find favorable post-event jurisdiction.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the multiple authorities actually create confusion or choice that benefits the appealing party.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where authority overlap is irrelevant or the appealing party has no actual choice of jurisdiction.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the authorities so coordinated that forum shopping is impossible.",
+    "Do not let the appeal succeed without the authority confusion producing actual leverage."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Aftermath ledger staging provides the post-event environment where authority jurisdiction becomes contested.",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when authority mechanics fail to generate scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The aftermath ledger mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the aftermath ledger pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the aftermath ledger event."
+  ],
+  "nonverbal_pairings": [
+    "deliberate presentation to different authorities",
+    "careful framing of harm for specific jurisdiction",
+    "strategic silence about other authority involvement"
+  ],
+  "originality_rules": [
+    "Keep the engine on authority-overlap mechanics, not generic appeal shapes.",
+    "Differentiate records by how the nested authorities create confusion or choice."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing which authority's ledger governs.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-AFTERMATH-LEDGER-V1 expanding pattern family with post-event authority mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-AFTERMATH-LEDGER-V1",
+  "relational_dynamic": "nested authority appeal dynamic where the key move is post-event accounting of harm and obligations across multiple jurisdictions.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising authority-appeal scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "nested authority appeal scenes lose governing mechanics and become generic request only.",
+    "repair_guidance": "Repair by establishing multiple authorities with genuine overlap and ensuring the aftermath ledger produces measurable jurisdiction advantage."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes which authority's ledger governs the dispute and its accounting.",
+  "scene_use_case": "citizen appeals police misconduct to multiple oversight bodies with conflicting jurisdictions",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "deliberate across multiple forums with strategic sequencing",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes which authority's ledger governs the dispute and its future accounting.",
+    "pressure_move": "Pressure source: the key move is post-event accounting of harm and obligations, producing jurisdiction advantage through authority confusion.",
+    "response_move": "Possible responses are: single-authority appeal, multiple concurrent appeals, or authority-shopping based on preliminary responses.",
+    "setup_move": "A decisive event occurs requiring authority appeal. Contextual trigger: citizen appeals police misconduct to multiple oversight bodies with conflicting jurisdictions."
+  }
+}

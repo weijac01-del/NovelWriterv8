@@ -28,7 +28,7 @@
     "First move: pre-commit a fallback route and rendezvous time while news is still unverified.",
     "Leverage comes from risk-model credibility, not intimacy or formal title."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-BAD-NEWS-WAIT-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\wilderness_exposure\\SLX-WILD-BAD-NEWS-WAIT-V1.json",
   "summary": "Wilderness bad-news wait is a pre-confirmation decision scene where teams must commit route choices before signal certainty is possible.",
   "support_strength": "medium"
 }

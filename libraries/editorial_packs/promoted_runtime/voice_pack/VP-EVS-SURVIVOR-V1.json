@@ -28,7 +28,7 @@
     "trigger-avoidance scanning",
     "Survivor evasive voice: trauma-gated disclosure."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/evasive/VP-EVS-SURVIVOR-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\evasive\\VP-EVS-SURVIVOR-V1.json",
   "summary": "Stress fragments chronology, swaps pronouns, and retreats into sensory shards.",
   "support_strength": "high"
 }

@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character hesitates based on misinterpretation of the other party's signals, either overestimating their strength or missing their vulnerability; the hesitation produces unintended consequences from false premises.",
+  "allowed_variations": [
+    "The misread can involve overestimating or underestimating the other party's position.",
+    "The character may realize the misread during hesitation or act on false premises throughout.",
+    "The misread may serve or undermine the character's ultimate interests."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A strategic hesitation pattern based on misinterpretation of the other party's signals, producing unintended consequences from false premises.",
+  "disclosure_bias": "withholds based on false confidence or false caution",
+  "dominance_bias": "ambiguous due to misaligned assessment of power",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where hesitation based on mistaken signal interpretation creates dramatic irony or unintended outcomes.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the misread is plausible and produces genuine dramatic consequences.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where hesitation is based on accurate assessment without misread dynamics.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the misread so obvious that the other party would correct it.",
+    "Do not base the misread on information the character could not plausibly lack."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Misread-signal staging provides the ambiguous environment where interpretation errors flourish.",
+      "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when misread mechanics fail to generate dramatic irony.",
+      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The misread is corrected immediately, eliminating the mechanic.",
+    "The misread is based on implausible ignorance rather than reasonable misinterpretation.",
+    "The hesitation produces no consequences from the misread."
+  ],
+  "nonverbal_pairings": [
+    "hesitation based on confident misreading",
+    "other party's surprise at unexpected pause",
+    "growing certainty based on false premises"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of signal-interpretation mechanics, not specific informational errors.",
+    "The misread must be something the character could plausibly maintain."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the hesitation is based on misinterpretation of the other party's signals that produces unintended strategic consequences",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-MISREAD-SIGNAL-V1 expanding pattern family with misinterpretation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-MISREAD-SIGNAL-V1",
+  "relational_dynamic": "a character hesitates based on misinterpretation of signals, producing unintended consequences from false premises",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring misread-based hesitation.",
+    "failure_if_ignored": "The scene fails because hesitation is based on accurate assessment or the misread is corrected too quickly.",
+    "repair_guidance": "Establish ambiguous signals that the character reasonably misinterprets, then maintain the misread through hesitation with measurable consequences."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with hesitation complete and misread intact or partially recognized, leaving consequences contingent on when and how the misread becomes visible.",
+  "scene_use_case": "negotiator delays responding to opponent's bluff, mistaking it for strength",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "uncertain with false confidence",
+  "turn_structure": {
+    "follow_through_move": "Close with hesitation complete and misread producing consequences, creating dramatic irony.",
+    "pressure_move": "The hesitation is shaped by misread signals that constrain the character's assessment of available options.",
+    "response_move": "The other party responds to the hesitation while potentially recognizing or sharing the misinterpretation.",
+    "setup_move": "Establish the ambiguous signals that the character will misinterpret, and the strategic situation requiring response."
+  }
+}

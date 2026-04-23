@@ -28,7 +28,7 @@
     "First move: build a live extraction order tied to terrain and weather, not social closeness.",
     "Leverage sits with the person who can justify evacuation sequence against the map and sky."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-AFTERSHOCK-TRIAGE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\wilderness_exposure\\SLX-WILD-AFTERSHOCK-TRIAGE-V1.json",
   "summary": "Wilderness aftershock triage is about choosing movement-viable survivors first when weather and extraction windows make equal care impossible.",
   "support_strength": "medium"
 }

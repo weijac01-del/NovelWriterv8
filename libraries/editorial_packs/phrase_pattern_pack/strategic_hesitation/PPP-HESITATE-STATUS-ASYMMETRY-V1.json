@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character leverages status difference through hesitation, using the pause to force higher-status party to accommodate lower-status timing or to demonstrate lower-status party's independence from higher-status urgency.",
+  "allowed_variations": [
+    "The status asymmetry can involve formal rank, institutional position, or informal reputation.",
+    "The hesitation may demonstrate independence, test patience, or force status-neutral treatment.",
+    "The higher-status party may accept, resist, or punish the hesitation depending on character."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A strategic hesitation pattern where status-differential pause demonstrates independence and constrains higher-status party's temporal control.",
+  "disclosure_bias": "demonstrates independence through temporal autonomy",
+  "dominance_bias": "subordinate demonstrates control over own timing",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where lower-status character uses hesitation to demonstrate independence from higher-status urgency.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the status asymmetry actually constrains the higher-status party's options or demonstrates genuine independence.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where status gap is irrelevant to hesitation dynamics or higher-status party ignores delay without consequence.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the higher-status party punish hesitation without the demonstration having had its effect.",
+    "Do not make the status gap so small that temporal autonomy is unremarkable."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Status-asymmetry staging provides the hierarchical environment where hesitation demonstrates independence.",
+      "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The servant voice provides the register for managing status-differential timing.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The higher-status party ignores the hesitation without consequence for relationship dynamics.",
+    "The status gap is too small to make temporal autonomy significant.",
+    "The hesitation produces no demonstration of independence or constraint on higher-status party."
+  ],
+  "nonverbal_pairings": [
+    "deliberate pause that demonstrates temporal autonomy",
+    "calm stillness in face of superior's impatience",
+    "controlled timing that signals independence"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of status-differential mechanics, not specific hierarchical relationships.",
+    "The hesitation must demonstrate something the higher-status party would plausibly recognize."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the hesitation must demonstrate lower-status independence and constrain higher-status party's temporal expectations",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-STATUS-ASYMMETRY-V1 expanding pattern family with status-differential mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-STATUS-ASYMMETRY-V1",
+  "relational_dynamic": "a lower-status character hesitates to demonstrate independence from higher-status urgency and constrain temporal expectations",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring status-differential hesitation.",
+    "failure_if_ignored": "The scene fails because the status gap is irrelevant to hesitation or the higher-status party controls timing completely.",
+    "repair_guidance": "Establish that the lower-status character's temporal autonomy demonstrates independence and that the higher-status party must respond to this demonstration."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with hesitation complete and status dynamics shifted, leaving the higher-status party constrained by the lower-status party's demonstrated temporal independence.",
+  "scene_use_case": "junior associate delays response to senior partner's request to demonstrate independent judgment",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "deliberately independent with status demonstration",
+  "turn_structure": {
+    "follow_through_move": "Close with status demonstration complete and higher-status party constrained by demonstrated temporal independence.",
+    "pressure_move": "The hesitation must demonstrate lower-status independence while remaining within bounds that higher-status party will tolerate but notice.",
+    "response_move": "The higher-status party responds to the hesitation with recognition of independence or attempt to reassert temporal control.",
+    "setup_move": "Establish the status gap and the higher-status party's expectation of immediate response that will be deliberately delayed."
+  }
+}

@@ -27,7 +27,7 @@
     "Walk the payload cascade map and confirm repeated explanation has been removed from every dependent beat.",
     "Check that redistributed facts still arrive in a coherent order across the cascade."
   ],
-  "source_record_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\exposition_overload\\PREC-EXPO-HIGH2-CASCADE-V1.json",
   "summary": "Payload order: Frames the defect as information-relay propagation through dependent reveals and recaps rather than as generic cascade prose.",
   "support_strength": "high"
 }

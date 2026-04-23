@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character misreads the relationship between overlapping authorities, appealing to one based on false assumptions about its jurisdiction or power that the other authority does not actually possess; the misread produces unintended jurisdictional consequences.",
+  "allowed_variations": [
+    "The misread can involve overestimating or underestimating an authority's jurisdiction or power.",
+    "The character may realize the misread during the appeal process or act on false premises throughout.",
+    "The misread may serve or undermine the character's ultimate interests."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A nested authority appeal pattern based on misinterpretation of authority relationships, producing unintended jurisdictional consequences.",
+  "disclosure_bias": "discloses based on false interpretation of authority hierarchy",
+  "dominance_bias": "ambiguous due to misaligned authority assessment",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where misreading authority relationships produces unintended jurisdictional outcomes.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the misread is plausible and produces genuine dramatic consequences.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where authority appeals are based on accurate assessment without misread dynamics.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the authority relationships so clear that misread is implausible.",
+    "Do not base the misread on information the character could not plausibly lack."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Misread-signal staging provides the ambiguous environment where authority relationship errors flourish.",
+      "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when misread mechanics fail to generate dramatic irony.",
+      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The misread is corrected immediately by authority clarification.",
+    "The misread is based on implausible ignorance of clear authority relationships.",
+    "The appeal produces no consequences from the misread."
+  ],
+  "nonverbal_pairings": [
+    "confident appeal to wrong authority",
+    "surprise at unexpected jurisdictional limits",
+    "growing realization of authority misalignment"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of authority-misinterpretation mechanics, not specific jurisdictional errors.",
+    "The misread must be something the character could plausibly maintain."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the character appeals based on misinterpretation of authority relationships that produces unintended jurisdictional consequences",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-MISREAD-SIGNAL-V1 expanding pattern family with authority-misinterpretation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-MISREAD-SIGNAL-V1",
+  "relational_dynamic": "a character appeals to authorities while misreading their relationships, producing unintended jurisdictional consequences",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring authority-misread dynamics.",
+    "failure_if_ignored": "The scene fails because authority relationships are accurately understood or the misread is corrected too quickly.",
+    "repair_guidance": "Establish ambiguous authority relationships that the character reasonably misinterprets, then maintain the misread through appeal with measurable consequences."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with appeal complete and misread intact or partially recognized, leaving jurisdiction contingent on when and how the misread becomes visible.",
+  "scene_use_case": "citizen appeals to state agency believing it supersedes local authority when it does not",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "uncertain with false confidence",
+  "turn_structure": {
+    "follow_through_move": "Close with appeal complete and misread producing consequences, creating dramatic irony.",
+    "pressure_move": "The appeal is shaped by misread authority relationships that constrain which jurisdiction the character targets.",
+    "response_move": "The authorities respond to the appeal while potentially clarifying or exploiting the misinterpretation.",
+    "setup_move": "Establish the ambiguous authority relationships that the character will misinterpret in their appeal strategy."
+  }
+}

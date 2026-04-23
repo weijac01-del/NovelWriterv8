@@ -28,7 +28,7 @@
     "Open on silent repositioning toward cover, water, or elevation before direct confrontation language appears.",
     "Leverage belongs to whoever can read terrain and weather drift fastest, not the loudest speaker."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-PREVIOLENCE-HUSH-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\wilderness_exposure\\SLX-WILD-PREVIOLENCE-HUSH-V1.json",
   "summary": "Previolence hush in wilderness exposure is a survival-reading scene: the first usable move is to relocate quietly to defensible ground before anyone names a threat, because wind, distance, and broken sightlines make spoken certainty late.",
   "support_strength": "medium"
 }

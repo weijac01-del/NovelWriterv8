@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character exploits status differences between overlapping authorities, appealing to lower-status bodies in ways that constrain higher-status authorities' options or force them to respond to avoid appearing unresponsive to subordinate concerns.",
+  "allowed_variations": [
+    "The status asymmetry can involve formal rank, institutional hierarchy, or informal reputation.",
+    "The character may appeal to lower-status bodies explicitly or implicitly to pressure higher-status authorities.",
+    "The higher-status authority may respond to, ignore, or punish the status-based appeal strategy."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A nested authority appeal pattern where status differentials between authorities create leverage for the appealing party.",
+  "disclosure_bias": "frames appeal to constrain higher-status authority",
+  "dominance_bias": "lower-status authority appears to gain standing through appeal",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where appeals to lower-status authorities pressure higher-status authorities through status dynamics.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the status asymmetry actually constrains the higher-status authority's options.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where status gap is irrelevant to authority appeal dynamics or higher-status authority ignores lower-status appeals without consequence.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the higher-status authority ignore lower-status appeals without consequence.",
+    "Do not make the status gap so small that the appeal strategy is unremarkable."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Status-asymmetry staging provides the hierarchical environment where lower-status appeals constrain higher-status authorities.",
+      "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The petitioner voice provides the register for managing status-differential appeals.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The higher-status authority ignores lower-status appeals without consequence for reputation or legitimacy.",
+    "The status gap is too small to create meaningful constraint on higher-status authority.",
+    "The appeals to lower-status authorities produce no pressure on higher-status authority."
+  ],
+  "nonverbal_pairings": [
+    "deliberate selection of lower-status forum",
+    "visible deference that constrains higher-status response",
+    "strategic invocation of status hierarchy"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of status-constraint mechanics, not specific hierarchical relationships.",
+    "The status appeal must be something the higher-status authority would plausibly need to address."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the character appeals to lower-status authorities to constrain higher-status authority's options and force responsiveness",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-STATUS-ASYMMETRY-V1 expanding pattern family with status-constraint mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-STATUS-ASYMMETRY-V1",
+  "relational_dynamic": "a character appeals to lower-status authorities to constrain higher-status authority's options and force responsiveness",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring status-differential authority appeals.",
+    "failure_if_ignored": "The scene fails because the status gap is irrelevant to authority dynamics or the higher-status authority ignores appeals completely.",
+    "repair_guidance": "Establish that the higher-status authority values legitimacy and responsiveness, and that lower-status appeals create genuine pressure on their behavior."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with appeals to lower-status authorities complete and higher-status authority constrained, leaving the higher-status party responsive to the lower-status forum's concerns.",
+  "scene_use_case": "appealing to local council to pressure state government response",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "strategic across status-differential forums",
+  "turn_structure": {
+    "follow_through_move": "Close with lower-status appeals complete and higher-status authority constrained by status dynamics.",
+    "pressure_move": "The appeals to lower-status authorities must constrain the higher-status authority's options and force responsiveness to avoid legitimacy cost.",
+    "response_move": "The higher-status authority responds to lower-status appeals with either engagement, dismissal with legitimacy cost, or attempt to reassert status dominance.",
+    "setup_move": "Establish the status hierarchy between authorities and the appealing party's strategy of using lower-status forums to pressure higher-status response."
+  }
+}

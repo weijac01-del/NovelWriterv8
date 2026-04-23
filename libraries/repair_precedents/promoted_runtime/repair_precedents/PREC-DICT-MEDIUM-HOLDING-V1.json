@@ -27,7 +27,7 @@
     "Validate that every key term in the holding cluster now belongs to the same register family.",
     "Check that narrator, dialogue, and internal thought are no longer fighting over incompatible vocabulary levels."
   ],
-  "source_record_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\diction_false_note\\PREC-DICT-MEDIUM-HOLDING-V1.json",
   "summary": "Lexicon truth: Turns the defect into glossary-corridor reconstruction instead of generic containment rhetoric.",
   "support_strength": "medium"
 }

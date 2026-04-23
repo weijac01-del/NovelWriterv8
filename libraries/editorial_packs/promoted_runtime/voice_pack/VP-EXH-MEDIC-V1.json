@@ -28,7 +28,7 @@
     "resource scarcity grief",
     "Medic exhausted voice: protocol care under impossible load."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/exhausted_caretaker/VP-EXH-MEDIC-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\exhausted_caretaker\\VP-EXH-MEDIC-V1.json",
   "summary": "Stress shifts to clipped triage calls and moral-injury aftershocks between tasks.",
   "support_strength": "high"
 }

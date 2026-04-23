@@ -27,7 +27,7 @@
     "Confirm Blueprint rules, planning notes, prose, and runtime references now encode the same governing law stack.",
     "Check that no project lane still grants authority to the broken capability or cost baseline."
   ],
-  "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\world_rule_breach\\PREC-WORLD-CRITICAL-GLOBAL-V1.json",
   "summary": "Cost law: Defines how project-wide law authority must be reset before any dependent scene or plan can be trusted again.",
   "support_strength": "high"
 }

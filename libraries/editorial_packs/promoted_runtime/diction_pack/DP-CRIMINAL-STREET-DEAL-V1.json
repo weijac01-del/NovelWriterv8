@@ -29,7 +29,7 @@
     "criminal scenes rely on attitude slang while never naming route, weight, cash state, or exposure risk",
     "lean"
   ],
-  "source_record_path": "libraries/editorial_packs/diction_pack/criminal/DP-CRIMINAL-STREET-DEAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\diction_pack\\criminal\\DP-CRIMINAL-STREET-DEAL-V1.json",
   "summary": "Keep deal scenes compressed, distrustful, and logistics-aware so criminal exchange stays about liability and movement, not generic swagger.",
   "support_strength": "high"
 }

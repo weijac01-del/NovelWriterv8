@@ -27,7 +27,7 @@
     "Validate that every beat in the holding cluster now obeys the same rule and cost model.",
     "Check that no adjacent scene still assumes the old impossible action or missing sanction."
   ],
-  "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-MEDIUM-HOLDING-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\world_rule_breach\\PREC-WORLD-MEDIUM-HOLDING-V1.json",
   "summary": "Cost law: Turns the problem into exception-corridor repair with explicit cost, sanction, and capability accounting.",
   "support_strength": "medium"
 }

@@ -28,7 +28,7 @@
     "Verify the repaired line now carries recognizable cadence and lexical markers for the speaker.",
     "Check that the restored signature still fits the current pressure level and does not read as pasted-on catchphrase work."
   ],
-  "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\voice_collapse\\PREC-VOICE-LOW-LOCAL-V1.json",
   "summary": "Idiolect trace: Keeps a tiny break in idiolect markers, cadence, silence behavior, and interiority signature from being mistaken for a whole-chapter rewrite problem.",
   "support_strength": "medium"
 }

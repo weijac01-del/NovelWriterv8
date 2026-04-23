@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character concedes to threat in a private context where no external witnesses exist, extracting binding promises about the scope of concession or creating mutual vulnerability that locks the threatening party into reciprocal discretion; the privacy becomes leverage.",
+  "allowed_variations": [
+    "The private lock can involve mutual knowledge of sensitive information, shared culpability, or reciprocal vulnerability.",
+    "The character may initiate the privacy condition or exploit naturally occurring confidentiality.",
+    "The private lock may be implicit in shared circumstances or explicitly negotiated during concession."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A concession-under-threat pattern where the absence of witnesses creates mutual vulnerability that constrains the threatening party's future use of the concession.",
+  "disclosure_bias": "strategic disclosure of mutual vulnerability",
+  "dominance_bias": "initially threatening party holds power, yielding party creates parity through mutual exposure",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where concession occurs in private and the yielding party leverages mutual vulnerability to constrain future use of the concession.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the private lock creates genuine mutual constraint rather than one-sided vulnerability.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where private concession lacks mutual vulnerability or the yielding party has no leverage over future disclosure.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not allow the threatening party to have sole control over future disclosure of the concession.",
+    "Do not make the privacy contingent on external enforcement rather than mutual vulnerability."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Pre-violence hush staging provides the enclosed environment where mutual vulnerability can be established.",
+      "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The field-leader voice provides the register for managing private concession dynamics.",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The private lock is one-sided, leaving the yielding party vulnerable without reciprocal constraint on the threatener.",
+    "The privacy is enforced by external parties rather than mutual interest.",
+    "The yielding party concedes without leveraging the private context for any mutual vulnerability."
+  ],
+  "nonverbal_pairings": [
+    "mutual acknowledgment of isolation",
+    "deliberate creation of shared exposure",
+    "tacit understanding of mutual silence binding"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of mutual-vulnerability mechanics, not specific confidentiality agreements.",
+    "The private lock must be something both parties have equal incentive to maintain."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the yielding party must concede while using the private context to create mutual vulnerability that constrains the threatening party's future options",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-PRIVATE-LOCK-V1 expanding pattern family with mutual-vulnerability mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-PRIVATE-LOCK-V1",
+  "relational_dynamic": "a character concedes under threat in a private context, creating mutual vulnerability that constrains the threatening party's future use of the concession",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring private concession with mutual leverage.",
+    "failure_if_ignored": "The scene fails because the private concession leaves the yielding party uniquely vulnerable or the threatening party can exploit the concession without consequence.",
+    "repair_guidance": "Rebuild by establishing mutual vulnerability during the private concession that gives both parties equal interest in discretion."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with private concession complete and mutual vulnerability established, leaving both parties bound by shared exposure regardless of the explicit terms conceded.",
+  "scene_use_case": "a subordinate concedes to superior's demand in private meeting, extracting mutual silence about superior's vulnerability",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "intimate and enclosed with mutual assessment",
+  "turn_structure": {
+    "follow_through_move": "Close with the mutual vulnerability acknowledged and both parties understanding the shared exposure that constrains future disclosure.",
+    "pressure_move": "The yielding party must identify and secure mutual vulnerability that gives the threatening party equal interest in maintaining discretion.",
+    "response_move": "The threatening party accepts the concession while recognizing or resisting the mutual vulnerability being created.",
+    "setup_move": "Establish the private context where no external witnesses exist and mutual vulnerability can be created and enforced."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character appeals to overlapping authorities in public context, using audience witness to force authorities into consistent public positions and prevent private deal-making that would disadvantage the appealing party.",
+  "allowed_variations": [
+    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver.",
+    "You may alter pacing if the public reveal branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the public reveal outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "Nested Authority Appeal record centered on public witness; engine: the key move is audience exposure that constrains multiple authorities' private flexibility.",
+  "disclosure_bias": "full public disclosure to force accountability",
+  "dominance_bias": "shifts as public audience constrains authorities",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where public appeals to multiple authorities force consistent public positions.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the public witness actually constrains authorities' private flexibility.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where public appeals produce no different dynamics than private appeals.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let authorities ignore public witness without consequence.",
+    "Do not make the public context irrelevant to the appeal's effect."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Public-masking staging provides the audience environment where multiple authority appeals produce accountability dynamics.",
+      "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when public mechanics fail to generate scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The public reveal mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the public reveal pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the public reveal event."
+  ],
+  "nonverbal_pairings": [
+    "public forum selection for maximum witness",
+    "deliberate audience inclusion in authority appeals",
+    "visible documentation of public positions taken"
+  ],
+  "originality_rules": [
+    "Keep the engine on public-witness mechanics, not generic performance shapes.",
+    "Differentiate records by how the audience constrains multiple authorities' private flexibility."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the key move is public witness exposure that constrains authorities' options; the scene cannot progress without choosing how audience becomes accountability mechanism across jurisdictions.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-PUBLIC-REVEAL-V1 expanding pattern family with public-witness mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-PUBLIC-REVEAL-V1",
+  "relational_dynamic": "nested authority appeal dynamic where public witness exposure constrains multiple authorities' private flexibility.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising public authority-appeal scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "nested authority appeal scenes lose public accountability mechanics and become private appeal only.",
+    "repair_guidance": "Ensure the public audience actively constrains authorities' private options and forces position consistency they might evade confidentially."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who controls narrative authority over the public positions and their interpretation.",
+  "scene_use_case": "publicly appealing to multiple government agencies simultaneously before press",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "public and witnessed across multiple forums",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes who controls narrative authority over the public positions and their interpretation.",
+    "pressure_move": "Pressure source: the key move is public witness exposure that constrains authorities' options, producing accountability cost across jurisdictions.",
+    "response_move": "Possible responses are: coordinated public position, divergent public responses, or attempts to move discussion to private forums.",
+    "setup_move": "Establish the public context where audience witness creates accountability. Contextual trigger: publicly appealing to multiple government agencies simultaneously before press."
+  }
+}

@@ -28,7 +28,7 @@
     "queue saturation monitoring",
     "Dispatch clipped voice: bandwidth governance in real time."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/clipped_procedural/VP-CLP-DISPATCH-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\clipped_procedural\\VP-CLP-DISPATCH-V1.json",
   "summary": "Stress compresses into protocol codes, queue triage, and repeat-back discipline.",
   "support_strength": "high"
 }
