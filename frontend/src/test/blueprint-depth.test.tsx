@@ -56,5 +56,6 @@ describe('Blueprint section depth', () => {
     expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
     expect(screen.getByText('Blueprint Section')).toBeInTheDocument();
     expect(screen.getByLabelText(/Beat model/i)).toBeInTheDocument();
+    expect(screen.queryByText('story_structure')).not.toBeInTheDocument();
   });
 });

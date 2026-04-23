@@ -38,6 +38,9 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Blueprint is implemented as a seven-section governing design surface (Premise & Positioning, Story Structure, Cast, World & Continuity, Chapter Spine, Style & Editorial Intent, Revision Guardrails).
 - New projects now auto-provision an unlocked Blueprint shell artifact at project creation, and Blueprint also exposes an explicit on-surface "Create Blueprint" provisioning action for legacy/fresh projects that still have no Blueprint artifact.
 - Blueprint section editing uses full-screen modal takeover behavior with explicit section-state semantics (not-started / in-progress / complete).
+- Blueprint section browser now always renders all seven canonical sections (mode policy no longer hides section cards), surfaces Blueprint-owned next-step guidance, and distinguishes no-Blueprint state vs empty auto-provisioned shell vs substantively started Blueprint state.
+- Blueprint full-screen modal now enforces dirty-exit protection on close/cancel/escape/backdrop dismiss, renders canonical section icons in the modal header, and preserves truthful save lifecycle behavior for composite sections (no success close/toast until both spec + section-document writes complete).
+- Blueprint section-status fail-closed cards now expose source-granular failure truth (spec fields vs section docs vs legacy fallback source) with source-specific retry actions; legacy fallback presence is also signaled at section-card and modal context.
 - Blueprint preserves structured spec-field richness behind writer-facing sections using `novel_spec` + related structured data instead of collapsing to shallow section placeholders.
 - Readiness routing for Blueprint-owned issues targets concrete writer-editable controls where available; advanced/source fallback remains secondary.
 

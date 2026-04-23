@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
-import { getArtifactDetail, getArtifacts, provisionProjectBlueprint } from '../api/client';
+import { getArtifactDetail, getArtifacts, provisionProjectBlueprint, saveArtifact } from '../api/client';
 
 // Fresh project: no spec artifact exists, empty artifacts list
 vi.mock('../api/client', () => ({
@@ -60,15 +60,6 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
   }),
 }));
 
-const mockNavigate = vi.fn();
-vi.mock('react-router-dom', async () => {
-  const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom');
-  return {
-    ...actual,
-    useNavigate: () => mockNavigate,
-  };
-});
-
 describe('BlueprintPage fresh project (no spec artifact)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -103,16 +94,6 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     await screen.findByTestId('blueprint-fresh-state');
 
     expect(screen.getByRole('button', { name: /Create Blueprint/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Generate in Guided Workflow/i })).toBeInTheDocument();
-  });
-
-  it('clicking Generate navigates to /new-run', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<BlueprintPage />);
-    await screen.findByTestId('blueprint-fresh-state');
-
-    await user.click(screen.getByRole('button', { name: /Generate in Guided Workflow/i }));
-    expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('/new-run'));
   });
 
   it('still shows Blueprint Sections grid for fresh project', async () => {
@@ -125,7 +106,7 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
     renderWithProviders(<BlueprintPage />);
     await screen.findByTestId('blueprint-sections');
 
-    expect(screen.getAllByText(/Create Blueprint first from the Blueprint header card/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Blueprint required before section editing/i).length).toBeGreaterThan(0);
 
     // "Create Section" buttons must NOT appear without a Blueprint
     expect(screen.queryByRole('button', { name: /Create Section/i })).not.toBeInTheDocument();
@@ -137,6 +118,45 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
 
     expect(screen.getByText('Blueprint Sections')).toBeInTheDocument();
     expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
+  });
+
+  it('does not close modal on unsaved Escape dismissal when user declines discard', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(false);
+
+    vi.mocked(getArtifacts).mockResolvedValueOnce({
+      artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1 }],
+    } as never);
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: { title: '', premise: '' },
+    } as never);
+
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-create-section-style_editorial_intent'));
+    await user.type(screen.getByLabelText('Tone'), 'Tense');
+
+    await user.keyboard('{Escape}');
+    expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
+  });
+
+  it('keeps modal open and shows error when composite child-doc save fails after spec save succeeds', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getArtifacts).mockResolvedValueOnce({
+      artifacts: [{ artifact_id: 'SPEC-001', type: 'novel_spec', lock_status: 'unlocked', revision_count: 1 }],
+    } as never);
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({ artifact: { title: 'Archive Siege' } } as never);
+    vi.mocked(saveArtifact).mockResolvedValueOnce({ artifact_id: 'SPEC-001', artifact: {} } as never);
+    const { saveChildDocument } = await import('../api/client');
+    vi.mocked(saveChildDocument).mockRejectedValueOnce(new Error('child-doc down') as never);
+
+    renderWithProviders(<BlueprintPage />);
+    await user.click(await screen.findByTestId('blueprint-open-section-premise_positioning'));
+    await user.type(screen.getByLabelText('Premise'), 'A governed premise');
+    await user.click(screen.getByTestId('blueprint-section-modal-save-premise_positioning'));
+
+    await waitFor(() => expect(vi.mocked(saveArtifact)).toHaveBeenCalled());
+    await waitFor(() => expect(vi.mocked(saveChildDocument)).toHaveBeenCalled());
+    expect(screen.getByTestId('blueprint-section-modal')).toBeInTheDocument();
   });
 });
 
@@ -163,18 +183,7 @@ describe('BlueprintPage default auto-provisioned project path', () => {
     } as never);
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: {
-        metadata: {
-          id: 'SPEC-001',
-          type: 'novel_spec',
-          status: 'draft',
-          version: 'v1.0',
-          created: '2026-01-01',
-          updated: '2026-01-01',
-          depends_on: [],
-          tags: [],
-          provenance: { source: 'generated', rights: 'owned' },
-          summary: 'Blueprint draft for My Fresh Novel.',
-        },
+        metadata: {},
         lock_status: 'unlocked',
         commercial_positioning: {
           genre: '',
@@ -211,7 +220,7 @@ describe('BlueprintPage default auto-provisioned project path', () => {
 
     expect(await screen.findByTestId('blueprint-sections')).toBeInTheDocument();
     expect(screen.queryByTestId('blueprint-fresh-state')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Create Blueprint/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Generate in Guided Workflow/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId('blueprint-empty-shell-state')).toBeInTheDocument();
+    expect(screen.getByText(/Next best section:/i)).toBeInTheDocument();
   });
 });

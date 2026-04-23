@@ -14,7 +14,7 @@
  *   workflow. The user stays in the Blueprint product context.
  */
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { ChildDocumentType } from '../../types/api';
 import type { BlueprintSectionDef } from '../../config/blueprintSections';
@@ -40,6 +40,7 @@ import { ChapterOutlineEditor } from './ChapterOutlineEditor';
 import { WorldSettingEditor } from './WorldSettingEditor';
 import { MarketPositioningEditor } from './MarketPositioningEditor';
 import { RevisionPlanEditor } from './RevisionPlanEditor';
+import { BLUEPRINT_SECTION_ICONS } from '../../lib/icons/uiIcons';
 
 // ---------------------------------------------------------------------------
 // Styles
@@ -259,6 +260,7 @@ export interface BlueprintSectionModalProps {
     childDocDraft: Record<string, unknown>;
   }) => void;
 
+  legacyFallbackPreview?: string | null;
   onClose: () => void;
 }
 
@@ -276,6 +278,7 @@ export function BlueprintSectionModal({
   childDoc,
   onSaveChildDoc,
   onSaveComposite,
+  legacyFallbackPreview = null,
   onClose,
 }: BlueprintSectionModalProps) {
   const isSpecFields = section.persistence.type === 'spec_fields';
@@ -295,6 +298,27 @@ export function BlueprintSectionModal({
 
   // --- Child-doc state ---
   const [childDocDraft, setChildDocDraft] = useState<Record<string, unknown>>({});
+  const [initialSpecDraft, setInitialSpecDraft] = useState<Record<string, string>>({});
+  const [initialChildDocDraft, setInitialChildDocDraft] = useState<Record<string, unknown>>({});
+  const SectionIcon = BLUEPRINT_SECTION_ICONS[section.icon];
+
+  const normalizeValue = useCallback((value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map((item) => normalizeValue(item));
+    if (value && typeof value === 'object') {
+      const sortedEntries = Object.entries(value as Record<string, unknown>)
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([key, nestedValue]) => [key, normalizeValue(nestedValue)] as const);
+      return Object.fromEntries(sortedEntries);
+    }
+    return value;
+  }, []);
+
+  const isDirty = useMemo(() => {
+    if (readOnly) return false;
+    const specChanged = JSON.stringify(normalizeValue(specDraft)) !== JSON.stringify(normalizeValue(initialSpecDraft));
+    const childChanged = JSON.stringify(normalizeValue(childDocDraft)) !== JSON.stringify(normalizeValue(initialChildDocDraft));
+    return specChanged || childChanged;
+  }, [childDocDraft, initialChildDocDraft, initialSpecDraft, normalizeValue, readOnly, specDraft]);
 
   // Hydrate draft when modal opens
   useEffect(() => {
@@ -302,11 +326,20 @@ export function BlueprintSectionModal({
     if (isSpecFields || isComposite) {
       const { draft, originalKeys: ok, originalLocations: ol } = buildSpecDraft(specDetail);
       setSpecDraft(draft);
+      setInitialSpecDraft(draft);
       setOriginalKeys(ok);
       setOriginalLocations(ol);
+    } else {
+      setSpecDraft({});
+      setInitialSpecDraft({});
     }
     if (!isSpecFields || isComposite) {
-      setChildDocDraft(buildChildDocDraft(childDoc));
+      const childDraft = buildChildDocDraft(childDoc);
+      setChildDocDraft(childDraft);
+      setInitialChildDocDraft(childDraft);
+    } else {
+      setChildDocDraft({});
+      setInitialChildDocDraft({});
     }
     // Re-hydrate only when the section changes or the modal re-opens
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -347,8 +380,17 @@ export function BlueprintSectionModal({
       ? handleSaveComposite
       : handleSaveChildDoc;
 
+  const requestClose = useCallback(() => {
+    if (isSaving) return;
+    if (isDirty) {
+      const confirmed = window.confirm('Discard unsaved Blueprint section changes?');
+      if (!confirmed) return;
+    }
+    onClose();
+  }, [isDirty, isSaving, onClose]);
+
   return (
-    <Dialog.Root open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+    <Dialog.Root open={isOpen} onOpenChange={(open) => { if (!open) requestClose(); }}>
       <Dialog.Portal>
         <Dialog.Overlay
           style={overlayStyle}
@@ -357,6 +399,17 @@ export function BlueprintSectionModal({
         <Dialog.Content
           style={dialogStyle}
           data-testid="blueprint-section-modal"
+          onEscapeKeyDown={(event) => {
+            event.preventDefault();
+            requestClose();
+          }}
+          onPointerDownOutside={(event) => {
+            event.preventDefault();
+            requestClose();
+          }}
+          onInteractOutside={(event) => {
+            event.preventDefault();
+          }}
         >
           {/* ── Header ── */}
           <div style={modalHeaderStyle}>
@@ -366,7 +419,7 @@ export function BlueprintSectionModal({
               </div>
               <Dialog.Title asChild>
                 <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span aria-hidden="true">{section.icon}</span>
+                  <span aria-hidden="true"><SectionIcon size={18} /></span>
                   {section.label}
                 </h2>
               </Dialog.Title>
@@ -382,6 +435,10 @@ export function BlueprintSectionModal({
                 className="btn btn-ghost btn-sm"
                 style={{ flexShrink: 0, marginTop: 2 }}
                 aria-label="Close section"
+                onClick={(event) => {
+                  event.preventDefault();
+                  requestClose();
+                }}
               >
                 ✕
               </button>
@@ -402,6 +459,15 @@ export function BlueprintSectionModal({
                 <div className="card-body" style={{ padding: '0.65rem 0.8rem' }}>
                   <p className="text-xs text-muted" style={{ margin: 0 }}>
                     Blueprint is locked. This section is open in read-only mode.
+                  </p>
+                </div>
+              </div>
+            ) : null}
+            {!readOnly && legacyFallbackPreview ? (
+              <div className="card" style={{ marginBottom: '1rem', borderStyle: 'dashed' }}>
+                <div className="card-body" style={{ padding: '0.65rem 0.8rem' }}>
+                  <p className="text-xs text-muted" style={{ margin: 0 }}>
+                    This section currently relies on legacy fallback context. Save this section to replace fallback-only state with canonical section truth.
                   </p>
                 </div>
               </div>
@@ -478,7 +544,7 @@ export function BlueprintSectionModal({
               className={readOnly ? 'btn btn-secondary' : 'btn btn-secondary'}
               disabled={isSaving}
               data-testid="blueprint-section-modal-cancel"
-              onClick={onClose}
+              onClick={requestClose}
             >
               {readOnly ? 'Done reviewing' : 'Cancel'}
             </button>

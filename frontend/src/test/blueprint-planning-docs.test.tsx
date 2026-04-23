@@ -42,13 +42,13 @@ describe('Blueprint surface contract', () => {
     renderWithProviders(<BlueprintPage />);
 
     await screen.findByTestId('blueprint-sections');
-    expect(screen.getByText('Premise & Positioning')).toBeInTheDocument();
-    expect(screen.getByText('Story Structure')).toBeInTheDocument();
-    expect(screen.getByText('Cast')).toBeInTheDocument();
-    expect(screen.getByText('World & Continuity')).toBeInTheDocument();
-    expect(screen.getByText('Chapter Spine')).toBeInTheDocument();
-    expect(screen.getByText('Style & Editorial Intent')).toBeInTheDocument();
-    expect(screen.getByText('Revision Guardrails')).toBeInTheDocument();
+    expect(screen.getAllByText('Premise & Positioning').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Story Structure').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Cast').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('World & Continuity').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Chapter Spine').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Style & Editorial Intent').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Revision Guardrails').length).toBeGreaterThan(0);
     expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
   });
 

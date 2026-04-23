@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
 import {
   getArtifacts,
   getArtifactDetail,
@@ -16,9 +15,7 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
-import { useModeStore } from '../store/modeStore';
 import { buildChildDocumentPayload } from '../utils/childDocuments';
-import { buildProjectPath } from '../utils/projectRoutes';
 import { describeApiError } from '../utils/apiErrors';
 import { formatPersistenceMode, formatSpecLockLabel } from '../utils/displayLabels';
 import { getBlueprintSectionState, type BlueprintSectionState } from '../utils/blueprintCompletion';
@@ -157,7 +154,6 @@ function LegacySectionSummary({ preview }: { preview: string }) {
 }
 
 export function BlueprintPage() {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const addToast = useAppStore((s) => s.addToast);
   const {
@@ -188,11 +184,6 @@ export function BlueprintPage() {
     [governedScaffolds],
   );
 
-  const modePolicy = useModeStore((s) => s.policy);
-  const hiddenDocTypes = useMemo(
-    () => new Set(modePolicy?.hidden_document_types ?? []),
-    [modePolicy?.hidden_document_types],
-  );
 
   const artifactsQuery = useQuery({
     queryKey: ['blueprint-artifacts', currentProjectId],
@@ -302,15 +293,6 @@ export function BlueprintPage() {
         create_revision: false,
       });
     },
-    onSuccess: () => {
-      closeSection();
-      queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
-      queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
-      addToast('Book Design saved.', 'success');
-    },
-    onError: (error: Error) => {
-      addToast(describeApiError(error, `Failed to save: ${error.message}`), 'error');
-    },
   });
 
   const saveChildDocMutation = useMutation({
@@ -331,15 +313,6 @@ export function BlueprintPage() {
       });
       return saveChildDocument(currentProjectId, childDocType, body);
     },
-    onSuccess: (_result, { childDocType }) => {
-      closeSection();
-      queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
-      queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
-      addToast(`${CHILD_DOCUMENT_LABELS[childDocType] ?? 'Section'} saved.`, 'success');
-    },
-    onError: (error: Error) => {
-      addToast(describeApiError(error, `Failed to save section: ${error.message}`), 'error');
-    },
   });
 
   const isSaving = saveSpecMutation.isPending || saveChildDocMutation.isPending;
@@ -359,25 +332,41 @@ export function BlueprintPage() {
   });
 
   const handleSaveSpecFields = useCallback(
-    (mergedPayload: Record<string, unknown>) => {
-      saveSpecMutation.mutate(mergedPayload);
+    async (mergedPayload: Record<string, unknown>) => {
+      try {
+        await saveSpecMutation.mutateAsync(mergedPayload);
+        closeSection();
+        queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
+        queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts'] });
+        addToast('Book Design saved.', 'success');
+      } catch (error) {
+        const typedError = error instanceof Error ? error : new Error('Unknown save failure.');
+        addToast(describeApiError(typedError, `Failed to save: ${typedError.message}`), 'error');
+      }
     },
-    [saveSpecMutation],
+    [addToast, closeSection, queryClient, saveSpecMutation],
   );
 
   const handleSaveChildDoc = useCallback(
-    (draft: Record<string, unknown>) => {
+    async (draft: Record<string, unknown>) => {
       if (!openSectionDef || openSectionDef.persistence.type !== 'child_document') return;
-      saveChildDocMutation.mutate({
-        childDocType: openSectionDef.persistence.childDocType,
-        draft,
-      });
+      try {
+        const childDocType = openSectionDef.persistence.childDocType;
+        await saveChildDocMutation.mutateAsync({ childDocType, draft });
+        closeSection();
+        queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
+        queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
+        addToast(`${CHILD_DOCUMENT_LABELS[childDocType] ?? 'Section'} saved.`, 'success');
+      } catch (error) {
+        const typedError = error instanceof Error ? error : new Error('Unknown save failure.');
+        addToast(describeApiError(typedError, `Failed to save section: ${typedError.message}`), 'error');
+      }
     },
-    [openSectionDef, saveChildDocMutation],
+    [addToast, closeSection, currentProjectId, openSectionDef, queryClient, saveChildDocMutation],
   );
 
   const handleSaveComposite = useCallback(
-    ({
+    async ({
       specPayload,
       childDocDraft,
     }: {
@@ -386,17 +375,58 @@ export function BlueprintPage() {
     }) => {
       if (!openSectionDef || openSectionDef.persistence.type !== 'composite') return;
       const { childDocType } = openSectionDef.persistence;
-      saveSpecMutation.mutate(specPayload, {
-        onSuccess: () => {
-          saveChildDocMutation.mutate({
-            childDocType,
-            draft: childDocDraft,
-          });
-        },
-      });
+      try {
+        await saveSpecMutation.mutateAsync(specPayload);
+        await saveChildDocMutation.mutateAsync({ childDocType, draft: childDocDraft });
+        closeSection();
+        queryClient.invalidateQueries({ queryKey: ['blueprint-spec-detail'] });
+        queryClient.invalidateQueries({ queryKey: ['blueprint-child-docs', currentProjectId] });
+        queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
+        addToast(`${CHILD_DOCUMENT_LABELS[childDocType] ?? 'Section'} saved.`, 'success');
+      } catch (error) {
+        const typedError = error instanceof Error ? error : new Error('Unknown save failure.');
+        addToast(
+          describeApiError(
+            typedError,
+            `Composite save failed. Partial progress may exist; retry to complete section truth: ${typedError.message}`,
+          ),
+          'error',
+        );
+      }
     },
-    [openSectionDef, saveChildDocMutation, saveSpecMutation],
+    [addToast, closeSection, currentProjectId, openSectionDef, queryClient, saveChildDocMutation, saveSpecMutation],
   );
+
+  const sectionStatusFailures = {
+    specFields: Boolean(specArtifact && specDetailQuery.isError),
+    sectionDocuments: childDocsQuery.isError,
+    legacyFallback: hasLegacyBlueprintArtifacts && legacyBlueprintQueriesError,
+  };
+  const hasSectionStatusFailure =
+    sectionStatusFailures.specFields || sectionStatusFailures.sectionDocuments || sectionStatusFailures.legacyFallback;
+
+  const sectionStates = useMemo(() => {
+    return BLUEPRINT_SECTIONS.map((section) => {
+      const childDoc = getChildDocForSection(section, childDocByType);
+      const computed = getBlueprintSectionState(section, specArtifact, specDetail, childDoc);
+      const fallback = legacyBlueprintFallbacks.get(section.key);
+      return {
+        section,
+        state: computed === 'not_started' && fallback ? fallback.state : computed,
+        hasLegacyFallback: Boolean(fallback),
+      };
+    });
+  }, [childDocByType, legacyBlueprintFallbacks, specArtifact, specDetail]);
+  const allNotStarted = sectionStates.every((entry) => entry.state === 'not_started');
+  const hasLegacySignal = sectionStates.some((entry) => entry.hasLegacyFallback);
+  const blueprintShellState: 'no_blueprint' | 'empty_shell' | 'started' = !specArtifact
+    ? 'no_blueprint'
+    : allNotStarted && !hasLegacySignal
+      ? 'empty_shell'
+      : 'started';
+  const nextSection = sectionStates.find((entry) => entry.state === 'not_started')
+    ?? sectionStates.find((entry) => entry.state === 'in_progress')
+    ?? null;
 
   if (resolution === 'resolving') {
     return <LoadingSpinner message="Resolving project context…" />;
@@ -419,7 +449,7 @@ export function BlueprintPage() {
     return <LoadingSpinner message="Loading Blueprint section status…" />;
   }
 
-  if (specDetailQuery.isError || childDocsQuery.isError || legacyBlueprintQueriesError) {
+  if (hasSectionStatusFailure) {
     return (
       <div className="blueprint-page">
         <div className="page-header">
@@ -436,6 +466,11 @@ export function BlueprintPage() {
             <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
               We couldn’t load the latest Blueprint section details. Retry to confirm section truth before reviewing decisions.
             </p>
+            <ul className="text-xs text-muted" style={{ marginTop: 0, marginBottom: '0.75rem', paddingLeft: '1rem' }}>
+              {sectionStatusFailures.specFields ? <li>Blueprint fields source failed.</li> : null}
+              {sectionStatusFailures.sectionDocuments ? <li>Section document source failed.</li> : null}
+              {sectionStatusFailures.legacyFallback ? <li>Legacy fallback source failed.</li> : null}
+            </ul>
             <div className="flex gap-2 flex-wrap">
               <button className="btn btn-secondary btn-sm" onClick={() => specDetailQuery.refetch()} disabled={!specArtifact}>
                 Retry Blueprint fields
@@ -488,7 +523,7 @@ export function BlueprintPage() {
         blockers={handoff?.draft_blockers ?? []}
       />
 
-      {!specArtifact && !hasLegacyBlueprintArtifacts && (
+      {blueprintShellState === 'no_blueprint' && !hasLegacyBlueprintArtifacts && (
         <div className="card mb-4" data-testid="blueprint-fresh-state">
           <div className="card-body">
             <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
@@ -511,16 +546,28 @@ export function BlueprintPage() {
             >
               {provisionBlueprintMutation.isPending ? 'Creating Blueprint…' : 'Create Blueprint'}
             </button>
-            <button
-              className="btn btn-secondary btn-sm"
-              data-testid="blueprint-generate-btn"
-              onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
-            >
-              Generate in Guided Workflow
-            </button>
           </div>
         </div>
       )}
+      {blueprintShellState === 'empty_shell' ? (
+        <div className="card mb-4" data-testid="blueprint-empty-shell-state">
+          <div className="card-body">
+            <p className="text-sm" style={{ marginTop: 0 }}>
+              Blueprint shell is ready. Start section authoring now to establish governing design truth.
+            </p>
+            {nextSection ? (
+              <button
+                className="btn btn-primary btn-sm"
+                type="button"
+                data-testid={`blueprint-start-next-${nextSection.section.key}`}
+                onClick={() => openSection(nextSection.section.key)}
+              >
+                Start here: {nextSection.section.label}
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       <div className="card mb-4" data-testid="blueprint-sections">
         <div className="card-header">
@@ -537,15 +584,18 @@ export function BlueprintPage() {
           </div>
         )}
         <div className="card-body">
+          {!specArtifact ? (
+            <p className="text-xs text-muted" style={{ marginTop: 0 }}>
+              Create Blueprint once to unlock section editing across all seven sections.
+            </p>
+          ) : null}
+          {specArtifact && nextSection ? (
+            <p className="text-xs text-muted" style={{ marginTop: 0 }}>
+              Next best section: <strong>{nextSection.section.label}</strong>.
+            </p>
+          ) : null}
           <div className="blueprint-foundation-grid">
-            {BLUEPRINT_SECTIONS.filter((section) => {
-              if (section.persistence.type === 'spec_fields') return true;
-              const { childDocType, legacyArtifactType } = section.persistence;
-              return (
-                childDocByType.has(childDocType) ||
-                !hiddenDocTypes.has(legacyArtifactType)
-              );
-            }).map((section) => (
+            {BLUEPRINT_SECTIONS.map((section) => (
               <SectionCard
                 key={section.key}
                 section={section}
@@ -573,6 +623,7 @@ export function BlueprintPage() {
           childDoc={getChildDocForSection(openSectionDef, childDocByType)}
           onSaveChildDoc={handleSaveChildDoc}
           onSaveComposite={handleSaveComposite}
+          legacyFallbackPreview={legacyBlueprintFallbacks.get(openSectionDef.key)?.preview ?? null}
           onClose={closeSection}
         />
       )}
@@ -586,7 +637,7 @@ interface SectionCardProps {
   specDetail: Record<string, unknown> | undefined;
   childDoc: Record<string, unknown> | undefined;
   specLocked: boolean;
-  legacyFallback?: { preview: string; state: 'in_progress' | 'complete' };
+  legacyFallback?: { preview: string; state: 'in_progress' };
   sectionFocus: Record<string, string[]>;
   onOpen: (key: string) => void;
 }
@@ -627,7 +678,10 @@ function SectionCard({
           <span aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }}><SectionIcon size={16} /></span>
           {section.label}
         </strong>
-        <Badge label={badge.label} variant={badge.variant} />
+        <div className="flex gap-2">
+          {legacyFallback ? <Badge label="Legacy fallback" variant="info" /> : null}
+          <Badge label={badge.label} variant={badge.variant} />
+        </div>
       </div>
 
       <div className="blueprint-section-focus-points">
@@ -667,7 +721,7 @@ function SectionCard({
 
       <div className="blueprint-section-card-footer">
         {needsBlueprint ? (
-          <span className="text-xs text-muted">Create Blueprint first from the Blueprint header card.</span>
+          <span className="text-xs text-muted">Blueprint required before section editing.</span>
         ) : specLocked ? (
           <button
             className="btn btn-secondary btn-sm"
