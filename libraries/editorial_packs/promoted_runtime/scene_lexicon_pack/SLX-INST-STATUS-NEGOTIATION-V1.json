@@ -28,7 +28,7 @@
     "First move: present or revoke a credential that changes queue priority or door permissions.",
     "Leverage model: gatekeeping rights and record visibility."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-STATUS-NEGOTIATION-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\institutional_corridor\\SLX-INST-STATUS-NEGOTIATION-V1.json",
   "summary": "Institutional corridor status negotiation is credential-and-priority bargaining over who may authorize exceptions in a queued system.",
   "support_strength": "medium"
 }

@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character yields under pressure but inserts a verification mechanism that forces the threatening party to confirm the concession's terms in a revisitable form; the checkback creates future accountability by making the threat itself auditable.",
+  "allowed_variations": [
+    "The checkback mechanism can range from written confirmation to third-party witness to recorded acknowledgment.",
+    "The character inserting checkback can be operating from weakness or from calculated strategic position.",
+    "The threatening party may or may not recognize the checkback's significance at the moment of concession."
+  ],
+  "conflict_intensity_band": "medium_to_high",
+  "definition": "A concession-under-threat pattern where the yielding party secures a revisitable verification mechanism that transforms immediate defeat into future accountability leverage.",
+  "disclosure_bias": "appears to fully disclose while securing audit trail",
+  "dominance_bias": "threatening party holds immediate power, yielding party secures temporal advantage",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where a character must yield now but creates future leverage through documentation or witness mechanisms.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the checkback mechanism is specific enough to create genuine future constraint on the threatening party.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where the yielding party accepts terms without securing any revisitable record of the threat or concession.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not allow the concession to occur without a specific checkback mechanism being established.",
+    "Do not make the checkback so obvious that the threatening party would refuse it."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Pre-violence hush staging provides the tense atmosphere where checkback mechanisms can be inserted under pressure.",
+      "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The judge voice provides the measured register for securing checkback language under duress.",
+      "record_id": "VP-IDF-JUDGE-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The checkback is vague or unenforceable, providing no actual future leverage.",
+    "The threatening party immediately recognizes and neutralizes the checkback mechanism.",
+    "The yielding party accepts concession without attempting any verification mechanism."
+  ],
+  "nonverbal_pairings": [
+    "requesting a pen to write down terms",
+    "glancing at a witness during the concession",
+    "deliberate repetition of terms for clarification"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of verification-mechanism insertion, not specific legal or institutional frameworks.",
+    "The checkback must be something the threatening party accepts in the moment but may regret later."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the threatening party demands immediate compliance while the yielding party must secure a revisitable record that constrains future interpretation of the concession",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-CHECKBACK-V1 expanding pattern family with verification-mechanism mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-CHECKBACK-V1",
+  "relational_dynamic": "a character yields to immediate threat while securing a revisitable verification mechanism that creates future accountability",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring concession with future leverage.",
+    "failure_if_ignored": "The scene fails because the yielding party has no future recourse, making the concession read as pure defeat rather than strategic retreat.",
+    "repair_guidance": "Rebuild by inserting a specific checkback mechanism that the threatening party accepts but which creates verifiable future constraint."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with the concession made and checkback secured, leaving the balance of power ambiguous between immediate threat advantage and future accountability leverage.",
+  "scene_use_case": "securing revisitable verification during forced concession",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "rapid concession with deliberate checkback insertion",
+  "turn_structure": {
+    "follow_through_move": "Close with the checkback mechanism secured and the threatening party's acknowledgment of it, creating future revisitable leverage.",
+    "pressure_move": "The yielding party must identify and secure a checkback mechanism that the threatening party will accept in the moment but which constrains future interpretation.",
+    "response_move": "The threatening party processes the concession while either recognizing or missing the significance of the checkback being inserted.",
+    "setup_move": "Establish the explicit threat and the immediate need for concession, creating pressure that motivates both the yielding and the checkback insertion."
+  }
+}

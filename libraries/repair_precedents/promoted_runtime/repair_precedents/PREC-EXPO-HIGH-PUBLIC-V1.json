@@ -27,7 +27,7 @@
     "Test whether the repaired section now reads as story movement rather than explanation delivery.",
     "Check that each reader-visible reveal arrives at the moment of narrative need, not one paragraph early."
   ],
-  "source_record_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\exposition_overload\\PREC-EXPO-HIGH-PUBLIC-V1.json",
   "summary": "Payload order: Treats the defect as public reveal-order restoration on the page rather than as invisible note cleanup.",
   "support_strength": "high"
 }

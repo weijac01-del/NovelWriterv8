@@ -28,7 +28,7 @@
     "The opening usable move should split the order into relay steps because process, queue order, and partial clearance let a bad decision look temporarily official prevents one clean command from landing everywhere.",
     "Social leverage here should come from the fact that let the best translator rather than the loudest speaker control compliance because the person who can move somebody through a door or hold them in the queue owns the pressure."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-URGENT-INSTRUCTION-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\institutional_corridor\\SLX-INST-URGENT-INSTRUCTION-V1.json",
   "summary": "Write urgent instruction in institutional corridor as a scene where split the order into relay steps because process, queue order, and partial clearance let a bad decision look temporarily official prevents one clean command from landing everywhere; otherwise the family burden never actually changes outcome.",
   "support_strength": "medium"
 }

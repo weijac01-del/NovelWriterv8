@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character faces deadline-driven coercion where the threat intensifies with time elapsed; the concession must occur before a fixed moment but the yielding party uses the compression to extract expedited terms that would be unavailable under normal negotiation timelines.",
+  "allowed_variations": [
+    "Adapt setting, but keep the clock pressure trigger as the decisive pressure driver.",
+    "You may alter pacing if the clock pressure branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the clock pressure outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "Concession Under Threat record centered on deadline-driven coercion; engine: the key move is time-compression that produces hasty concessions with embedded favorable terms.",
+  "disclosure_bias": "rapid partial disclosure under temporal duress",
+  "dominance_bias": "threatening party controls timeline, yielding party exploits haste",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where deadline pressure forces concession but also enables hidden favorable terms.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the clock pressure actually produces unique concession terms unavailable in unhurried negotiation.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where the deadline exists but does not produce distinct concession mechanics.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the deadline pass without concession; the mechanic requires yielding under time pressure.",
+    "Do not make the extracted terms so favorable that the yielding party appears to win outright."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Clock-pressure staging provides the temporal environment for deadline-driven concessions.",
+      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when deadline pressure fails to generate distinct scene dynamics.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The clock pressure mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the clock pressure pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the clock pressure event."
+  ],
+  "nonverbal_pairings": [
+    "glancing at timepieces",
+    "accelerated speech patterns",
+    "deliberate pauses to manufacture artificial urgency"
+  ],
+  "originality_rules": [
+    "Keep the engine on deadline-concession mechanics, not generic time-pressure shapes.",
+    "Differentiate records by what specific favorable terms are extracted under time compression."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the key move is deadline compression that punishes delay acts as the active pressure source; the scene cannot progress without choosing who absorbs cost under temporal constraint.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-CLOCK-PRESSURE-V1 expanding pattern family with deadline-driven mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-CLOCK-PRESSURE-V1",
+  "relational_dynamic": "concession under threat dynamic where deadline compression forces hasty yielding with embedded favorable terms.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising deadline-concession scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "concession under threat scenes lose governing mechanics and become stylistic pressure only.",
+    "repair_guidance": "Repair by ensuring the deadline produces unique concession terms and that the yielding party exploits haste for specific advantage. Ensure the clock pressure pivot cannot be replaced by a generic demand beat."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes enforceability of future deadlines and legitimacy of time-based demands.",
+  "scene_use_case": "a negotiator facing midnight deadline for agreement",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "accelerated with deliberate slowdown for term extraction",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes enforceability of future deadlines and legitimacy of time-based demands.",
+    "pressure_move": "Pressure source: the key move is deadline compression that punishes delay, producing immediate decision cost.",
+    "response_move": "Responses include immediate capitulation, conditional concession with expedited terms, or deadline challenge with verification demands.",
+    "setup_move": "Establish the explicit deadline and the escalating consequences of non-compliance. Contextual trigger: a negotiator facing midnight deadline for agreement."
+  }
+}

@@ -27,7 +27,7 @@
     "Test the repaired section for reader-visible rule integrity: the world should feel coherent on first read again.",
     "Check that visible action, cost, and institutional or physical consequence all point to the same law."
   ],
-  "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\world_rule_breach\\PREC-WORLD-HIGH-PUBLIC-V1.json",
   "summary": "Cost law: Treats the defect as public cost-chain restoration, where the world must visibly collect the price it promised.",
   "support_strength": "high"
 }

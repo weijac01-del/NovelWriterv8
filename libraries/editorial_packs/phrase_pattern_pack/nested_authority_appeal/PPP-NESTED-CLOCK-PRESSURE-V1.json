@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character exploits deadline differences between overlapping authorities, using time pressure from one jurisdiction to force expedited favorable response from another; the clock differential becomes forum-shopping leverage.",
+  "allowed_variations": [
+    "Adapt setting, but keep the clock pressure trigger as the decisive pressure driver.",
+    "You may alter pacing if the clock pressure branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the clock pressure outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "Nested Authority Appeal record centered on deadline exploitation across jurisdictions; engine: the key move is clock differential that produces expedited favorable response.",
+  "disclosure_bias": "timely disclosure to imminent deadline authority",
+  "dominance_bias": "shifts as deadline pressure forces authority response",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where deadline differences between authorities create forum-shopping leverage.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the clock differential actually produces unique responses unavailable without time pressure.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where deadlines are identical across authorities or time pressure produces no differential advantage.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make all authorities operate on identical timelines.",
+    "Do not let the clock pressure pass without producing measurable differential effect."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Clock-pressure staging provides the temporal environment where authority deadline differences create leverage.",
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when deadline mechanics fail to generate scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The clock pressure mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the clock pressure pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the clock pressure event."
+  ],
+  "nonverbal_pairings": [
+    "citing deadline urgency from one authority to another",
+    "careful timing of appeals to maximize deadline pressure",
+    "visible calendar management across jurisdictions"
+  ],
+  "originality_rules": [
+    "Keep the engine on deadline-differential mechanics, not generic time-pressure shapes.",
+    "Differentiate records by how the clock differential produces unique authority responses."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the key move is deadline compression that punishes delay acts as the active pressure source; the scene cannot progress without choosing which authority's timeline governs.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-CLOCK-PRESSURE-V1 expanding pattern family with deadline-differential mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-CLOCK-PRESSURE-V1",
+  "relational_dynamic": "nested authority appeal dynamic where deadline differences across jurisdictions create forum-shopping leverage.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising deadline-authority scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "nested authority appeal scenes lose deadline differential mechanics and become generic appeal only.",
+    "repair_guidance": "Establish meaningful deadline differences between authorities and ensure the clock pressure produces measurable differential response."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes which authority's timeline governs the appeal and its resolution.",
+  "scene_use_case": "appealing to court with imminent deadline to pressure administrative body response",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "urgent across jurisdictions with strategic sequencing",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes which authority's timeline governs the appeal and its resolution.",
+    "pressure_move": "Pressure source: the key move is deadline compression that forces expedited response, producing authority-shopping advantage through time pressure.",
+    "response_move": "Possible responses are: appeal to nearest deadline authority, concurrent appeals with deadline disclosure, or strategic sequencing based on response times.",
+    "setup_move": "Establish the overlapping authorities with different procedural timelines. Contextual trigger: appealing to court with imminent deadline to pressure administrative body response."
+  }
+}

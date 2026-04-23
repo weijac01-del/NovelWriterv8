@@ -28,7 +28,7 @@
     "First move: require admission in front of affected household members or designated witness, not private pleading.",
     "Leverage comes from access to household participation (beds, children, money, caregiving), not terrain control."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-FORCED-CONFESSION-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\domestic_private\\SLX-DOMP-FORCED-CONFESSION-V1.json",
   "summary": "Domestic forced confession is a boundary-restoration scene where admission is compelled to re-establish safety rules inside ongoing cohabitation.",
   "support_strength": "medium"
 }

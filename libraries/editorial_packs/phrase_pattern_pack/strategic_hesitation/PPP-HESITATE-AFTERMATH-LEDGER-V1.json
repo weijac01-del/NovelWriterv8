@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character employs deliberate hesitation after a decisive event to shift power dynamics; the key move is post-event accounting of harms and obligations; this record is situated in a diplomat delays response to treaty breach while allies tally costs and realign commitments.",
+  "allowed_variations": [
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver.",
+    "You may alter pacing if the aftermath ledger branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the aftermath ledger outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "Strategic Hesitation record centered on a diplomat delays response to treaty breach while allies tally costs; engine: the key move is post-event accounting of harm and obligations.",
+  "disclosure_bias": "withholds immediate response for strategic reassessment",
+  "dominance_bias": "shifts as delay forces other party to fill silence",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where deliberate delay after decisive events forces adversaries to reveal or commit.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the hesitation actually produces new information or commitments from the other party.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where hesitation reads as indecision rather than strategic pressure.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the hesitation continue without the other party filling the silence with concessions or information.",
+    "Do not make the hesitation obviously calculated; it must appear natural enough to elicit genuine response."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Aftermath ledger staging provides the post-event environment where hesitation produces accounting dynamics.",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when hesitation mechanics fail to generate scene pressure.",
+      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The aftermath ledger mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the aftermath ledger pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the aftermath ledger event."
+  ],
+  "nonverbal_pairings": [
+    "deliberate pause before response",
+    "calculated note-reviewing during silence",
+    "measured breathing that signals processing rather than confusion"
+  ],
+  "originality_rules": [
+    "Keep the engine on hesitation-pressure mechanics, not generic delay or indecision shapes.",
+    "Differentiate records by what specific pressure the hesitation applies to the other party."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing how silence forces other party revelation.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-AFTERMATH-LEDGER-V1 expanding pattern family with post-event hesitation mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-AFTERMATH-LEDGER-V1",
+  "relational_dynamic": "strategic hesitation dynamic where the key move is post-event accounting of harm and obligations.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising hesitation scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "strategic hesitation scenes lose governing mechanics and become generic delay only.",
+    "repair_guidance": "Repair by ensuring the hesitation forces concrete revelation or commitment from the other party and that the aftermath ledger produces measurable cost allocation."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who controls narrative authority over the post-event accounting.",
+  "scene_use_case": "a diplomat delays response to treaty breach while allies tally costs",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "deliberately measured with underlying pressure",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes who controls narrative authority over the post-event accounting.",
+    "pressure_move": "Pressure source: the key move is post-event accounting of harm and obligations, producing revelation cost as other party fills silence.",
+    "response_move": "Possible responses are: immediate concession to break silence, continued waiting, or information disclosure to prompt response.",
+    "setup_move": "A decisive event occurs requiring response. Contextual trigger: a diplomat delays response to treaty breach while allies tally costs."
+  }
+}

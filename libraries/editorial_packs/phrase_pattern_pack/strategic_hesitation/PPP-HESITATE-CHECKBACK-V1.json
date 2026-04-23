@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character pauses before commitment to force the other party to verify or confirm previous understandings; the hesitation creates space for checkback mechanisms that prevent later reinterpretation of agreements.",
+  "allowed_variations": [
+    "The checkback can involve written confirmation, witness verification, or explicit restatement of terms.",
+    "The hesitation may be brief or extended depending on pressure tolerance.",
+    "The other party may resist or welcome the checkback opportunity."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A strategic hesitation pattern where tactical delay enables verification mechanisms that constrain future reinterpretation of agreements.",
+  "disclosure_bias": "uses pause to secure explicit confirmation",
+  "dominance_bias": "shifts as verification requirements constrain other party",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where deliberate pause secures revisitable confirmation of terms before commitment.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the checkback produces specific verifiable terms rather than vague assurances.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where hesitation passes without securing concrete confirmation mechanisms.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not allow the hesitation to end without a specific checkback mechanism being established.",
+    "Do not make the checkback so burdensome that the other party would refuse it outright."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Checkback staging provides the verification environment where hesitation produces confirmation dynamics.",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The judge voice provides the measured register for securing checkback language.",
+      "record_id": "VP-IDF-JUDGE-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The checkback is vague or unenforceable.",
+    "The other party evades verification without consequence.",
+    "The hesitation ends with commitment but no confirmation mechanism."
+  ],
+  "nonverbal_pairings": [
+    "deliberate note-taking during pause",
+    "requesting explicit restatement",
+    "controlled stillness that demands response"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of verification-mechanics, not specific legal procedures.",
+    "The checkback must be something the other party accepts but which constrains future flexibility."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the hesitation must secure specific verification that prevents future reinterpretation while appearing as natural deliberation",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-CHECKBACK-V1 expanding pattern family with verification mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-CHECKBACK-V1",
+  "relational_dynamic": "a character hesitates tactically to secure verification mechanisms that constrain future reinterpretation",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring verification through hesitation.",
+    "failure_if_ignored": "The scene fails because commitment occurs without verification, leaving future reinterpretation unchecked.",
+    "repair_guidance": "Insert specific checkback mechanisms during hesitation that produce verifiable constraints on future behavior."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with verification secured through hesitation, leaving future interactions constrained by confirmed terms.",
+  "scene_use_case": "negotiator pauses before signing to confirm interpretation of key clause",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "deliberate pause with active verification",
+  "turn_structure": {
+    "follow_through_move": "Close with verification secured and both parties bound by confirmed terms.",
+    "pressure_move": "The hesitation must force the other party to provide specific confirmation that constrains their future flexibility.",
+    "response_move": "The other party responds with either verification, evasion, or pressure to commit without confirmation.",
+    "setup_move": "Establish the commitment point approaching and the need for verification before proceeding."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character hesitates in a private context, using the enclosed space and absence of witnesses to create mutual vulnerability or test the other party's genuine position without public performance constraints.",
+  "allowed_variations": [
+    "The private lock can involve mutual disclosure, testing authenticity, or creating shared exposure.",
+    "The hesitation may be used to observe unguarded reactions or to force private commitment.",
+    "The private context may be sought or occur naturally."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A strategic hesitation pattern where private context creates mutual vulnerability and enables authentic position-testing without public constraints.",
+  "disclosure_bias": "uses privacy to test genuine versus public positions",
+  "dominance_bias": "shifts as private disclosure creates mutual constraint",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where private hesitation reveals authentic positions or creates mutual vulnerability.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the private context actually produces disclosure or commitment unavailable publicly.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where private hesitation produces no different dynamics than public exchange.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the private context irrelevant to the hesitation's effect.",
+    "Do not allow either party to easily exit the private lock without consequence."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Private-lock staging provides the enclosed environment where hesitation produces mutual disclosure.",
+      "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The confidant voice provides the register for private authenticity-testing.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The private context produces no different behavior than public exchange.",
+    "Either party exits the private lock without consequence or disclosure.",
+    "The hesitation in private produces no mutual vulnerability or commitment."
+  ],
+  "nonverbal_pairings": [
+    "attentive silence in enclosed space",
+    "deliberate pause that invites private disclosure",
+    "controlled privacy that signals trust-testing"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of private-context mechanics, not specific confidentiality arrangements.",
+    "The privacy must create genuine mutual constraint or disclosure."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the hesitation in private context must produce mutual vulnerability or authentic position-testing unavailable in public",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-PRIVATE-LOCK-V1 expanding pattern family with private-context mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-PRIVATE-LOCK-V1",
+  "relational_dynamic": "a character hesitates in private context to create mutual vulnerability and test authentic positions",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring private hesitation dynamics.",
+    "failure_if_ignored": "The scene fails because private hesitation produces no different dynamics than public exchange.",
+    "repair_guidance": "Ensure the private context produces mutual disclosure or commitment unavailable publicly and that the hesitation leverages this environment."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with private hesitation complete and mutual vulnerability established, leaving both parties bound by private disclosure.",
+  "scene_use_case": "diplomatic pause in private meeting to test counterpart's genuine position",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "intimate and enclosed with mutual assessment",
+  "turn_structure": {
+    "follow_through_move": "Close with private disclosure secured and mutual vulnerability established.",
+    "pressure_move": "The hesitation must create space for authentic position-testing and mutual disclosure unavailable publicly.",
+    "response_move": "The other party responds to private hesitation with either guarded performance or genuine disclosure.",
+    "setup_move": "Establish the private context and the need for authentic position-assessment absent public constraints."
+  }
+}

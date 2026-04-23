@@ -860,6 +860,119 @@ Do **not**:
 
 ---
 
+## 23.5. Branch Scope Discipline and Taxonomy Hygiene
+
+### Branch Scope Discipline for Pack Work
+
+Contributors working on repo-side pack families must understand branch-scope discipline to avoid merge conflicts and testing friction.
+
+#### Source-Only Pack Branches
+
+When creating branches for pack work:
+
+- **Edit only source JSON files** under family roots (e.g., `libraries/editorial_packs/phrase_pattern_pack/`)
+- **Do not commit** generated outputs under `promoted_runtime/`
+- **Do not modify** shared test assertions that assert exact total counts
+- **Run** `novelwriter build-content` and `novelwriter validate-content` locally to verify
+- **Merge** via rollup branch when generated outputs need to be committed
+
+#### When to Create Family-Specific Additive Tests
+
+Create family-specific tests (rather than modifying shared generic tests) when:
+
+- Adding records to a family with active parallel branches
+- Testing new pattern families, subtypes, or domains
+- Verifying family-specific coverage gating
+- Working on promoted-only families (diction_pack, voice_pack, phrase_pattern_pack)
+
+**Why:** Family-specific tests isolate your branch from other in-flight pack work. Shared tests with exact count assertions create brittle coupling between unrelated branches.
+
+#### Why Shared Generated Outputs Belong in a Rollup Branch
+
+The `promoted_runtime/` directory contains derived artifacts, not authored source:
+
+- **Catalogs** are regenerated from all current source records
+- **Promotion manifests** aggregate across all families
+- **Runtime option files** are projections of source records
+
+When multiple parallel branches each modify shared catalogs:
+- Merge conflicts are guaranteed
+- Each branch's view becomes stale immediately
+- Rollup branches consolidate the "single truth" rebuild
+
+**Guidance:** Keep your pack branch source-only. Let a rollup branch handle the generated output commits.
+
+### Test Assertion Guidance for Parallel Pack Work
+
+When writing tests for pack work:
+
+| Assertion Type | Guidance |
+|---------------|----------|
+| Exact total count (e.g., `assert count == 100`) | **Avoid** — creates brittle tests that break when other families add records |
+| Exact order assertions (e.g., `assert items[0].id == "X"`) | **Avoid** — unless testing sort order specifically |
+| Range checks (e.g., `assert count >= 80`) | **Prefer** — allows additive growth without breaking |
+| Family-specific additive tests | **Prefer** — test your new records without asserting on other families |
+| Existence checks (e.g., `assert "X" in ids`) | **Prefer** — verifies your records exist without counting others |
+
+**Golden rule:** Additive family-specific tests are preferred over modifying shared generic tests when parallel pack branches are active.
+
+### Taxonomy Hygiene
+
+Before introducing new family, subtype, or category labels, verify against existing canonical terms.
+
+#### Reuse Existing Labels
+
+The repo has established canonical terminology. Check for existing labels before creating new ones:
+
+**Scene Lexicon Pack — Existing Scene Families:**
+- `ceremonial_formal`
+- `decayed_neglected_interior`
+- `domestic_private`
+- `industrial_hazardous`
+- `medical_clinical`
+- `military_field`
+- `natural_threshold`
+- `political_bureaucratic`
+- `religious_sacred`
+- `transitional_public`
+
+**Diction Pack — Existing Domains:**
+- `academic`, `aristocratic`, `bureaucratic`, `criminal`, `legal`
+- `medical`, `military`, `occult`, `religious`, `rural`
+- `speculative`, `street`
+
+**Phrase Pattern Pack — Existing Pattern Families:**
+- `concession_under_threat`, `confession_derailment`, `disclosure_resistance`
+- `false_alignment_before_rupture`, `hostile_compliance`, `instruction_under_duress`
+- `nested_authority_appeal`, `strategic_hesitation`
+
+**Repair Precedents — Existing Defect Categories:**
+- `continuity_drift`, `contradiction`, `diction_false_note`
+- `exposition_overload`, `pacing_distortion`, `relational_incoherence`
+- `scene_pressure_failure`, `structure_beat_mismatch`, `voice_collapse`
+
+#### Spelling Consistency
+
+Before introducing new terms:
+
+1. **Check spelling** of existing similar terms
+2. **Search** the repo for existing variants
+3. **Prefer** the existing spelling even if it seems inconsistent
+4. **Document** intentional variations if they exist
+
+#### Avoid Fossilizing Typos
+
+If you discover a typo in an existing label:
+
+- **Do not** replicate the typo in new records
+- **Do not** create new records using the typoed label
+- **Consider** filing a repair issue to fix the canonical label
+- **Document** the mismatch if the typo is already in released content
+
+**Example:** If a family has both `neogtiation` (typo) and `negotiation` (correct) variants, prefer `negotiation` for new records and consider deprecating the typo.
+
+---
+
 ## 24. Recommended repo-side pack intake policy
 
 For contributors, the operative policy should be:
@@ -873,13 +986,22 @@ For contributors, the operative policy should be:
 
 ---
 
-## 25. Suggested future improvements
+## 25. Related Documents
+
+This document is part of the repo-side pack documentation set:
+
+- `docs/repo_pack_authoring_templates.md` — Copy-paste templates and field guidance for all five families
+- `docs/repo_pack_runtime_truth_matrix.md` — Explicit promoted-vs-runtime-consumed matrix
+- `docs/content_pipeline.md` — Governed content tree documentation
+- `docs/CURRENT_STATE.md` — Authoritative current implementation truth
+
+---
+
+## 27. Suggested future improvements
 
 The current repo-side pipeline is real and substantial, but contributor ergonomics would improve if the repo later adds:
 
 - a dedicated CLI subcommand for repo library build/validate status only
-- a contributor-facing “which families are promoted vs actually runtime-consumed” matrix
-- family-by-family authoring templates/examples at the source root
 - explicit tests/docs for current live consumers of `scene_lexicon_pack` and `repair_precedents`
 - a top-level contributor doc linking this workflow from the main README or contributor guide
 
@@ -887,7 +1009,7 @@ These are improvements, not statements that the current pipeline is absent.
 
 ---
 
-## 26. Bottom line
+## 28. Bottom line
 
 NovelWriter **does** have an established repo-side pack intake and promotion pipeline.
 

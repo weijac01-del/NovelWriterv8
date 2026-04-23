@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character appeals to overlapping authorities while concealing active resistance channels from all of them; the nested appeals create cover for concealed opposition that authorities cannot coordinate to suppress.",
+  "allowed_variations": [
+    "The hidden resistance can involve organizing, resource mobilization, or alliance formation unknown to all authorities.",
+    "The appeals may be genuine attempts for redress or calculated cover for resistance.",
+    "The resistance may be fully concealed or partially visible as deliberate ambiguity."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "A nested authority appeal pattern where multiple jurisdiction appeals provide cover for concealed resistance that authorities cannot coordinate against.",
+  "disclosure_bias": "appears to seek redress while concealing resistance",
+  "dominance_bias": "appears subordinate to authorities while advancing opposition",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where multiple authority appeals provide cover for concealed resistance activities.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the concealed resistance is specific and the multiple appeals genuinely obscure it from authorities.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where the appeals are the only activity or the resistance is visible to authorities.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the resistance visible to any authority.",
+    "Do not make the appeals so numerous that they appear as obvious obstruction rather than genuine redress-seeking."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Hidden-resistance staging provides the environment where multiple appeals obscure concealed opposition.",
+      "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The petitioner voice provides the register for maintaining redress-seeking appearance during resistance.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The resistance is detected by any authority, undermining the concealment mechanic.",
+    "The appeals are so numerous they appear as obvious obstruction.",
+    "The character pursues appeals without any concealed resistance activity."
+  ],
+  "nonverbal_pairings": [
+    "apparently sincere appeal presentations",
+    "concealed coordination during appeal processes",
+    "careful separation of public and resistance activities"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of concealment-through-multiplicity mechanics, not specific resistance operations.",
+    "The multiple appeals must genuinely obscure the resistance from authorities."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the multiple authority appeals must provide cover for concealed resistance that authorities cannot coordinate to detect or suppress",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-HIDDEN-RESISTANCE-V1 expanding pattern family with concealed-resistance mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-HIDDEN-RESISTANCE-V1",
+  "relational_dynamic": "a character appeals to multiple authorities while concealing resistance that the authorities cannot coordinate against",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring appeal-as-cover dynamics.",
+    "failure_if_ignored": "The scene fails because the resistance is visible to authorities or the appeals do not provide genuine cover.",
+    "repair_guidance": "Establish specific concealed resistance activities and ensure the multiple appeals create genuine coordination failure among authorities."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with appeals ongoing and resistance concealed, leaving authorities unable to coordinate response while resistance advances.",
+  "scene_use_case": "appealing to multiple oversight bodies while organizing workplace resistance",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "active across multiple forums with concealed operations",
+  "turn_structure": {
+    "follow_through_move": "Close with appeals maintained and resistance concealed, creating future revelation potential.",
+    "pressure_move": "The appeals must occupy authorities sufficiently to allow concealed resistance advancement.",
+    "response_move": "The authorities respond to appeals individually without coordinating to detect the concealed resistance.",
+    "setup_move": "Establish the overlapping authority structure and the opportunity for concealed resistance advancement."
+  }
+}

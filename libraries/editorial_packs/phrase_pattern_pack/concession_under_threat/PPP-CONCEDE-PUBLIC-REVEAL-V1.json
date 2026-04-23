@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character concedes under threat before witnesses, using the public context to extract accountability terms or create audience expectations that constrain the threatening party's future behavior; the public becomes witness and constraint.",
+  "allowed_variations": [
+    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver.",
+    "You may alter pacing if the public reveal branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the public reveal outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "Concession Under Threat record centered on public concession with audience as witness; engine: the key move is audience exposure that constrains threatening party's future interpretation of concession.",
+  "disclosure_bias": "full disclosure to public witness for accountability",
+  "dominance_bias": "shifts as public audience becomes arbiter of concession legitimacy",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where public concession creates audience expectations that constrain the threatening party.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the public witness actually creates enforceable constraint on threatening party's future behavior.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where public concession lacks audience impact or the threatening party can ignore public expectations.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the threatening party control all witness interpretation of the concession.",
+    "Do not make the public audience passive rather than active constraint."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Public-masking staging provides the audience environment where concession terms become witnessed and binding.",
+      "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when public mechanics fail to generate scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The public reveal mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the public reveal pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the public reveal event."
+  ],
+  "nonverbal_pairings": [
+    "addressing the audience during concession",
+    "visible acknowledgment of witnesses",
+    "gestures that invite audience interpretation"
+  ],
+  "originality_rules": [
+    "Keep the engine on public-witness mechanics, not generic humiliation or reputation shapes.",
+    "Differentiate records by how the public audience constrains future threatening party behavior."
+  ],
+  "pattern_family": "concession_under_threat",
+  "pressure_vector": "the key move is public witness exposure that constrains threatening party interpretation; the scene cannot progress without choosing how audience becomes accountability mechanism.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-CONCEDE-PUBLIC-REVEAL-V1 expanding pattern family with public-witness mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONCEDE-PUBLIC-REVEAL-V1",
+  "relational_dynamic": "concession under threat dynamic where public witness exposure constrains threatening party's future interpretation of conceded terms.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising public concession scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "concession under threat scenes lose public accountability mechanics and become private submission only.",
+    "repair_guidance": "Repair by ensuring the public audience actively constrains threatening party interpretation and that future behavior is bound by witnessed terms."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who owns narrative authority over the public concession and its interpretation.",
+  "scene_use_case": "a public figure concedes to scandal allegations before press",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "public and witnessed with deliberate pacing",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes who owns narrative authority over the public concession and its interpretation.",
+    "pressure_move": "Pressure source: the key move is public witness exposure that constrains interpretation, producing immediate accountability cost.",
+    "response_move": "Possible responses are: private settlement rejected, public concession with audience constraints, or refusal of public terms leading to escalated exposure.",
+    "setup_move": "Establish the public context where witnesses are present and concession terms become publicly verifiable. Contextual trigger: a public figure concedes to scandal allegations before press."
+  }
+}

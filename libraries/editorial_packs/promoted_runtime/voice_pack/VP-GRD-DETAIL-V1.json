@@ -28,7 +28,7 @@
     "threat-vector parsing",
     "Detail loyalist voice: vigilant protection with guarded access."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/guarded_loyalist/VP-GRD-DETAIL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\guarded_loyalist\\VP-GRD-DETAIL-V1.json",
   "summary": "Stress hardens into territorial directives and preemptive boundary setting.",
   "support_strength": "high"
 }

@@ -28,7 +28,7 @@
     "Open with lawful demand format that limits refusal options.",
     "Questioning authority controls admissibility and can redefine what counts as evasion."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-FORCED-CONFESSION-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-FORCED-CONFESSION-V1.json",
   "summary": "Ceremonial forced confession is compelled admission under legitimized questioning where refusal itself becomes punishable public defiance.",
   "support_strength": "medium"
 }

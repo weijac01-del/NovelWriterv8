@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character appeals to authorities in private contexts, using the absence of cross-jurisdictional communication to create mutual vulnerabilities that constrain each authority's future flexibility regarding the appeal.",
+  "allowed_variations": [
+    "The private lock can involve mutual disclosure of sensitive information, shared vulnerabilities, or confidential commitments.",
+    "The character may create privacy conditions or exploit naturally occurring confidential contexts.",
+    "The private locks may be consistent or conflicting across authorities."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A nested authority appeal pattern where private appeals to multiple authorities create mutual vulnerabilities that constrain their future flexibility.",
+  "disclosure_bias": "selective private disclosure to create mutual constraint",
+  "dominance_bias": "shifts as private disclosures create mutual vulnerability",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where private appeals to multiple authorities create mutual vulnerability and constraint.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the private context actually produces mutual vulnerability unavailable in public appeal.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where private appeals produce no different dynamics than public appeals.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the private contexts irrelevant to the appeal's effect.",
+    "Do not allow authorities to easily share private information without consequence."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Private-lock staging provides the enclosed environment where multiple authority appeals create mutual vulnerabilities.",
+      "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The confidant voice provides the register for private authority engagement.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The private context produces no different behavior than public exchange.",
+    "Authorities easily share private information without consequence.",
+    "The private appeals produce no mutual vulnerability or constraint."
+  ],
+  "nonverbal_pairings": [
+    "deliberate privacy-seeking with multiple authorities",
+    "careful separation of confidential disclosures",
+    "strategic use of mutual vulnerability creation"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of private-context mechanics, not specific confidentiality agreements.",
+    "The privacy must create genuine mutual constraint across authorities."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the private appeals to multiple authorities must create mutual vulnerabilities that constrain their future flexibility",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-PRIVATE-LOCK-V1 expanding pattern family with private-context mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-PRIVATE-LOCK-V1",
+  "relational_dynamic": "a character appeals privately to multiple authorities, creating mutual vulnerabilities that constrain their future flexibility",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring private authority dynamics.",
+    "failure_if_ignored": "The scene fails because private appeals produce no different dynamics than public appeals.",
+    "repair_guidance": "Ensure the private context produces mutual vulnerability and constraint unavailable publicly, and that authorities cannot easily share confidential information."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with private appeals complete and mutual vulnerabilities established across authorities, leaving all parties bound by confidential constraints.",
+  "scene_use_case": "privately appealing to oversight bodies, creating confidential mutual exposure",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "intimate across multiple forums with confidential disclosure",
+  "turn_structure": {
+    "follow_through_move": "Close with private appeals complete and mutual vulnerabilities established across authorities.",
+    "pressure_move": "The private appeals must create mutual vulnerabilities that constrain each authority's future flexibility regarding the appeal.",
+    "response_move": "The authorities respond to private appeals with either guarded performance or genuine confidential disclosure.",
+    "setup_move": "Establish the overlapping authorities and the opportunity for private confidential engagement."
+  }
+}

@@ -27,7 +27,7 @@
     "Test whether a domain-aware reader would accept the repaired language on first pass without stumbling.",
     "Check that public-facing dialogue and narration now signal the same expertise level and social register."
   ],
-  "source_record_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\diction_false_note\\PREC-DICT-HIGH-PUBLIC-V1.json",
   "summary": "Lexicon truth: Treats the defect as public authority restoration on the page rather than as invisible note cleanup.",
   "support_strength": "high"
 }

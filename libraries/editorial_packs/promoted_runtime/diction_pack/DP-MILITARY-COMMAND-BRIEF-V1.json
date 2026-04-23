@@ -30,7 +30,7 @@
     "briefings sound like medical updates about bodies instead of missions, routes, and authority",
     "lean"
   ],
-  "source_record_path": "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\diction_pack\\military\\DP-MILITARY-COMMAND-BRIEF-V1.json",
   "summary": "Keep command brief language objective-driven, rank-shaped, and contingency-aware without drifting into medical handoff or speculative engineering diagnostics.",
   "support_strength": "high"
 }

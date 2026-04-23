@@ -27,7 +27,7 @@
     "Test the repaired section for reader-visible flow: the sequence should now feel like it turns where it ought to turn.",
     "Check that visible payoff follows setup and aftermath follows the actual hinge rather than preceding it."
   ],
-  "source_record_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-HIGH-PUBLIC-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\structure_beat_mismatch\\PREC-STRUCT-HIGH-PUBLIC-V1.json",
   "summary": "Beat slotting: Treats the defect as public structural-trust restoration on the page rather than as invisible note cleanup.",
   "support_strength": "high"
 }

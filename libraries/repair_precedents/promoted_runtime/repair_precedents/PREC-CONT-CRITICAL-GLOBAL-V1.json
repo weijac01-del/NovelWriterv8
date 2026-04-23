@@ -27,7 +27,7 @@
     "Confirm the governing timeline, chapter summaries, and cross-project references now tell the same event order.",
     "Check that no global canon record, outline milestone, or continuity ledger preserves the broken baseline."
   ],
-  "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-CRITICAL-GLOBAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\continuity_drift\\PREC-CONT-CRITICAL-GLOBAL-V1.json",
   "summary": "Chronology triage: Defines how governing-baseline recovery has to restore sequence handoffs, carryover state, prop tracking, and elapsed-time order before the project can trust any derived material again.",
   "support_strength": "high"
 }

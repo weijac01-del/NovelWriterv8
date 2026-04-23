@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character hesitates in public context, using audience witness to force the other party into consistency or to create public accountability for positions that might be denied privately.",
+  "allowed_variations": [
+    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver.",
+    "You may alter pacing if the public reveal branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the public reveal outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "medium_to_high",
+  "definition": "Strategic Hesitation record centered on public witness; engine: the key move is audience exposure that constrains other party's flexibility.",
+  "disclosure_bias": "uses public witness to force position commitment",
+  "dominance_bias": "shifts as audience becomes accountability mechanism",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where public hesitation forces other party into consistent public position.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the public witness actually constrains the other party's future flexibility.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where public hesitation produces no different dynamics than private exchange.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the other party ignore public witness without consequence.",
+    "Do not make the public context irrelevant to the hesitation's effect."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Public-masking staging provides the audience environment where hesitation produces accountability dynamics.",
+      "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when public mechanics fail to generate scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The public reveal mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the public reveal pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the public reveal event."
+  ],
+  "nonverbal_pairings": [
+    "public pause that invites audience interpretation",
+    "deliberate hesitation with witness present",
+    "controlled stillness that signals public accountability"
+  ],
+  "originality_rules": [
+    "Keep the engine on public-witness mechanics, not generic performance shapes.",
+    "Differentiate records by how the audience constrains the other party's flexibility."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the key move is public witness exposure that constrains other party's options; the scene cannot progress without choosing how audience becomes accountability mechanism.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-PUBLIC-REVEAL-V1 expanding pattern family with public-witness mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-PUBLIC-REVEAL-V1",
+  "relational_dynamic": "strategic hesitation dynamic where public witness exposure constrains other party's flexibility and forces position consistency.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising public hesitation scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "strategic hesitation scenes lose public accountability mechanics and become private pause only.",
+    "repair_guidance": "Ensure the public audience actively constrains the other party's options and forces position commitment they might evade privately."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who controls narrative authority over the public position and its interpretation.",
+  "scene_use_case": "public figure pauses before endorsing controversial position, forcing others to declare",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "public and witnessed with deliberate pacing",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes who controls narrative authority over the public position and its interpretation.",
+    "pressure_move": "Pressure source: the key move is public witness exposure that constrains other party flexibility, producing accountability cost.",
+    "response_move": "Possible responses are: immediate position declaration to break silence, continued hesitation, or deflection attempt.",
+    "setup_move": "Establish the public context where audience witness creates accountability. Contextual trigger: public figure pauses before endorsing controversial position, forcing others to declare."
+  }
+}

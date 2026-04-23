@@ -28,7 +28,7 @@
     "First move: demand disclosure of hidden capability, injury, sabotage, or map knowledge before committing route.",
     "Leverage belongs to whoever can deny mobility support or navigation trust."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-FORCED-CONFESSION-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\wilderness_exposure\\SLX-WILD-FORCED-CONFESSION-V1.json",
   "summary": "Wilderness forced confession is a survival-credibility scene where admission is compelled to recalculate route risk and group viability.",
   "support_strength": "medium"
 }

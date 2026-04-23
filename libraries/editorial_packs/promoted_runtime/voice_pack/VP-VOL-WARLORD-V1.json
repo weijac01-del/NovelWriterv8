@@ -28,7 +28,7 @@
     "coup-risk obsession",
     "Warlord volatile voice: paranoid supremacy under faction decay."
   ],
-  "source_record_path": "libraries/editorial_packs/voice_pack/volatile_dominance_seeker/VP-VOL-WARLORD-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\voice_pack\\volatile_dominance_seeker\\VP-VOL-WARLORD-V1.json",
   "summary": "Stress toggles between paranoid purges and grand strategic proclamations.",
   "support_strength": "high"
 }

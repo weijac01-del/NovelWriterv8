@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character appeals to overlapping authorities while securing verification mechanisms from each that create revisitable records; the multiple checkbacks produce documentation that constrains all authorities' future interpretations.",
+  "allowed_variations": [
+    "The checkback can involve written confirmation from each authority, cross-referencing mechanisms, or shared documentation systems.",
+    "The character may explicitly request checkbacks or the authorities may provide them independently.",
+    "The multiple checkbacks may align or conflict depending on authority coordination."
+  ],
+  "conflict_intensity_band": "medium",
+  "definition": "A nested authority appeal pattern where multiple jurisdictions produce verification mechanisms that create revisitable cross-authority records.",
+  "disclosure_bias": "strategic full disclosure to create cross-authority documentation",
+  "dominance_bias": "shifts as multiple verifications constrain all authorities",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where multiple authority appeals produce cross-jurisdictional verification that constrains future flexibility.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Verify that the multiple checkbacks create genuine revisitable records rather than duplicative documentation.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where authority appeals produce no verification or the checkbacks do not constrain future interpretation.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not make the authorities refuse verification in ways that eliminate the checkback mechanic.",
+    "Do not let the multiple checkbacks be so inconsistent that none are reliable."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Checkback staging provides the verification environment where multiple authorities produce cross-referencable records.",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "The bureaucrat voice provides the register for securing verification across multiple authorities.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
+    }
+  ],
+  "negative_indicators": [
+    "The checkbacks from different authorities are inconsistent without explanation.",
+    "The authorities refuse verification without the character adapting strategy.",
+    "The multiple checkbacks do not create revisitable cross-authority records."
+  ],
+  "nonverbal_pairings": [
+    "careful documentation of each authority's response",
+    "cross-referencing verification across jurisdictions",
+    "strategic presentation of one authority's record to another"
+  ],
+  "originality_rules": [
+    "Keep the pattern at the level of cross-authority verification mechanics, not specific documentation procedures.",
+    "The multiple checkbacks must create genuine constraint on all authorities' future flexibility."
+  ],
+  "pattern_family": "nested_authority_appeal",
+  "pressure_vector": "the multiple authority appeals must produce verification mechanisms that create revisitable cross-jurisdictional constraint",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-NESTED-CHECKBACK-V1 expanding pattern family with cross-authority verification mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-NESTED-CHECKBACK-V1",
+  "relational_dynamic": "a character appeals to multiple authorities, securing verification mechanisms that create cross-jurisdictional revisitable records",
+  "repair_implication": {
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring cross-authority verification.",
+    "failure_if_ignored": "The scene fails because authority appeals produce no verification or the multiple checkbacks do not create cross-jurisdictional constraint.",
+    "repair_guidance": "Ensure each authority appeal produces specific verification and that the multiple records create genuine cross-jurisdictional constraint."
+  },
+  "resolution_or_nonresolution_shape": "The scene closes with multiple checkbacks secured and cross-authority constraint established, leaving all authorities bound by their documented positions.",
+  "scene_use_case": "appealing to overlapping regulatory bodies, securing written confirmation from each",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "methodical across multiple forums with documentation",
+  "turn_structure": {
+    "follow_through_move": "Close with multiple verifications secured and cross-authority constraint established.",
+    "pressure_move": "The appeals must secure specific verification from each authority that creates revisitable cross-jurisdictional records.",
+    "response_move": "The authorities respond with verification that either aligns with or diverges from other jurisdictions, creating cross-reference opportunity.",
+    "setup_move": "Establish the overlapping authority structure and the need for cross-jurisdictional verification."
+  }
+}

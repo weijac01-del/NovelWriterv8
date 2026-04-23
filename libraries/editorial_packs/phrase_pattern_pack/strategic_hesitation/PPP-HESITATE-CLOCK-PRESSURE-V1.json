@@ -1,0 +1,90 @@
+{
+  "abstract_shape": "A character deliberately delays response as deadline approaches, using time compression to force the other party into hasty concessions or self-revealing statements that would not emerge in unhurried exchange.",
+  "allowed_variations": [
+    "Adapt setting, but keep the clock pressure trigger as the decisive pressure driver.",
+    "You may alter pacing if the clock pressure branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the clock pressure outcome still commits at least one party to a new constraint."
+  ],
+  "conflict_intensity_band": "high",
+  "definition": "Strategic Hesitation record centered on deadline-driven delay; engine: the key move is time-compression that forces hasty revelation or concession.",
+  "disclosure_bias": "withholds until time pressure maximizes leverage",
+  "dominance_bias": "shifts decisively as deadline forces other party action",
+  "downstream_uses": [
+    {
+      "guidance": "Use when drafting scenes where deliberate delay until deadline forces other party into disadvantageous commitment.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Diagnose whether the clock pressure actually produces unique concessions unavailable without time constraint.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Repair scenes where deadline passes without hesitation producing measurable advantage.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "Do not let the deadline pass without the hesitation producing measurable effect on other party behavior.",
+    "Do not make the deadline consequence so severe that hesitation would be irrational."
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Clock-pressure staging provides the temporal environment for deadline-driven hesitation dynamics.",
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when deadline mechanics fail to generate scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "The clock pressure mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the clock pressure pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the clock pressure event."
+  ],
+  "nonverbal_pairings": [
+    "visible time-checking during silence",
+    "deliberate slowing of response as deadline nears",
+    "controlled calm in face of other's urgency"
+  ],
+  "originality_rules": [
+    "Keep the engine on deadline-hesitation mechanics, not generic time-pressure shapes.",
+    "Differentiate records by how the time compression produces unique advantage."
+  ],
+  "pattern_family": "strategic_hesitation",
+  "pressure_vector": "the key move is deadline compression that punishes delay acts as the active pressure source; the scene cannot progress without choosing how time pressure forces other party revelation.",
+  "provenance": {
+    "method": "substantive_corpus_expansion",
+    "notes": "New record authored for PPP-HESITATE-CLOCK-PRESSURE-V1 expanding pattern family with deadline mechanics.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-HESITATE-CLOCK-PRESSURE-V1",
+  "relational_dynamic": "strategic hesitation dynamic where deadline compression forces hasty revelation or concession from other party.",
+  "repair_implication": {
+    "downstream_use": "Use this pattern family when revising deadline-hesitation scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "strategic hesitation scenes lose deadline pressure mechanics and become generic delay only.",
+    "repair_guidance": "Ensure the hesitation continues until deadline proximity produces unique pressure and measurable concession from other party."
+  },
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes enforceability of time-based constraints and deadline interpretation authority.",
+  "scene_use_case": "bidding strategist waits until final seconds to force competitor's hand",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "accelerating urgency with deliberate stillness",
+  "turn_structure": {
+    "follow_through_move": "Follow-through changes enforceability of time-based constraints and deadline interpretation authority.",
+    "pressure_move": "Pressure source: the key move is deadline compression that forces hasty response, producing immediate revelation cost.",
+    "response_move": "Possible responses are: premature commitment under time pressure, deadline extension request, or concession to break uncertainty.",
+    "setup_move": "Establish the approaching deadline and the consequence of non-response. Contextual trigger: bidding strategist waits until final seconds to force competitor's hand."
+  }
+}

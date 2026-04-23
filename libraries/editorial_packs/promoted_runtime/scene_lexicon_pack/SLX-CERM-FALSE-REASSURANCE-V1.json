@@ -28,7 +28,7 @@
     "Open with a legitimacy act (oath, decree, formal blessing) that makes the comfort claim procedurally binding for the next beat.",
     "Leverage belongs to whoever controls speaking order, not whoever holds best evidence."
   ],
-  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-FALSE-REASSURANCE-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\scene_lexicon_pack\\ceremonial_formal\\SLX-CERM-FALSE-REASSURANCE-V1.json",
   "summary": "Ceremonial-formal false reassurance is a legitimacy maneuver: a sanctioned comfort claim secures public compliance before proof can be lawfully raised, creating precedent debt rather than temporary calm.",
   "support_strength": "medium"
 }

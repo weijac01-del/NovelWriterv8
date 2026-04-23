@@ -27,7 +27,7 @@
     "Verify the repaired beat now obeys the stated capability limit or explicitly pays the missing cost.",
     "Check that immediate consequences and observer reactions match the restored law."
   ],
-  "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-LOW-LOCAL-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\world_rule_breach\\PREC-WORLD-LOW-LOCAL-V1.json",
   "summary": "Cost law: Treats the defect as one illegal waiver with attached cost-and-consequence restoration.",
   "support_strength": "medium"
 }

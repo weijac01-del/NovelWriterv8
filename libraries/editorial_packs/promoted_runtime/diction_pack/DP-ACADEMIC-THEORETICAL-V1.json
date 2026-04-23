@@ -30,7 +30,7 @@
     "theory talk resolves into slogans or universal truths with no stated limit",
     "layered"
   ],
-  "source_record_path": "libraries/editorial_packs/diction_pack/academic/DP-ACADEMIC-THEORETICAL-V1.json",
+  "source_record_path": "libraries\\editorial_packs\\diction_pack\\academic\\DP-ACADEMIC-THEORETICAL-V1.json",
   "summary": "Keep abstract argument legible by tying claims to premises, counterexamples, and stakes in a live debate rather than to generic authority.",
   "support_strength": "high"
 }

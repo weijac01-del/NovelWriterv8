@@ -27,7 +27,7 @@
     "Walk the beat-order cascade map and confirm each downstream scene now inherits the corrected slotting.",
     "Check for hidden structural debt such as callbacks waiting on a setup that still arrives too late."
   ],
-  "source_record_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-HIGH2-CASCADE-V1.json",
+  "source_record_path": "libraries\\repair_precedents\\structure_beat_mismatch\\PREC-STRUCT-HIGH2-CASCADE-V1.json",
   "summary": "Beat slotting: Frames the defect as job-order propagation through dependent setup, hinge, payoff, and aftermath beats rather than as generic cascade rhetoric.",
   "support_strength": "high"
 }
