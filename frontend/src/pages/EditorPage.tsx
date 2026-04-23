@@ -770,6 +770,7 @@ export function EditorPage() {
         onConfirm={() => {
           discardChanges();
           setConfirmDialog(null);
+          navigate(buildProjectPath(`/artifacts/${encodeURIComponent(artifactId!)}`, artifactProjectId));
         }}
         onCancel={() => setConfirmDialog(null)}
       />

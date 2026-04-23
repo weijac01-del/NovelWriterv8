@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { EditorPage } from '../pages/EditorPage';
@@ -21,10 +21,10 @@ function LocationEcho() {
   return <div data-testid="location-echo">{location.pathname}{location.search}</div>;
 }
 
-const novelSpecArtifact = {
+const editableArtifact = {
   metadata: {
     id: 'artifact-a',
-    type: 'novel_spec',
+    type: 'research_packet',
     status: 'ready',
     version: '1',
     created: '2026-01-01',
@@ -118,7 +118,7 @@ const novelSpecArtifact = {
 // 'fantasy', 'three-act', or 'STYLE-001' relied on the schema-less hardcoded
 // fallback sections — that fallback blesses a bad contract and those
 // assertions have been removed.
-const MINIMAL_NOVEL_SPEC_JSON_SCHEMA = {
+const MINIMAL_DOCUMENT_JSON_SCHEMA = {
   type: 'object',
   properties: {
     metadata: {
@@ -132,7 +132,7 @@ const MINIMAL_NOVEL_SPEC_JSON_SCHEMA = {
   },
 } as const;
 
-const MINIMAL_NOVEL_SPEC_UI_SCHEMA = {
+const MINIMAL_DOCUMENT_UI_SCHEMA = {
   type: 'VerticalLayout',
   elements: [
     { type: 'Control', scope: '#/properties/metadata/properties/summary', label: 'Summary' },
@@ -140,126 +140,50 @@ const MINIMAL_NOVEL_SPEC_UI_SCHEMA = {
   ],
 } as const;
 
-const BLUEPRINT_PROFILE = {
+const EDITABLE_PROFILE = {
   artifact_id: 'artifact-a',
-  artifact_type: 'novel_spec',
+  artifact_type: 'research_packet',
   canonical_mode: 'structured' as const,
   supported_modes: ['structured', 'raw'] as ['structured', 'raw'],
-  guided_label: 'Blueprint Editor',
-  guided_surface: 'blueprint' as const,
+  guided_label: 'Document Editor',
+  guided_surface: 'jsonforms' as const,
   source_mode_label: 'Advanced Source',
-  json_schema: MINIMAL_NOVEL_SPEC_JSON_SCHEMA,
-  ui_schema: MINIMAL_NOVEL_SPEC_UI_SCHEMA,
+  json_schema: MINIMAL_DOCUMENT_JSON_SCHEMA,
+  ui_schema: MINIMAL_DOCUMENT_UI_SCHEMA,
   manuscript_field: null,
-  writer_sections: [
-    { id: 'premise-positioning', label: 'Premise & Positioning', field_paths: ['metadata.summary', 'commercial_positioning'] },
-    { id: 'story-structure', label: 'Story Structure', field_paths: ['story_architecture'] },
-    { id: 'cast', label: 'Cast', field_paths: ['characters', 'relationships'] },
-    { id: 'world-continuity', label: 'World & Continuity', field_paths: ['setting_plan', 'world_rules', 'continuity_plan'] },
-    { id: 'chapter-outline', label: 'Chapter Outline', field_paths: ['chapter_plan'] },
-    { id: 'story-controls', label: 'Story Controls', field_paths: ['style_controls', 'runtime_controls', 'qa_expectations'] },
-    { id: 'revision-export', label: 'Revision & Export', field_paths: ['revision_posture', 'export_posture'] },
-    { id: 'blueprint-details', label: 'Blueprint Details', field_paths: ['metadata', 'child_document_summaries'], secondary: true },
-  ],
   field_labels: {
-    'metadata.summary': 'Blueprint Summary',
-    'commercial_positioning.genre': 'Genre',
-    'commercial_positioning.subgenre': 'Subgenre',
-    'commercial_positioning.audience_segment': 'Audience',
-    'commercial_positioning.series_strategy': 'Series Plan',
-    'commercial_positioning.promise_statement': 'Reader Promise',
-    'commercial_positioning.trope_bundle.must': 'Must-Have Tropes',
-    'commercial_positioning.trope_bundle.prefer': 'Preferred Tropes',
-    'commercial_positioning.trope_bundle.avoid': 'Avoid Tropes',
-    'commercial_positioning.comps_shape': 'Comparable Shape',
-    'story_architecture.beat_model': 'Story Structure Framework',
-    'story_architecture.framework_id': 'Story Framework',
-    'story_architecture.framework_notes': 'Framework Notes',
-    'story_architecture.act_summaries': 'Act Summaries',
-    'story_architecture.midpoint_turn': 'Midpoint Turn',
-    'story_architecture.climax_design': 'Climax Design',
-    'story_architecture.theme_statement': 'Theme Statement',
-    'story_architecture.twist_budget': 'Twist Budget',
-    'chapter_plan.chapter_count': 'Chapter Count',
-    'chapter_plan.target_word_count': 'Target Word Count',
-    'chapter_plan.chapter_targets': 'Chapter Targets',
-    'chapter_plan.pov_plan': 'POV Plan',
-    'chapter_plan.cliffhanger_cadence': 'Cliffhanger Cadence',
-    'style_controls.palette_id': 'Style Direction',
-    'style_controls.tone': 'Tone',
-    'style_controls.diction': 'Diction',
-    'style_controls.rhythm': 'Rhythm',
-    'style_controls.narration_distance': 'Narration Distance',
-    'style_controls.content_intensity': 'Content Intensity',
-    'style_controls.banned_moves': 'Avoid These Moves',
-    'runtime_controls.genre_bundle_id': 'Genre Bundle',
-    'runtime_controls.style_preset_id': 'Style Preset',
-    'runtime_controls.selected_packs.voice_pack_id': 'Voice Pack',
-    'runtime_controls.selected_packs.diction_pack_id': 'Diction Pack',
-    'runtime_controls.selected_packs.scene_lexicon_pack_id': 'Scene Lexicon Pack',
-    'runtime_controls.selected_packs.phrase_pattern_pack_id': 'Phrase Pattern Pack',
-    'runtime_controls.selected_packs.editorial_rule_pack_id': 'Editorial Rules',
-    'runtime_controls.selected_packs.narrative_graph_id': 'Narrative Graph',
+    'metadata.summary': 'Summary',
   },
-  advanced_only_fields: [
-    'governance',
-    'linked_documents',
-    'dependencies',
-    'mode_metadata',
-    'governing_baseline',
-    'compiled_governing_snapshot',
-    'schema_authority',
-  ],
-  field_options: {
-    'style_controls.palette_id': [
-      { id: 'STYLE-001', label: 'Suspense Clipped', summary: 'Pressure-forward style direction.' },
-    ],
-    'story_architecture.framework_id': [
-      { id: 'three-act', label: 'Three Act', summary: 'Classic setup, escalation, and resolution.' },
-    ],
-    'runtime_controls.genre_bundle_id': [],
-    'runtime_controls.style_preset_id': [],
-    'runtime_controls.selected_packs.voice_pack_id': [],
-    'runtime_controls.selected_packs.diction_pack_id': [],
-    'runtime_controls.selected_packs.scene_lexicon_pack_id': [],
-    'runtime_controls.selected_packs.phrase_pattern_pack_id': [],
-    'runtime_controls.selected_packs.editorial_rule_pack_id': [],
-    'runtime_controls.selected_packs.narrative_graph_id': [],
-  },
+  field_options: {},
 } as const;
 
 describe('editor page', () => {
   beforeEach(() => {
+    useEditorStore.getState().resetForNewArtifact();
     vi.mocked(getArtifactDetail).mockResolvedValue({
-      artifact: novelSpecArtifact,
+      artifact: editableArtifact,
       project_id: 'TEST-EDITOR',
       project_title: 'Editor Project',
     } as never);
     vi.mocked(validateArtifact).mockResolvedValue({ ok: true, errors: [] } as never);
-    // Use a real structured contract so tests do not bless schema-less fallback.
-    vi.mocked(getArtifactEditorProfile).mockResolvedValue(BLUEPRINT_PROFILE as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(EDITABLE_PROFILE as never);
     vi.mocked(validateAndLockArtifact).mockResolvedValue({
       ok: true,
       errors: [],
-      artifact: { ...novelSpecArtifact, lock_status: 'locked' },
+      artifact: { ...editableArtifact, lock_status: 'locked' },
       lock: { status: 'locked', locked_by: 'control-plane' },
     } as never);
     vi.mocked(saveArtifact).mockResolvedValue({
       artifact_id: 'artifact-a',
-      artifact: novelSpecArtifact,
+      artifact: editableArtifact,
     } as never);
   });
 
   it('tracks dirty state and supports validation with a real structured contract', async () => {
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
 
-    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
+    const summaryInput = await screen.findByLabelText('Summary');
     await waitFor(() => expect(getArtifactEditorProfile).toHaveBeenCalled());
-    expect(screen.getByText('World Rules')).toBeInTheDocument();
-    expect(screen.getByLabelText('Style Direction')).toBeInTheDocument();
-    expect(screen.getAllByText('Suspense Clipped').length).toBeGreaterThan(0);
-
-    const summaryInput = screen.getByLabelText('Blueprint Summary');
     await userEvent.clear(summaryInput);
     await userEvent.type(summaryInput, 'Updated summary');
 
@@ -272,8 +196,8 @@ describe('editor page', () => {
   it('shows manuscript mode when editor profile is manuscript-first', async () => {
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: {
-        ...novelSpecArtifact,
-        metadata: { ...novelSpecArtifact.metadata, id: 'MANU-001', type: 'manuscript' },
+        ...editableArtifact,
+        metadata: { ...editableArtifact.metadata, id: 'MANU-001', type: 'manuscript' },
         manuscript_html: '<p>Opening line.</p>',
       },
       project_id: 'TEST-EDITOR',
@@ -301,8 +225,8 @@ describe('editor page', () => {
   it('shows explicit manuscript blocked state when source payload is invalid', async () => {
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: {
-        ...novelSpecArtifact,
-        metadata: { ...novelSpecArtifact.metadata, id: 'MANU-ERR', type: 'manuscript' },
+        ...editableArtifact,
+        metadata: { ...editableArtifact.metadata, id: 'MANU-ERR', type: 'manuscript' },
         manuscript_html: '<p>Opening line.</p>',
       },
       project_id: 'TEST-EDITOR',
@@ -321,12 +245,12 @@ describe('editor page', () => {
 
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/MANU-ERR');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Show advanced source' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Show advanced source' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Advanced Source' }));
 
     const sourceEditor = await screen.findByRole('textbox');
     await userEvent.clear(sourceEditor);
-    await userEvent.type(sourceEditor, '{"broken": ');
+    fireEvent.change(sourceEditor, { target: { value: '{"broken": ' } });
 
     await userEvent.click(screen.getByRole('button', { name: 'Manuscript' }));
     expect(await screen.findByText('Manuscript editor blocked')).toBeInTheDocument();
@@ -336,10 +260,10 @@ describe('editor page', () => {
   it('keeps guided and raw views synchronized over one payload', async () => {
     vi.mocked(getArtifactEditorProfile).mockResolvedValue({
       artifact_id: 'artifact-a',
-      artifact_type: 'novel_spec',
+      artifact_type: 'research_packet',
       canonical_mode: 'structured',
       supported_modes: ['structured', 'raw'],
-      guided_label: 'Blueprint Editor',
+      guided_label: 'Document Editor',
       source_mode_label: 'Advanced Source',
       json_schema: {
         type: 'object',
@@ -372,25 +296,35 @@ describe('editor page', () => {
     expect(rawEditor?.value).toContain('Guided change');
   });
 
-  it('exposes a spec review validate-and-lock gate', async () => {
+  it('keeps blueprint compatibility editing blocked even when spec-review params are present', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: {
+        ...editableArtifact,
+        metadata: { ...editableArtifact.metadata, type: 'novel_spec' },
+      },
+      project_id: 'TEST-EDITOR',
+      project_title: 'Editor Project',
+    } as never);
+    vi.mocked(getArtifactEditorProfile).mockResolvedValueOnce({
+      ...EDITABLE_PROFILE,
+      artifact_type: 'novel_spec',
+    } as never);
+
     renderWithRoute(
       <EditorPage />,
       '/editor/:artifactId',
       '/editor/artifact-a?workflow=spec-review',
     );
 
-    await waitFor(() => expect(screen.getByText('Pre-Draft Review')).toBeInTheDocument());
-
-    await userEvent.click(screen.getByRole('button', { name: /check and lock blueprint/i }));
-    await waitFor(() => expect(screen.getByRole('button', { name: /^confirm$/i })).toBeInTheDocument());
-    await userEvent.click(screen.getByRole('button', { name: /^confirm$/i }));
-    await waitFor(() => expect(validateAndLockArtifact).toHaveBeenCalledWith('artifact-a'));
+    expect(await screen.findByText('Compatibility editor is read-only for owned documents')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
+    expect(validateAndLockArtifact).not.toHaveBeenCalled();
   });
 
   it('shows downstream impact summary and surface links before save', async () => {
     vi.mocked(getArtifactDetail).mockResolvedValue({
       artifact: {
-        ...novelSpecArtifact,
+        ...editableArtifact,
         dependencies: [
           {
             document_id: 'CHAPTER-001',
@@ -410,7 +344,7 @@ describe('editor page', () => {
       project_title: 'Editor Project',
     } as never);
     renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
-    const summaryInput = await screen.findByLabelText('Blueprint Summary');
+    const summaryInput = await screen.findByLabelText('Summary');
     await userEvent.type(summaryInput, ' updated');
     await waitFor(() => expect(screen.getByText(/Documents Affected by This Change/i)).toBeInTheDocument());
 
@@ -420,6 +354,9 @@ describe('editor page', () => {
 
   it('keeps projectless editor back-navigation project-agnostic', async () => {
     const user = userEvent.setup();
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: editableArtifact,
+    } as never);
     renderWithProviders(
       <Routes>
         <Route path="/editor/:artifactId" element={<EditorPage />} />
@@ -429,7 +366,7 @@ describe('editor page', () => {
       { project: DEFAULT_TEST_PROJECT },
     );
 
-    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
+    await screen.findByLabelText('Summary');
 
     expect(screen.getByRole('link', { name: /back/i })).toHaveAttribute(
       'href',
@@ -437,6 +374,10 @@ describe('editor page', () => {
     );
 
     await user.click(screen.getByRole('button', { name: 'Discard' }));
+    const confirmButton = screen.queryByRole('button', { name: 'Confirm' });
+    if (confirmButton) {
+      await user.click(confirmButton);
+    }
 
     await waitFor(() =>
       expect(screen.getByTestId('location-echo')).toHaveTextContent('/artifacts/artifact-a'),
@@ -456,7 +397,7 @@ describe('editor page — demolition guardrails', () => {
     useEditorStore.getState().resetForNewArtifact();
 
     vi.mocked(getArtifactDetail).mockResolvedValue({
-      artifact: novelSpecArtifact,
+      artifact: editableArtifact,
       project_id: 'TEST-EDITOR',
       project_title: 'Editor Project',
     } as never);
@@ -464,12 +405,12 @@ describe('editor page — demolition guardrails', () => {
     vi.mocked(validateAndLockArtifact).mockResolvedValue({
       ok: true,
       errors: [],
-      artifact: { ...novelSpecArtifact, lock_status: 'locked' },
+      artifact: { ...editableArtifact, lock_status: 'locked' },
       lock: { status: 'locked', locked_by: 'control-plane' },
     } as never);
     vi.mocked(saveArtifact).mockResolvedValue({
       artifact_id: 'artifact-a',
-      artifact: novelSpecArtifact,
+      artifact: editableArtifact,
     } as never);
   });
 

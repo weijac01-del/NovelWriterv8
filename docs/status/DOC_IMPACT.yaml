@@ -3,13 +3,26 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Temporary integration receipt while combining PRs 82, 83, and 84; final integrated justification and verification summary will be written after the combined seam is validated."
+justification: "This integration branch repairs overlapping frontend compatibility-routing and shared-state behavior without changing the documented product model, workflow stages, or contributor-facing implementation status. The work preserves owner-first routing, inspection-only compatibility surfaces, fail-closed editor/search messaging, and shared EmptyState semantics inside existing frontend seams, so docs/CURRENT_STATE.md and docs/ACTIVE_ISSUES.md do not need content changes."
 related_code_paths:
   - "frontend/src/pages/SearchPage.tsx"
   - "frontend/src/pages/ArtifactDetailPage.tsx"
   - "frontend/src/pages/EditorPage.tsx"
+  - "frontend/src/pages/AnalyticsPage.tsx"
   - "frontend/src/components/shared/EmptyState.tsx"
   - "frontend/src/components/shared/ProjectContextGate.tsx"
   - "frontend/src/lib/icons/uiIcons.ts"
+  - "frontend/src/test/search-page.test.tsx"
+  - "frontend/src/test/artifact-detail.test.tsx"
+  - "frontend/src/test/editor-owned-compatibility.test.tsx"
+  - "frontend/src/test/editor-page.test.tsx"
+  - "frontend/src/test/project-context-gates.test.tsx"
+  - "frontend/src/test/project-context-truth.test.tsx"
+  - "frontend/src/test/workstation-truth.test.tsx"
+  - "frontend/src/test/export-release-flow.test.tsx"
+  - "frontend/src/test/dashboard-page.test.tsx"
+  - "frontend/src/test/analytics-truth.test.tsx"
 verification_summary:
-  - "pending final integrated validation"
+  - "cd frontend && npx vitest run src/test/search-page.test.tsx src/test/artifact-detail.test.tsx src/test/editor-owned-compatibility.test.tsx src/test/editor-page.test.tsx src/test/project-context-gates.test.tsx src/test/project-context-truth.test.tsx src/test/workstation-truth.test.tsx src/test/export-release-flow.test.tsx src/test/analytics-truth.test.tsx  # PASS (9 files, 108 tests)"
+  - "cd frontend && npx tsc -b --noEmit  # PASS"
+  - "cd frontend && npx vite build  # PASS (non-blocking chunk-size warning only)"
